@@ -14,3 +14,15 @@
    - Site yerel HTTP sunucusu ve headless Chromium (Playwright) ile test edildi; sonuçlar `AItest.md` dosyasına kaydedildi.
 3. **Proje Dokümantasyonu:**
    - `kalıcıözellik.md`, `genel.md`, `AInot.md` ve `AItest.md` dosyaları oluşturuldu.
+
+### Halloween Oyunu (`Halloween.html`) Güncellemesi
+1. **Oyun Motoru ve Bug Düzeltmeleri:**
+   - Ölüm, zafer, bölüm yükleme ve pencere odak kaybında (`blur`) takılı kalan tuş (`tuslar`) hatası giderildi.
+   - `requestAnimationFrame` döngüsüne `deltaTime` (`dt`) eklendi; çapraz hareket hızı normalize edildi; animasyon döngüsü çakışması engellendi.
+   - Hayalet ve balkabağı çizimleri `textAlign = 'center'` / `textBaseline = 'middle'` ile gerçek çarpışma kutularıyla (hitbox) tam hizalandı; hayalet sınır taşması düzeltildi.
+   - `WASD` yanında Yön Tuşları ve `R` ile hızlı yeniden başlatma desteği eklendi; kilitli kapıya dokununca bilgilendirici uyarı eklendi.
+2. **Kamera Takibi ve Geniş Haritalar:**
+   - Kareyi akıcı takip eden `kamera` sistemi ve sağ alt köşeye mini harita (`miniHaritaCiz`) eklendi.
+   - 10 bölümün tamamı `1150x600` ile `1800x1000` arasında geniş, duvardan geçmeyen hayalet devriyeli ve erişilebilir balkabaklı gerçek haritalar olarak yeniden tasarlandı.
+   - Kazanılan yıldızların `localStorage` (`halloween_yildizlar`) ile bölüm seçim ekranında gösterilmesi sağlandı.
+

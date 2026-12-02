@@ -11,8 +11,9 @@
     <style>
         body {
             margin: 0;
-            padding: 0;
-            height: 100vh;
+            padding: 72px 12px 12px;
+            box-sizing: border-box;
+            min-height: 100vh;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -28,6 +29,7 @@
             width: 800px;
             max-width: 95vw;
             height: 500px;
+            max-height: calc(100vh - 96px);
             background: #111;
             border: 2px solid #FFD700;
             border-radius: 12px;
@@ -180,7 +182,7 @@
         <!-- ANA MENÜ -->
         <div class="ui-ekran" id="ana-menu">
             <h1 class="oyun-baslik">🎃 PUMPKIN ESCAPE 🎃</h1>
-            <p style="color:#aaa; margin-bottom: 30px;">WASD ile hareket et.</p>
+            <p style="color:#aaa; margin-bottom: 30px; text-align: center; padding: 0 16px;">WASD veya Yön Tuşları ile hareket et. (R: Yeniden Başlat)</p>
             <button class="menu-btn" id="btn-oyna">Oyuna Başla</button>
             <button class="menu-btn" id="btn-bolumler">Bölümler</button>
         </div>
@@ -230,146 +232,377 @@
 
         let mevcutBolumIndeksi = 0;
         let toplananKabak = 0;
+        let toplamKabak = 3;
         let oyunAktif = false;
         let kapiAcik = false;
-        let animasyonID;
+        let animasyonID = null;
+        let sonZaman = 0;
+        let uyariZamanlayici = null;
+        let sonKilitUyariZamani = 0;
 
-        // Kontroller
+        // Kontroller (WASD + Yön Tuşları + R hızlı yeniden başlatma)
         const tuslar = { w: false, a: false, s: false, d: false };
-        window.addEventListener('keydown', e => { if (e.key.toLowerCase() in tuslar) tuslar[e.key.toLowerCase()] = true; });
-        window.addEventListener('keyup', e => { if (e.key.toLowerCase() in tuslar) tuslar[e.key.toLowerCase()] = false; });
+        const tusHaritasi = {
+            w: 'w', arrowup: 'w',
+            s: 's', arrowdown: 's',
+            a: 'a', arrowleft: 'a',
+            d: 'd', arrowright: 'd'
+        };
 
-        const oyuncu = { x: 0, y: 0, boyut: 20, hiz: 4, renk: '#00ff00' };
+        function tuslariSifirla() {
+            tuslar.w = false;
+            tuslar.a = false;
+            tuslar.s = false;
+            tuslar.d = false;
+        }
+
+        window.addEventListener('keydown', e => {
+            const key = e.key.toLowerCase();
+            if (key in tusHaritasi) {
+                if (oyunAktif && key.startsWith('arrow')) e.preventDefault();
+                tuslar[tusHaritasi[key]] = true;
+            } else if (key === 'r' && oyunAktif) {
+                bolumuYukle(mevcutBolumIndeksi);
+            }
+        });
+        window.addEventListener('keyup', e => {
+            const key = e.key.toLowerCase();
+            if (key in tusHaritasi) {
+                tuslar[tusHaritasi[key]] = false;
+            }
+        });
+        window.addEventListener('blur', tuslariSifirla);
+
+        const oyuncu = { x: 0, y: 0, boyut: 20, hiz: 4.2, renk: '#00ff00' };
+        const kamera = { x: 0, y: 0 };
 
         // Aktif Bölüm Verileri
+        let haritaGenislik = 800;
+        let haritaYukseklik = 500;
         let aktifDuvarlar = [];
         let aktifDusmanlar = [];
         let aktifKabaklar = [];
         let aktifBitis = {};
         let aktifKapi = {};
 
-        // --- 10 BÖLÜM TASARIMI (DÜZELTİLMİŞ KOORDİNATLAR) ---
+        // --- 10 GENİŞ VE DENGELİ BÖLÜM TASARIMI ---
         const bolumler = [
-            // Level 1: Öğretici
-            { baslangic: { x: 50, y: 220 }, bitis: { x: 700, y: 200, w: 50, h: 50 },
-              kapi: { x: 700, y: 200, w: 50, h: 50 }, // Tam olarak portalın üstünde
-              duvarlar: [ { x: 150, y: 0, w: 40, h: 350 }, { x: 400, y: 150, w: 40, h: 350 } ],
-              dusmanlar: [],
-              kabaklar: [ { x: 100, y: 50 }, { x: 300, y: 400 }, { x: 500, y: 50 } ]
+            // Level 1: İlk Kaçış (Öğretici - Geniş Harita & Kamera Takibi)
+            {
+                ad: 'İlk Kaçış',
+                genislik: 1150,
+                yukseklik: 600,
+                baslangic: { x: 50, y: 280 },
+                bitis: { x: 1050, y: 275, w: 50, h: 50 },
+                kapi: { x: 1050, y: 275, w: 50, h: 50 },
+                duvarlar: [
+                    { x: 220, y: 0, w: 30, h: 380 },
+                    { x: 460, y: 220, w: 30, h: 380 },
+                    { x: 720, y: 0, w: 30, h: 360 },
+                    { x: 930, y: 200, w: 30, h: 400 }
+                ],
+                dusmanlar: [
+                    { x: 590, y: 120, boyut: 24, hizX: 0, hizY: 3.5, sinirMinY: 40, sinirMaxY: 530 }
+                ],
+                kabaklar: [
+                    { x: 110, y: 80 },
+                    { x: 340, y: 520 },
+                    { x: 830, y: 80 }
+                ]
             },
-            // Level 2: İlk Tehlike
-            { baslangic: { x: 50, y: 50 }, bitis: { x: 700, y: 400, w: 50, h: 50 },
-              kapi: { x: 700, y: 400, w: 50, h: 50 },
-              duvarlar: [ { x: 200, y: 0, w: 40, h: 300 }, { x: 450, y: 200, w: 40, h: 300 } ],
-              dusmanlar: [ { x: 300, y: 100, boyut: 24, hizX: 0, hizY: 4, sinirMinY: 50, sinirMaxY: 400 } ],
-              kabaklar: [ { x: 250, y: 400 }, { x: 500, y: 100 }, { x: 750, y: 50 } ]
+            // Level 2: Mezarlık Koridoru
+            {
+                ad: 'Mezarlık Koridoru',
+                genislik: 1300,
+                yukseklik: 700,
+                baslangic: { x: 50, y: 340 },
+                bitis: { x: 1200, y: 325, w: 50, h: 50 },
+                kapi: { x: 1200, y: 325, w: 50, h: 50 },
+                duvarlar: [
+                    { x: 200, y: 180, w: 260, h: 30 },
+                    { x: 200, y: 490, w: 260, h: 30 },
+                    { x: 580, y: 0, w: 30, h: 280 },
+                    { x: 580, y: 420, w: 30, h: 280 },
+                    { x: 850, y: 160, w: 30, h: 380 },
+                    { x: 1050, y: 0, w: 30, h: 240 },
+                    { x: 1050, y: 460, w: 30, h: 240 }
+                ],
+                dusmanlar: [
+                    { x: 320, y: 70, boyut: 24, hizX: 4.5, hizY: 0, sinirMinX: 120, sinirMaxX: 520 },
+                    { x: 320, y: 600, boyut: 24, hizX: -4.5, hizY: 0, sinirMinX: 120, sinirMaxX: 520 },
+                    { x: 710, y: 140, boyut: 24, hizX: 0, hizY: 5, sinirMinY: 50, sinirMaxY: 620 }
+                ],
+                kabaklar: [
+                    { x: 330, y: 90 },
+                    { x: 330, y: 610 },
+                    { x: 960, y: 350 }
+                ]
             },
-            // Level 3: Devriye Düşmanlar
-            { baslangic: { x: 50, y: 400 }, bitis: { x: 700, y: 50, w: 50, h: 50 },
-              kapi: { x: 700, y: 50, w: 50, h: 50 },
-              duvarlar: [ { x: 120, y: 150, w: 600, h: 40 }, { x: 120, y: 300, w: 600, h: 40 } ],
-              dusmanlar: [ 
-                  { x: 150, y: 220, boyut: 24, hizX: 5, hizY: 0, sinirMinX: 150, sinirMaxX: 650 },
-                  { x: 650, y: 380, boyut: 24, hizX: -5, hizY: 0, sinirMinX: 150, sinirMaxX: 650 } 
-              ],
-              kabaklar: [ { x: 50, y: 50 }, { x: 380, y: 230 }, { x: 700, y: 400 } ]
+            // Level 3: İkili Devriye
+            {
+                ad: 'İkili Devriye',
+                genislik: 1400,
+                yukseklik: 750,
+                baslangic: { x: 60, y: 650 },
+                bitis: { x: 1290, y: 60, w: 50, h: 50 },
+                kapi: { x: 1290, y: 60, w: 50, h: 50 },
+                duvarlar: [
+                    { x: 0, y: 480, w: 520, h: 30 },
+                    { x: 680, y: 480, w: 720, h: 30 },
+                    { x: 240, y: 240, w: 920, h: 30 },
+                    { x: 460, y: 0, w: 30, h: 150 },
+                    { x: 920, y: 270, w: 30, h: 130 }
+                ],
+                dusmanlar: [
+                    { x: 200, y: 580, boyut: 24, hizX: 5.5, hizY: 0, sinirMinX: 160, sinirMaxX: 1180 },
+                    { x: 1100, y: 360, boyut: 24, hizX: -6, hizY: 0, sinirMinX: 100, sinirMaxX: 860 },
+                    { x: 650, y: 110, boyut: 24, hizX: 6, hizY: 0, sinirMinX: 520, sinirMaxX: 1220 }
+                ],
+                kabaklar: [
+                    { x: 1280, y: 640 },
+                    { x: 100, y: 360 },
+                    { x: 200, y: 100 }
+                ]
             },
-            // Level 4: Dar Koridorlar
-            { baslangic: { x: 50, y: 50 }, bitis: { x: 350, y: 200, w: 50, h: 50 },
-              kapi: { x: 350, y: 200, w: 50, h: 50 },
-              duvarlar: [ { x: 0, y: 150, w: 300, h: 20 }, { x: 450, y: 150, w: 350, h: 20 }, { x: 300, y: 300, w: 200, h: 20 } ],
-              dusmanlar: [ 
-                  { x: 350, y: 50, boyut: 24, hizX: 0, hizY: 6, sinirMinY: 20, sinirMaxY: 130 },
-                  { x: 350, y: 350, boyut: 24, hizX: 6, hizY: 0, sinirMinX: 100, sinirMaxX: 600 }
-              ],
-              kabaklar: [ { x: 700, y: 50 }, { x: 50, y: 400 }, { x: 700, y: 400 } ]
+            // Level 4: Dar Geçitler
+            {
+                ad: 'Dar Geçitler',
+                genislik: 1500,
+                yukseklik: 800,
+                baslangic: { x: 60, y: 60 },
+                bitis: { x: 725, y: 375, w: 50, h: 50 },
+                kapi: { x: 725, y: 375, w: 50, h: 50 },
+                duvarlar: [
+                    { x: 0, y: 220, w: 620, h: 30 },
+                    { x: 880, y: 220, w: 620, h: 30 },
+                    { x: 260, y: 540, w: 980, h: 30 },
+                    { x: 260, y: 340, w: 30, h: 200 },
+                    { x: 1210, y: 340, w: 30, h: 200 }
+                ],
+                dusmanlar: [
+                    { x: 740, y: 60, boyut: 24, hizX: 0, hizY: 5.5, sinirMinY: 30, sinirMaxY: 280 },
+                    { x: 400, y: 380, boyut: 24, hizX: 6.5, hizY: 0, sinirMinX: 320, sinirMaxX: 1150 },
+                    { x: 1100, y: 670, boyut: 24, hizX: -6.5, hizY: 0, sinirMinX: 120, sinirMaxX: 1360 }
+                ],
+                kabaklar: [
+                    { x: 1400, y: 90 },
+                    { x: 90, y: 690 },
+                    { x: 1400, y: 690 }
+                ]
             },
-           // Level 5: Ölümcül Spiral
-            { baslangic: { x: 50, y: 50 }, bitis: { x: 380, y: 250, w: 50, h: 50 },
-              kapi: { x: 380, y: 250, w: 50, h: 50 },
-              duvarlar: [ 
-                  { x: 150, y: 150, w: 500, h: 20 }, // Üst duvar
-                  { x: 150, y: 150, w: 20, h: 200 }, // Sol duvar
-                  { x: 150, y: 350, w: 500, h: 20 }, // Alt duvar
-                  { x: 630, y: 220, w: 20, h: 150 }  // Sağ iç kilit duvarı
-              ],
-              dusmanlar: [
-                  { x: 250, y: 200, boyut: 24, hizX: 5, hizY: 0, sinirMinX: 200, sinirMaxX: 600 },
-                  { x: 400, y: 300, boyut: 24, hizX: -6, hizY: 0, sinirMinX: 200, sinirMaxX: 600 }
-              ],
-              kabaklar: [ { x: 700, y: 50 }, { x: 700, y: 400 }, { x: 200, y: 250 } ]
+            // Level 5: Lanetin Sarmalı
+            {
+                ad: 'Lanetin Sarmalı',
+                genislik: 1400,
+                yukseklik: 900,
+                baslangic: { x: 60, y: 60 },
+                bitis: { x: 675, y: 425, w: 50, h: 50 },
+                kapi: { x: 675, y: 425, w: 50, h: 50 },
+                duvarlar: [
+                    { x: 180, y: 160, w: 1040, h: 30 },
+                    { x: 1190, y: 160, w: 30, h: 580 },
+                    { x: 180, y: 710, w: 1040, h: 30 },
+                    { x: 180, y: 310, w: 30, h: 430 },
+                    { x: 180, y: 310, w: 860, h: 30 },
+                    { x: 1010, y: 310, w: 30, h: 280 },
+                    { x: 360, y: 560, w: 680, h: 30 }
+                ],
+                dusmanlar: [
+                    { x: 300, y: 75, boyut: 24, hizX: 7, hizY: 0, sinirMinX: 200, sinirMaxX: 1280 },
+                    { x: 1290, y: 240, boyut: 24, hizX: 0, hizY: 6.5, sinirMinY: 180, sinirMaxY: 780 },
+                    { x: 950, y: 795, boyut: 24, hizX: -7, hizY: 0, sinirMinX: 120, sinirMaxX: 1260 },
+                    { x: 400, y: 440, boyut: 24, hizX: 5.5, hizY: 0, sinirMinX: 250, sinirMaxX: 940 }
+                ],
+                kabaklar: [
+                    { x: 1310, y: 70 },
+                    { x: 1310, y: 820 },
+                    { x: 270, y: 640 }
+                ]
             },
-            // Level 6: Çapraz Çılgınlık
-            { baslangic: { x: 50, y: 400 }, bitis: { x: 700, y: 50, w: 50, h: 50 },
-              kapi: { x: 700, y: 50, w: 50, h: 50 },
-              duvarlar: [ { x: 200, y: 100, w: 20, h: 300 }, { x: 400, y: 100, w: 20, h: 300 } ],
-              dusmanlar: [
-                  { x: 100, y: 100, boyut: 24, hizX: 7, hizY: 7, sinirMinX: 0, sinirMaxX: 800, sinirMinY: 0, sinirMaxY: 500 },
-                  { x: 700, y: 400, boyut: 24, hizX: -7, hizY: -7, sinirMinX: 0, sinirMaxX: 800, sinirMinY: 0, sinirMaxY: 500 }
-              ],
-              kabaklar: [ { x: 300, y: 250 }, { x: 500, y: 250 }, { x: 50, y: 50 } ]
+            // Level 6: Çapraz Av
+            {
+                ad: 'Çapraz Av',
+                genislik: 1500,
+                yukseklik: 850,
+                baslangic: { x: 60, y: 760 },
+                bitis: { x: 1390, y: 60, w: 50, h: 50 },
+                kapi: { x: 1390, y: 60, w: 50, h: 50 },
+                duvarlar: [
+                    { x: 320, y: 180, w: 30, h: 490 },
+                    { x: 740, y: 0, w: 30, h: 340 },
+                    { x: 740, y: 510, w: 30, h: 340 },
+                    { x: 1140, y: 180, w: 30, h: 490 }
+                ],
+                dusmanlar: [
+                    { x: 140, y: 200, boyut: 24, hizX: 4.5, hizY: 5.5, sinirMinX: 40, sinirMaxX: 270, sinirMinY: 60, sinirMaxY: 700 },
+                    { x: 420, y: 650, boyut: 24, hizX: 5.5, hizY: -5.5, sinirMinX: 380, sinirMaxX: 690, sinirMinY: 80, sinirMaxY: 770 },
+                    { x: 840, y: 150, boyut: 24, hizX: 5.5, hizY: 5.5, sinirMinX: 800, sinirMaxX: 1090, sinirMinY: 80, sinirMaxY: 770 },
+                    { x: 1240, y: 600, boyut: 24, hizX: 4.5, hizY: -5.5, sinirMinX: 1200, sinirMaxX: 1440, sinirMinY: 160, sinirMaxY: 770 }
+                ],
+                kabaklar: [
+                    { x: 160, y: 80 },
+                    { x: 540, y: 425 },
+                    { x: 960, y: 425 }
+                ]
             },
             // Level 7: Zikzak Zindanı
-            { baslangic: { x: 50, y: 50 }, bitis: { x: 50, y: 400, w: 50, h: 50 },
-              kapi: { x: 50, y: 400, w: 50, h: 50 },
-              duvarlar: [ { x: 150, y: 0, w: 20, h: 400 }, { x: 300, y: 100, w: 20, h: 400 }, { x: 450, y: 0, w: 20, h: 400 }, { x: 600, y: 100, w: 20, h: 400 } ],
-              dusmanlar: [
-                  { x: 200, y: 250, boyut: 24, hizX: 0, hizY: 8, sinirMinY: 0, sinirMaxY: 500 },
-                  { x: 500, y: 250, boyut: 24, hizX: 0, hizY: -8, sinirMinY: 0, sinirMaxY: 500 }
-              ],
-              kabaklar: [ { x: 225, y: 50 }, { x: 375, y: 450 }, { x: 700, y: 50 } ]
+            {
+                ad: 'Zikzak Zindanı',
+                genislik: 1600,
+                yukseklik: 800,
+                baslangic: { x: 60, y: 60 },
+                bitis: { x: 1490, y: 690, w: 50, h: 50 },
+                kapi: { x: 1490, y: 690, w: 50, h: 50 },
+                duvarlar: [
+                    { x: 240, y: 0, w: 30, h: 630 },
+                    { x: 520, y: 170, w: 30, h: 630 },
+                    { x: 800, y: 0, w: 30, h: 630 },
+                    { x: 1080, y: 170, w: 30, h: 630 },
+                    { x: 1340, y: 0, w: 30, h: 630 }
+                ],
+                dusmanlar: [
+                    { x: 380, y: 160, boyut: 24, hizX: 0, hizY: 7.5, sinirMinY: 50, sinirMaxY: 720 },
+                    { x: 660, y: 620, boyut: 24, hizX: 0, hizY: -7.5, sinirMinY: 50, sinirMaxY: 720 },
+                    { x: 940, y: 160, boyut: 24, hizX: 0, hizY: 8, sinirMinY: 50, sinirMaxY: 720 },
+                    { x: 1210, y: 620, boyut: 24, hizX: 0, hizY: -8, sinirMinY: 50, sinirMaxY: 720 }
+                ],
+                kabaklar: [
+                    { x: 390, y: 70 },
+                    { x: 670, y: 730 },
+                    { x: 1220, y: 70 }
+                ]
             },
-            // Level 8: Çapraz Ateş
-            { baslangic: { x: 50, y: 50 }, bitis: { x: 700, y: 400, w: 50, h: 50 },
-              kapi: { x: 700, y: 400, w: 50, h: 50 },
-              duvarlar: [ 
-                  { x: 200, y: 0, w: 40, h: 150 }, 
-                  { x: 200, y: 350, w: 40, h: 150 },
-                  { x: 500, y: 0, w: 40, h: 150 },
-                  { x: 500, y: 350, w: 40, h: 150 },
-                  { x: 300, y: 230, w: 200, h: 40 } // Ortadaki güvenli ada
-              ], 
-              dusmanlar: [
-                  { x: 100, y: 250, boyut: 24, hizX: 12, hizY: 0, sinirMinX: 0, sinirMaxX: 800 }, // Çok hızlı yatay kesici
-                  { x: 350, y: 50, boyut: 24, hizX: 0, hizY: 9, sinirMinY: 0, sinirMaxY: 500 },  // Dikey 1
-                  { x: 450, y: 450, boyut: 24, hizX: 0, hizY: -9, sinirMinY: 0, sinirMaxY: 500 } // Dikey 2
-              ],
-              kabaklar: [ { x: 50, y: 400 }, { x: 380, y: 50 }, { x: 700, y: 50 } ]
+            // Level 8: Kesişen Yollar
+            {
+                ad: 'Kesişen Yollar',
+                genislik: 1600,
+                yukseklik: 900,
+                baslangic: { x: 70, y: 70 },
+                bitis: { x: 1480, y: 780, w: 50, h: 50 },
+                kapi: { x: 1480, y: 780, w: 50, h: 50 },
+                duvarlar: [
+                    { x: 340, y: 0, w: 30, h: 280 },
+                    { x: 340, y: 620, w: 30, h: 280 },
+                    { x: 1220, y: 0, w: 30, h: 280 },
+                    { x: 1220, y: 620, w: 30, h: 280 },
+                    { x: 620, y: 380, w: 360, h: 140 }
+                ],
+                dusmanlar: [
+                    { x: 120, y: 320, boyut: 24, hizX: 8.5, hizY: 0, sinirMinX: 60, sinirMaxX: 1500 },
+                    { x: 1420, y: 560, boyut: 24, hizX: -8.5, hizY: 0, sinirMinX: 60, sinirMaxX: 1500 },
+                    { x: 480, y: 120, boyut: 24, hizX: 0, hizY: 7.5, sinirMinY: 50, sinirMaxY: 820 },
+                    { x: 1080, y: 760, boyut: 24, hizX: 0, hizY: -7.5, sinirMinY: 50, sinirMaxY: 820 }
+                ],
+                kabaklar: [
+                    { x: 150, y: 800 },
+                    { x: 800, y: 140 },
+                    { x: 1460, y: 140 }
+                ]
             },
-            // Level 9: Keskin Nişancı
-            { baslangic: { x: 50, y: 250 }, bitis: { x: 700, y: 250, w: 50, h: 50 },
-              kapi: { x: 700, y: 250, w: 50, h: 50 },
-              duvarlar: [ { x: 200, y: 0, w: 400, h: 180 }, { x: 200, y: 320, w: 400, h: 180 } ],
-              dusmanlar: [
-                  { x: 250, y: 240, boyut: 24, hizX: 18, hizY: 0, sinirMinX: 200, sinirMaxX: 600 } 
-              ],
-              kabaklar: [ { x: 100, y: 50 }, { x: 100, y: 450 }, { x: 750, y: 450 } ]
+            // Level 9: Hayalet Tüneli
+            {
+                ad: 'Hayalet Tüneli',
+                genislik: 1700,
+                yukseklik: 800,
+                baslangic: { x: 60, y: 390 },
+                bitis: { x: 1590, y: 375, w: 50, h: 50 },
+                kapi: { x: 1590, y: 375, w: 50, h: 50 },
+                duvarlar: [
+                    { x: 240, y: 0, w: 340, h: 300 },
+                    { x: 240, y: 500, w: 340, h: 300 },
+                    { x: 740, y: 0, w: 340, h: 300 },
+                    { x: 740, y: 500, w: 340, h: 300 },
+                    { x: 1240, y: 0, w: 280, h: 300 },
+                    { x: 1240, y: 500, w: 280, h: 300 }
+                ],
+                dusmanlar: [
+                    { x: 300, y: 390, boyut: 24, hizX: 8.5, hizY: 0, sinirMinX: 250, sinirMaxX: 590 },
+                    { x: 1040, y: 390, boyut: 24, hizX: -9, hizY: 0, sinirMinX: 740, sinirMaxX: 1090 },
+                    { x: 645, y: 120, boyut: 24, hizX: 0, hizY: 7, sinirMinY: 50, sinirMaxY: 720 },
+                    { x: 1145, y: 660, boyut: 24, hizX: 0, hizY: -7.5, sinirMinY: 50, sinirMaxY: 720 }
+                ],
+                kabaklar: [
+                    { x: 660, y: 80 },
+                    { x: 1160, y: 720 },
+                    { x: 1610, y: 80 }
+                ]
             },
-            // Level 10: Cehennem
-            { baslangic: { x: 50, y: 50 }, bitis: { x: 375, y: 225, w: 50, h: 50 },
-              kapi: { x: 375, y: 225, w: 50, h: 50 },
-              duvarlar: [ { x: 150, y: 150, w: 500, h: 20 }, { x: 150, y: 330, w: 500, h: 20 } ],
-              dusmanlar: [
-                  { x: 0, y: 100, boyut: 24, hizX: 10, hizY: 0, sinirMinX: 0, sinirMaxX: 800 },
-                  { x: 800, y: 200, boyut: 24, hizX: -11, hizY: 0, sinirMinX: 0, sinirMaxX: 800 },
-                  { x: 0, y: 300, boyut: 24, hizX: 12, hizY: 0, sinirMinX: 0, sinirMaxX: 800 },
-                  { x: 800, y: 400, boyut: 24, hizX: -13, hizY: 0, sinirMinX: 0, sinirMaxX: 800 }
-              ],
-              kabaklar: [ { x: 750, y: 50 }, { x: 50, y: 450 }, { x: 750, y: 450 } ]
+            // Level 10: Cehennem Labirenti
+            {
+                ad: 'Cehennem Labirenti',
+                genislik: 1800,
+                yukseklik: 1000,
+                baslangic: { x: 70, y: 70 },
+                bitis: { x: 875, y: 475, w: 50, h: 50 },
+                kapi: { x: 875, y: 475, w: 50, h: 50 },
+                duvarlar: [
+                    { x: 260, y: 180, w: 1280, h: 30 },
+                    { x: 260, y: 790, w: 1280, h: 30 },
+                    { x: 260, y: 340, w: 30, h: 480 },
+                    { x: 1510, y: 180, w: 30, h: 480 },
+                    { x: 540, y: 350, w: 720, h: 30 },
+                    { x: 540, y: 620, w: 720, h: 30 }
+                ],
+                dusmanlar: [
+                    { x: 300, y: 90, boyut: 24, hizX: 9.5, hizY: 0, sinirMinX: 200, sinirMaxX: 1680 },
+                    { x: 1620, y: 900, boyut: 24, hizX: -9.5, hizY: 0, sinirMinX: 120, sinirMaxX: 1680 },
+                    { x: 120, y: 260, boyut: 24, hizX: 0, hizY: 8, sinirMinY: 160, sinirMaxY: 860 },
+                    { x: 1650, y: 760, boyut: 24, hizX: 0, hizY: -8, sinirMinY: 160, sinirMaxY: 860 },
+                    { x: 600, y: 430, boyut: 24, hizX: 8.5, hizY: 0, sinirMinX: 340, sinirMaxX: 1440 },
+                    { x: 1380, y: 550, boyut: 24, hizX: -8.5, hizY: 0, sinirMinX: 340, sinirMaxX: 1440 }
+                ],
+                kabaklar: [
+                    { x: 1690, y: 80 },
+                    { x: 110, y: 900 },
+                    { x: 1420, y: 710 }
+                ]
             }
         ];
+
+        function yildizlariGetir() {
+            try {
+                return JSON.parse(localStorage.getItem('halloween_yildizlar') || '{}');
+            } catch {
+                return {};
+            }
+        }
+
+        function yildizKaydet(bolumIndeks, yildizSayisi) {
+            const kayitlar = yildizlariGetir();
+            const onceki = kayitlar[bolumIndeks] || 0;
+            if (yildizSayisi > onceki) {
+                kayitlar[bolumIndeks] = yildizSayisi;
+                localStorage.setItem('halloween_yildizlar', JSON.stringify(kayitlar));
+                bolumButonlariniGuncelle();
+            }
+        }
+
         const levelContainer = document.getElementById('level-container');
+        const bolumButonlari = [];
         for (let i = 0; i < bolumler.length; i++) {
             const btn = document.createElement('button');
             btn.classList.add('level-btn');
-            btn.textContent = i + 1;
+            btn.title = `${i + 1}. ${bolumler[i].ad}`;
             btn.addEventListener('click', () => bolumuYukle(i));
             levelContainer.appendChild(btn);
+            bolumButonlari.push(btn);
         }
 
+        function bolumButonlariniGuncelle() {
+            const kayitlar = yildizlariGetir();
+            bolumButonlari.forEach((btn, i) => {
+                const yildiz = kayitlar[i] || 0;
+                btn.innerHTML = yildiz > 0
+                    ? `<div style="line-height:1.1">${i + 1}<div style="font-size:0.65rem;letter-spacing:1px">${'★'.repeat(yildiz)}</div></div>`
+                    : `${i + 1}`;
+            });
+        }
+        bolumButonlariniGuncelle();
+
         // MENÜ BUTON OLAYLARI
-        document.getElementById('btn-oyna').addEventListener('click', () => bolumuYukle(0)); // Sıfırdan başla
+        document.getElementById('btn-oyna').addEventListener('click', () => bolumuYukle(0));
         document.getElementById('btn-bolumler').addEventListener('click', () => {
+            bolumButonlariniGuncelle();
             anaMenu.classList.add('gizli');
             bolumAgaciMenu.classList.remove('gizli');
         });
@@ -380,17 +613,45 @@
         document.getElementById('btn-tekrar-dene').addEventListener('click', () => bolumuYukle(mevcutBolumIndeksi));
         document.getElementById('btn-siradaki-bolum').addEventListener('click', () => {
             mevcutBolumIndeksi++;
-            if(mevcutBolumIndeksi >= bolumler.length) mevcutBolumIndeksi = 0; // Oyun bittiyse başa dön
+            if (mevcutBolumIndeksi >= bolumler.length) mevcutBolumIndeksi = 0;
             bolumuYukle(mevcutBolumIndeksi);
         });
         document.getElementById('btn-ana-menu').addEventListener('click', () => { olumMenu.classList.add('gizli'); anaMenu.classList.remove('gizli'); });
         document.getElementById('btn-ana-menu-zafer').addEventListener('click', () => { zaferMenu.classList.add('gizli'); anaMenu.classList.remove('gizli'); });
 
+        function kamerayiHizala(anlik) {
+            const hedefX = Math.max(0, Math.min(haritaGenislik - canvas.width, oyuncu.x + oyuncu.boyut / 2 - canvas.width / 2));
+            const hedefY = Math.max(0, Math.min(haritaYukseklik - canvas.height, oyuncu.y + oyuncu.boyut / 2 - canvas.height / 2));
+            if (anlik) {
+                kamera.x = hedefX;
+                kamera.y = hedefY;
+            } else {
+                kamera.x += (hedefX - kamera.x) * 0.14;
+                kamera.y += (hedefY - kamera.y) * 0.14;
+            }
+        }
+
+        function uyariGoster(metin, renk) {
+            kapiUyari.textContent = metin;
+            kapiUyari.style.color = renk;
+            kapiUyari.style.textShadow = `0 0 15px ${renk}`;
+            kapiUyari.style.opacity = '1';
+            clearTimeout(uyariZamanlayici);
+            uyariZamanlayici = setTimeout(() => {
+                kapiUyari.style.opacity = '0';
+            }, 2000);
+        }
 
         // BÖLÜMÜ YÜKLE
         function bolumuYukle(indeks) {
+            if (animasyonID) cancelAnimationFrame(animasyonID);
+            tuslariSifirla();
+
             mevcutBolumIndeksi = indeks;
             let veri = bolumler[indeks];
+
+            haritaGenislik = veri.genislik || canvas.width;
+            haritaYukseklik = veri.yukseklik || canvas.height;
 
             oyuncu.x = veri.baslangic.x;
             oyuncu.y = veri.baslangic.y;
@@ -402,12 +663,16 @@
             aktifKapi = JSON.parse(JSON.stringify(veri.kapi));
 
             toplananKabak = 0;
+            toplamKabak = aktifKabaklar.length;
             oyunAktif = true;
-            kapiAcik = false; // Kapı başta kapalı
+            kapiAcik = false;
             kapiUyari.style.opacity = '0';
+            sonZaman = performance.now();
 
-            seviyeMetni.textContent = `Bölüm: ${mevcutBolumIndeksi + 1}`;
-            kabakMetni.textContent = `🎃 0/3`;
+            kamerayiHizala(true);
+
+            seviyeMetni.textContent = `Bölüm ${mevcutBolumIndeksi + 1}: ${veri.ad}`;
+            kabakMetni.textContent = `🎃 0/${toplamKabak}`;
             
             anaMenu.classList.add('gizli');
             bolumAgaciMenu.classList.add('gizli');
@@ -415,7 +680,7 @@
             zaferMenu.classList.add('gizli');
             oyunHud.classList.remove('gizli');
 
-            oyunDongusu();
+            animasyonID = requestAnimationFrame(oyunDongusu);
         }
 
         // ÇARPIŞMA (AABB - Kutu Çarpışması)
@@ -426,32 +691,42 @@
         // DUVAR VE KAPI KONTROLÜ
         function duvaraCarpiyorMu(hedefX, hedefY) {
             // Harita sınırları
-            if (hedefX < 0 || hedefX + oyuncu.boyut > canvas.width || hedefY < 0 || hedefY + oyuncu.boyut > canvas.height) return true;
+            if (hedefX < 0 || hedefX + oyuncu.boyut > haritaGenislik || hedefY < 0 || hedefY + oyuncu.boyut > haritaYukseklik) return true;
             // Duvarlar
             for (let d of aktifDuvarlar) {
                 if (kutuCarpisiyorMu(hedefX, hedefY, oyuncu.boyut, oyuncu.boyut, d.x, d.y, d.w, d.h)) return true;
             }
             // Kapı (Eğer kilitliyse bir duvar gibi davranır)
             if (!kapiAcik) {
-                if (kutuCarpisiyorMu(hedefX, hedefY, oyuncu.boyut, oyuncu.boyut, aktifKapi.x, aktifKapi.y, aktifKapi.w, aktifKapi.h)) return true;
+                if (kutuCarpisiyorMu(hedefX, hedefY, oyuncu.boyut, oyuncu.boyut, aktifKapi.x, aktifKapi.y, aktifKapi.w, aktifKapi.h)) {
+                    const simdi = performance.now();
+                    if (simdi - sonKilitUyariZamani > 2200) {
+                        sonKilitUyariZamani = simdi;
+                        uyariGoster(`KİLİTLİ! Önce ${toplamKabak} 🎃 topla`, '#ff5555');
+                    }
+                    return true;
+                }
             }
             return false;
         }
 
         function olumTetikle() {
             oyunAktif = false;
-            cancelAnimationFrame(animasyonID);
+            tuslariSifirla();
+            if (animasyonID) cancelAnimationFrame(animasyonID);
             oyunHud.classList.add('gizli');
             olumMenu.classList.remove('gizli');
         }
 
         function zaferTetikle() {
             oyunAktif = false;
-            cancelAnimationFrame(animasyonID);
+            tuslariSifirla();
+            if (animasyonID) cancelAnimationFrame(animasyonID);
+            yildizKaydet(mevcutBolumIndeksi, toplananKabak);
             
             let yildizHTML = "";
-            for(let i=0; i<3; i++) {
-                if(i < toplananKabak) yildizHTML += `<span class="sari-yildiz">★</span> `;
+            for (let i = 0; i < 3; i++) {
+                if (i < toplananKabak) yildizHTML += `<span class="sari-yildiz">★</span> `;
                 else yildizHTML += `<span>★</span> `;
             }
             yildizGosterge.innerHTML = yildizHTML;
@@ -460,61 +735,127 @@
             zaferMenu.classList.remove('gizli');
         }
 
+        function miniHaritaCiz() {
+            const maxW = 136;
+            const olcek = maxW / haritaGenislik;
+            const w = haritaGenislik * olcek;
+            const h = haritaYukseklik * olcek;
+            const mx = canvas.width - w - 14;
+            const my = canvas.height - h - 14;
+
+            ctx.save();
+            ctx.fillStyle = 'rgba(10, 10, 10, 0.78)';
+            ctx.strokeStyle = 'rgba(255, 215, 0, 0.45)';
+            ctx.lineWidth = 1;
+            ctx.fillRect(mx, my, w, h);
+            ctx.strokeRect(mx, my, w, h);
+
+            // Duvarlar
+            ctx.fillStyle = 'rgba(255, 215, 0, 0.45)';
+            for (let d of aktifDuvarlar) {
+                ctx.fillRect(mx + d.x * olcek, my + d.y * olcek, Math.max(1.5, d.w * olcek), Math.max(1.5, d.h * olcek));
+            }
+
+            // Bitiş
+            ctx.fillStyle = kapiAcik ? '#00ffff' : '#ff4444';
+            ctx.fillRect(mx + aktifBitis.x * olcek, my + aktifBitis.y * olcek, Math.max(4, aktifBitis.w * olcek), Math.max(4, aktifBitis.h * olcek));
+
+            // Kalan kabaklar
+            ctx.fillStyle = '#ff8c00';
+            for (let k of aktifKabaklar) {
+                ctx.beginPath();
+                ctx.arc(mx + k.x * olcek, my + k.y * olcek, 2.5, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Hayaletler
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+            for (let d of aktifDusmanlar) {
+                ctx.fillRect(mx + d.x * olcek, my + d.y * olcek, 3, 3);
+            }
+
+            // Oyuncu
+            ctx.fillStyle = '#00ff00';
+            ctx.fillRect(mx + oyuncu.x * olcek - 1.5, my + oyuncu.y * olcek - 1.5, 4, 4);
+
+            // Kamera görüş alanı
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
+            ctx.strokeRect(mx + kamera.x * olcek, my + kamera.y * olcek, canvas.width * olcek, canvas.height * olcek);
+            ctx.restore();
+        }
+
         // ANA OYUN DÖNGÜSÜ
-        function oyunDongusu() {
+        function oyunDongusu(simdikiZaman = performance.now()) {
             if (!oyunAktif) return;
 
-            // 1. OYUNCU HAREKETİ
-            let yeniX = oyuncu.x;
-            let yeniY = oyuncu.y;
+            const dt = Math.min((simdikiZaman - sonZaman) / 16.667, 2.5) || 1;
+            sonZaman = simdikiZaman;
 
-            if (tuslar.w) yeniY -= oyuncu.hiz;
-            if (tuslar.s) yeniY += oyuncu.hiz;
-            if (tuslar.a) yeniX -= oyuncu.hiz;
-            if (tuslar.d) yeniX += oyuncu.hiz;
+            // 1. OYUNCU HAREKETİ (Çapraz hız normalize edilmiş)
+            let dx = (tuslar.d ? 1 : 0) - (tuslar.a ? 1 : 0);
+            let dy = (tuslar.s ? 1 : 0) - (tuslar.w ? 1 : 0);
+            if (dx !== 0 && dy !== 0) {
+                const inv = 1 / Math.SQRT2;
+                dx *= inv;
+                dy *= inv;
+            }
+
+            const yeniX = oyuncu.x + dx * oyuncu.hiz * dt;
+            const yeniY = oyuncu.y + dy * oyuncu.hiz * dt;
 
             if (!duvaraCarpiyorMu(yeniX, oyuncu.y)) oyuncu.x = yeniX;
             if (!duvaraCarpiyorMu(oyuncu.x, yeniY)) oyuncu.y = yeniY;
 
+            kamerayiHizala(false);
+
             // 2. HAYALET HAREKETİ
             for (let dusman of aktifDusmanlar) {
-                // Çapraz hareket de edebilmeleri için x ve y hızlarını aynı anda uyguluyoruz
-                dusman.x += dusman.hizX;
-                dusman.y += dusman.hizY;
+                dusman.x += dusman.hizX * dt;
+                dusman.y += dusman.hizY * dt;
 
-                if(dusman.hizX !== 0) {
-                    if (dusman.x < dusman.sinirMinX || dusman.x > dusman.sinirMaxX) dusman.hizX *= -1;
+                if (dusman.hizX !== 0) {
+                    if (dusman.x < dusman.sinirMinX) {
+                        dusman.x = dusman.sinirMinX;
+                        dusman.hizX *= -1;
+                    } else if (dusman.x > dusman.sinirMaxX) {
+                        dusman.x = dusman.sinirMaxX;
+                        dusman.hizX *= -1;
+                    }
                 }
-                if(dusman.hizY !== 0) {
-                    if (dusman.y < dusman.sinirMinY || dusman.y > dusman.sinirMaxY) dusman.hizY *= -1;
+                if (dusman.hizY !== 0) {
+                    if (dusman.y < dusman.sinirMinY) {
+                        dusman.y = dusman.sinirMinY;
+                        dusman.hizY *= -1;
+                    } else if (dusman.y > dusman.sinirMaxY) {
+                        dusman.y = dusman.sinirMaxY;
+                        dusman.hizY *= -1;
+                    }
                 }
 
                 if (kutuCarpisiyorMu(oyuncu.x, oyuncu.y, oyuncu.boyut, oyuncu.boyut, dusman.x, dusman.y, dusman.boyut, dusman.boyut)) {
                     olumTetikle();
-                    return; 
+                    return;
                 }
             }
 
             // 3. BALKABAĞI TOPLAMA
             for (let i = aktifKabaklar.length - 1; i >= 0; i--) {
                 let k = aktifKabaklar[i];
-                if (kutuCarpisiyorMu(oyuncu.x, oyuncu.y, oyuncu.boyut, oyuncu.boyut, k.x - 10, k.y - 10, 30, 30)) {
+                if (kutuCarpisiyorMu(oyuncu.x, oyuncu.y, oyuncu.boyut, oyuncu.boyut, k.x - 14, k.y - 14, 28, 28)) {
                     aktifKabaklar.splice(i, 1);
                     toplananKabak++;
-                    kabakMetni.textContent = `🎃 ${toplananKabak}/3`;
+                    kabakMetni.textContent = `🎃 ${toplananKabak}/${toplamKabak}`;
 
-                    // 3 Kabak da toplandıysa KAPIYI AÇ
-                    if(toplananKabak === 3) {
+                    if (toplananKabak === toplamKabak) {
                         kapiAcik = true;
-                        kapiUyari.style.opacity = '1';
-                        setTimeout(() => kapiUyari.style.opacity = '0', 2000); // 2 saniye sonra yazıyı gizle
+                        uyariGoster('KAPI AÇILDI! Portala git!', '#00ff00');
                     }
                 }
             }
 
             // 4. BİTİŞ (Eğer Kapı Açıldıysa ve Portala Girdiyse)
             if (kutuCarpisiyorMu(oyuncu.x, oyuncu.y, oyuncu.boyut, oyuncu.boyut, aktifBitis.x, aktifBitis.y, aktifBitis.w, aktifBitis.h)) {
-                if(kapiAcik) {
+                if (kapiAcik) {
                     zaferTetikle();
                     return;
                 }
@@ -523,32 +864,51 @@
             // --- ÇİZİM ---
             ctx.clearRect(0, 0, canvas.width, canvas.height);
 
+            ctx.save();
+            ctx.translate(-Math.round(kamera.x), -Math.round(kamera.y));
+
             // Zemin Zindan Çizgileri
-            ctx.strokeStyle = '#222'; ctx.lineWidth = 1;
-            for(let i=0; i<canvas.width; i+=40) { ctx.beginPath(); ctx.moveTo(i,0); ctx.lineTo(i,canvas.height); ctx.stroke(); }
-            for(let i=0; i<canvas.height; i+=40) { ctx.beginPath(); ctx.moveTo(0,i); ctx.lineTo(canvas.width,i); ctx.stroke(); }
+            ctx.strokeStyle = '#222';
+            ctx.lineWidth = 1;
+            const basX = Math.floor(kamera.x / 40) * 40;
+            const bitX = Math.min(haritaGenislik, kamera.x + canvas.width + 40);
+            const basY = Math.floor(kamera.y / 40) * 40;
+            const bitY = Math.min(haritaYukseklik, kamera.y + canvas.height + 40);
+
+            for (let i = basX; i <= bitX; i += 40) {
+                ctx.beginPath(); ctx.moveTo(i, basY); ctx.lineTo(i, bitY); ctx.stroke();
+            }
+            for (let i = basY; i <= bitY; i += 40) {
+                ctx.beginPath(); ctx.moveTo(basX, i); ctx.lineTo(bitX, i); ctx.stroke();
+            }
+
+            // Harita Dış Çerçevesi
+            ctx.strokeStyle = 'rgba(255, 215, 0, 0.35)';
+            ctx.lineWidth = 4;
+            ctx.strokeRect(0, 0, haritaGenislik, haritaYukseklik);
+            ctx.lineWidth = 1;
 
             // Bitiş Portalı
-            ctx.fillStyle = kapiAcik ? 'rgba(0, 255, 255, 0.4)' : 'rgba(100, 100, 100, 0.2)'; 
+            ctx.fillStyle = kapiAcik ? 'rgba(0, 255, 255, 0.4)' : 'rgba(100, 100, 100, 0.2)';
             ctx.fillRect(aktifBitis.x, aktifBitis.y, aktifBitis.w, aktifBitis.h);
             ctx.strokeStyle = kapiAcik ? 'cyan' : '#444';
             ctx.strokeRect(aktifBitis.x, aktifBitis.y, aktifBitis.w, aktifBitis.h);
 
             // Kapı Çizimi (Eğer kilitliyse kırmızı ve parlayan bir enerji duvarı)
-            if(!kapiAcik) {
+            if (!kapiAcik) {
                 ctx.fillStyle = 'rgba(255, 0, 0, 0.5)';
                 ctx.shadowColor = 'red';
                 ctx.shadowBlur = 15;
                 ctx.fillRect(aktifKapi.x, aktifKapi.y, aktifKapi.w, aktifKapi.h);
                 ctx.shadowBlur = 0;
-                
-                // Kapı çizgileri
+
                 ctx.strokeStyle = '#ff3333';
                 ctx.lineWidth = 2;
                 ctx.beginPath();
                 ctx.moveTo(aktifKapi.x, aktifKapi.y); ctx.lineTo(aktifKapi.x + aktifKapi.w, aktifKapi.y + aktifKapi.h);
                 ctx.moveTo(aktifKapi.x + aktifKapi.w, aktifKapi.y); ctx.lineTo(aktifKapi.x, aktifKapi.y + aktifKapi.h);
                 ctx.stroke();
+                ctx.lineWidth = 1;
             }
 
             // Duvarlar
@@ -558,13 +918,14 @@
             for (let d of aktifDuvarlar) ctx.fillRect(d.x, d.y, d.w, d.h);
             ctx.shadowBlur = 0;
 
-            // Kabaklar
+            // Kabaklar (Merkezlenmiş çizim)
             ctx.font = '24px Arial';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
             for (let k of aktifKabaklar) ctx.fillText('🎃', k.x, k.y);
 
-            // Hayaletler
-            ctx.font = '24px Arial';
-            for (let d of aktifDusmanlar) ctx.fillText('👻', d.x, d.y + 20);
+            // Hayaletler (Hitbox ile tam hizalı)
+            for (let d of aktifDusmanlar) ctx.fillText('👻', d.x + d.boyut / 2, d.y + d.boyut / 2);
 
             // Oyuncu Küpü
             ctx.fillStyle = oyuncu.renk;
@@ -572,6 +933,13 @@
             ctx.shadowBlur = 15;
             ctx.fillRect(oyuncu.x, oyuncu.y, oyuncu.boyut, oyuncu.boyut);
             ctx.shadowBlur = 0;
+
+            ctx.restore();
+
+            // Geniş haritalarda mini harita
+            if (haritaGenislik > canvas.width || haritaYukseklik > canvas.height) {
+                miniHaritaCiz();
+            }
 
             animasyonID = requestAnimationFrame(oyunDongusu);
         }

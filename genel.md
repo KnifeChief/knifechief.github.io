@@ -23,7 +23,8 @@ Bu repo, **Samed Çoban (Knife Chief)** için hazırlanmış kişisel portfolyo 
   - Oyun, Dizi, Film kategorilerine göre JS tabanlı filtreleme sistemi (`app.js` içindeki `initFilters`).
 
 - **`Halloween.html` (Halloween / Pumpkin Escape Oyunu):**
-  - HTML5 `<canvas>` üzerinde çalışan çok bölümlü, hayaletlerden kaçma ve balkabağı toplama parkur oyunu.
+  - HTML5 `<canvas>` üzerinde çalışan 10 geniş bölümlü (`1150x600` – `1800x1000`), kareyi takip eden akıcı kamera ve mini harita destekli parkur oyunu.
+  - `WASD` + Yön Tuşları + `R` (hızlı yeniden başlatma), `deltaTime` tabanlı fizik, `localStorage` yıldız kaydı (`halloween_yildizlar`) ve kilitli kapı uyarı sistemi.
 
 - **`abdest.html` (Etkileşimli Kedi Sayfası):**
   - 5 dakikalık geri sayım sayacı, kedi görselleri değişimi, animasyonlu yan kediler ve ses oynatma (`muzik/ilahi.mp3`).

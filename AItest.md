@@ -41,3 +41,29 @@ Tüm HTML, CSS, JS ve görsel dosyaları `200 OK` döndürdü:
   - Navbar yüklendi: `nav_loaded=True`, sayfa JS hatası: `0`
 - **`admin311087.html`:**
   - Navbar yüklendi: `nav_loaded=True`, sayfa JS hatası: `0`
+
+---
+
+## 2026-12-02 — Halloween (Pumpkin Escape) Geniş Harita ve Oynanabilirlik Testi
+
+**Test Ortamı:**
+- Yerel HTTP sunucusu (`python3 -m http.server`) + **Playwright (Headless Chromium)** üzerinde gerçek klavye girdileri (`D`, `S`, `R`) ve tüm 10 harita için BFS erişilebilirlik / çarpışma doğrulaması.
+
+### 1. 10 Harita Geometri ve Erişilebilirlik Doğrulaması (BFS)
+Tüm bölümler için `startValid: True`, `pumpkinsReachable: 3/3`, `finishReachable: True`, `ghostWallOverlap: 0` doğrulandı:
+1. **İlk Kaçış** (`1150x600`) — Geçti
+2. **Mezarlık Koridoru** (`1300x700`) — Geçti
+3. **İkili Devriye** (`1400x750`) — Geçti
+4. **Dar Geçitler** (`1500x800`) — Geçti
+5. **Lanetin Sarmalı** (`1400x900`) — Geçti
+6. **Çapraz Av** (`1500x850`) — Geçti
+7. **Zikzak Zindanı** (`1600x800`) — Geçti
+8. **Kesişen Yollar** (`1600x900`) — Geçti
+9. **Hayalet Tüneli** (`1700x800`) — Geçti
+10. **Cehennem Labirenti** (`1800x1000`) — Geçti
+
+### 2. Oynanış ve Kamera Takibi Testi
+- Bölüm 1 başlatıldı; `D+S` tuşları ile hareket edildiğinde oyuncunun `(50, 280)` → `(192.5, 422.5)` konumuna ilerlediği ve kameranın `y: 40 → 99.77` olarak kareyi akıcı biçimde takip ettiği doğrulandı.
+- `R` tuşu ile hızlı yeniden başlatmanın oyuncuyu başlangıç noktasına `(50, 280)` döndürdüğü doğrulandı.
+- Tüm 10 bölüm sırayla yüklendi; toplam sayfa JS hatası (`pageerror`): `0`.
+
