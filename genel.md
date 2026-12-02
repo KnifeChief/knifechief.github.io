@@ -1,0 +1,37 @@
+# Proje Genel Durumu (`knifechief.github.io`)
+
+Bu repo, **Samed Çoban (Knife Chief)** için hazırlanmış kişisel portfolyo / CV ve yan projeler web sitesidir.
+
+## Sayfa Yapısı ve Özellikler
+
+- **`index.html` (Ana Sayfa / Portfolyo):**
+  - Sabit üst menü (`navbar.html` üzerinden dinamik yüklenir) ve arka plan hareketli daire animasyonları.
+  - Profil fotoğrafı, animasyonlu isim başlığı (`Dancing Script`), "Projeler" ve "Hakkımda" kısayol butonları ve alt kısımda iletişim bilgileri (`mailto:` / `tel:`).
+  - `localStorage` (`samed_eposta`, `samed_telefon`) desteği ile admin panelinden güncellenen iletişim bilgilerini gösterebilme.
+  - **Hakkımda Bölümü (`#hakkimda`):** Tanıtım metni, "Çalışmalarım" kartı ve tıklanabilir/patlayıp geri gelen yüzen HTML & CSS baloncukları.
+  - **Projeler Bölümü (`#projeler`):**
+    - *Halloween Escape* (`Halloween.html` — Geliştirilmiş, JS).
+    - *Quackua* (`href=""` kasıtlı olarak boş bırakılmış — Geliştirilmemiş, C#).
+  - **İletişim Formu (`#iletisim`):** Formspree (`https://formspree.io/f/mzepbwbw`) üzerinden sayfa yenilenmeden `fetch` ile mesaj gönderimi.
+  - **Gizli Admin Modalı:** Navbar'daki "Knife Chief" logosuna tıklandığında açılan şifreli giriş penceresi.
+
+- **`navbar.html` (Ortak Üst Menü):**
+  - Sol kısımda "Knife Chief" logosu ve **Spotify Mini Modülü** (`spotify-backend` Vercel API'sinden 10 saniyede bir o an çalan şarkıyı çeker).
+  - Sağ kısımda sayfa bağlantıları ve kişisel açılır hamburger menü (`abdest.html`, `Halloween.html`, `incelemeler.html`).
+
+- **`incelemeler.html` (İnceleme & Notlar):**
+  - Oyun, Dizi, Film kategorilerine göre JS tabanlı filtreleme sistemi (`app.js` içindeki `initFilters`).
+
+- **`Halloween.html` (Halloween / Pumpkin Escape Oyunu):**
+  - HTML5 `<canvas>` üzerinde çalışan çok bölümlü, hayaletlerden kaçma ve balkabağı toplama parkur oyunu.
+
+- **`abdest.html` (Etkileşimli Kedi Sayfası):**
+  - 5 dakikalık geri sayım sayacı, kedi görselleri değişimi, animasyonlu yan kediler ve ses oynatma (`muzik/ilahi.mp3`).
+
+- **`admin311087.html` (Admin Paneli):**
+  - `localStorage` üzerinden ana sayfadaki e-posta ve telefon bilgilerini güncelleme arayüzü.
+
+## Ortak Stil ve Betikler
+- **`css/yazi.css`:** Tüm site genelindeki karanlık tema (`#111` / `#0a0a0a`), altın sarısı (`#FFD700`) vurgular, animasyonlar, responsive mobil kurallar ve Spotify modülü stilleri.
+- **`java/app.js`:** `navbar.html` yükleme (`loadNavbar`), Spotify backend bağlantısı (`updateSpotify`) ve incelemeler filtreleme (`initFilters`).
+- **`java/indexhelper2.js`:** Fare yıldız izi efekti, özel smooth-scroll, admin modal kontrolü, yüzen baloncuk animasyonları, hamburger menü ve Formspree iletişim formu yönetimi.

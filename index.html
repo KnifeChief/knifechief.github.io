@@ -5,8 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Samed Çoban - Portfolyo</title>
     <link rel="stylesheet" href="css/yazi.css">
+</head>
+<body>
 
-    
         <div id="sifre-modal" class="modal-arkaplan" style="display: none;">
               <div class="modal-kutu">
                  <h3>YÖNETİCİ GİRİŞİ</h3>
@@ -19,8 +20,6 @@
                 </div>
           </div>
         </div>
-</head>
-<body>
 
         <ul class="arkaplan-daireleri">
                 <li></li>
@@ -168,10 +167,7 @@
                     </div>
                 </div>
             </div>
-        </div>
 
-         <div class="projeler-grid">
-            
             <div class="proje-karti">
                 <div class="proje-ust">
                    <!-- YÖNLENDİRME YAPABİLEN DOĞRU ETİKET (a) -->
@@ -180,7 +176,7 @@
                             <polygon points="5 3 19 12 5 21 5 3"></polygon>
                     </svg>
             </a>
-                    <div class="proje-durum.durum-pasif">Geliştirilmemiş</div>
+                    <div class="proje-durum durum-pasif">Geliştirilmemiş</div>
                 </div>
                 <div class="proje-icerik">
                     <h3>Quackua</h3>
@@ -229,16 +225,6 @@
 
 
     <script src="java/indexhelper2.js"></script>
-
-  
-    <script>
-        fetch('navbar.html?v=' + new Date().getTime())
-    .then(response => response.text())
-    .then(data => {
-        document.getElementById('navbar-placeholder').innerHTML = data;
-    })
-            .catch(error => console.error('Navbar yüklenirken hata oluştu:', error));
-     </script>
     <script src="java/app.js"></script>
 </body>
 </html>

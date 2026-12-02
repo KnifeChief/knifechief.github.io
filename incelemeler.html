@@ -229,15 +229,7 @@
 
     </div>
 
-    <script>
-        fetch('navbar.html?v=' + new Date().getTime())
-    .then(response => response.text())
-    .then(data => {
-        document.getElementById('navbar-placeholder').innerHTML = data;
-    })
-            .catch(error => console.error('Navbar yüklenirken hata oluştu:', error));
-     </script>
-       <script src="java/indexhelper2.js"></script>
+    <script src="java/indexhelper2.js"></script>
     <script src="java/app.js"></script>
 </body>
 </html>

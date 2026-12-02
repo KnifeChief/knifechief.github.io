@@ -198,9 +198,12 @@ document.addEventListener('DOMContentLoaded', () => {
         } 
         
         else if (kisiselMenu && kisiselMenu.classList.contains('goster') && !e.target.closest('.kisisel-menu')) {
-            document.getElementById('hamburger-btn').classList.remove('aktif');
+            const hb = document.getElementById('hamburger-btn');
+            if (hb) {
+                hb.classList.remove('aktif');
+                hb.setAttribute('aria-expanded', 'false');
+            }
             kisiselMenu.classList.remove('goster');
-            document.getElementById('hamburger-btn').setAttribute('aria-expanded', 'false');
         }
     });
 
@@ -237,11 +240,11 @@ document.addEventListener('DOMContentLoaded', () => {
                     iletisimFormu.reset(); // Kutuların içini temizle
                 } else {
                     // Formspree'den bir hata dönerse
+                    formDurumu.style.color = '#ff3333'; // Kırmızı renk
                     const responseData = await response.json();
                     if (Object.hasOwn(responseData, 'errors')) {
                         formDurumu.textContent = responseData["errors"].map(error => error["message"]).join(", ");
                     } else {
-                        formDurumu.style.color = '#ff3333'; // Kırmızı renk
                         formDurumu.textContent = "Bir sorun oluştu. Lütfen daha sonra tekrar dene.";
                     }
                 }

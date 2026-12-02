@@ -9,20 +9,6 @@
     
     
     <link rel="stylesheet" href="css/yazi.css">
-
-    
-    <div id="sifre-modal" class="modal-arkaplan" style="display: none;">
-        <div class="modal-kutu">
-            <h3>YÖNETİCİ GİRİŞİ</h3>
-            <p>Lütfen admin şifresini girin:</p>
-            <input type="password" id="admin-sifre-input" placeholder="Şifre...">
-            <div id="hata-mesaji" class="hata-text" style="display: none;">Hatalı şifre!</div>
-            <div class="modal-butonlar">
-                <button id="giris-yap-btn">Giriş Yap</button>
-                <button id="kapat-btn">İptal</button>
-            </div>
-        </div>
-    </div>
     
     <style>
         body {
@@ -234,7 +220,18 @@
     </style>
 </head>
 <body>
-    
+    <div id="sifre-modal" class="modal-arkaplan" style="display: none;">
+        <div class="modal-kutu">
+            <h3>YÖNETİCİ GİRİŞİ</h3>
+            <p>Lütfen admin şifresini girin:</p>
+            <input type="password" id="admin-sifre-input" placeholder="Şifre...">
+            <div id="hata-mesaji" class="hata-text" style="display: none;">Hatalı şifre!</div>
+            <div class="modal-butonlar">
+                <button id="giris-yap-btn">Giriş Yap</button>
+                <button id="kapat-btn">İptal</button>
+            </div>
+        </div>
+    </div>
     
     <audio id="abdest-muzik" src="muzik/ilahi.mp3"></audio>
 
@@ -377,15 +374,6 @@
 
     
     <script src="java/indexhelper2.js"></script>
-
-    <script>
-        fetch('navbar.html') 
-            .then(response => response.text())
-            .then(data => {
-                document.getElementById('navbar-placeholder').innerHTML = data;
-            })
-            .catch(error => console.error('Navbar yüklenirken hata oluştu:', error));
-    </script>
-     <script src="java/app.js"></script>
+    <script src="java/app.js"></script>
 </body>
 </html>
