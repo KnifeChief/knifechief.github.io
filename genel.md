@@ -16,7 +16,7 @@ Bu repo, **Samed Çoban (Knife Chief)** için hazırlanmış kişisel portfolyo 
   - **Gizli Admin Modalı:** Navbar'daki "Knife Chief" logosuna tıklandığında açılan şifreli giriş penceresi.
 
 - **`navbar.html` (Ortak Üst Menü):**
-  - Sol kısımda "Knife Chief" logosu ve **Spotify Mini Modülü** (`spotify-backend` Vercel API'sinden 10 saniyede bir o an çalan şarkıyı çeker).
+  - Sol kısımda "Knife Chief" logosu ve **Spotify Mini Modülü** (`spotify-backend` Vercel API'sinden şarkı çalmıyorken 90 saniyede bir, çalıyorken 20 saniyede bir o an çalan şarkıyı çeker).
   - Sağ kısımda sayfa bağlantıları ve kişisel açılır hamburger menü (`abdest.html`, `Halloween.html`, `incelemeler.html`).
 
 - **`incelemeler.html` (İnceleme & Notlar):**

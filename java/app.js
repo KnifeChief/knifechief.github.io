@@ -10,7 +10,6 @@ function loadNavbar() {
             console.log("✅ ADIM 1 BAŞARILI: Navbar HTML sayfaya basıldı.");
             
             updateSpotify();
-            setInterval(updateSpotify, 10000); 
         })
         .catch(error => console.error("❌ ADIM 1 HATASI (Navbar yüklenemedi):", error));
 }
@@ -18,7 +17,17 @@ function loadNavbar() {
 // ==========================================
 // 2. SPOTIFY KÖPRÜSÜ (BACKEND BAĞLANTISI)
 // ==========================================
+const SPOTIFY_IDLE_MS = 90000;
+const SPOTIFY_PLAYING_MS = 20000;
+let spotifyTimer = null;
+
 async function updateSpotify() {
+    if (spotifyTimer) {
+        clearTimeout(spotifyTimer);
+        spotifyTimer = null;
+    }
+
+    let nextDelay = SPOTIFY_IDLE_MS;
     console.log("➡️ ADIM 2: Spotify verisi için Vercel'e istek atılıyor...");
     try {
         const BACKEND_URL = "https://spotify-backend-two-mauve.vercel.app/api/spotify"; 
@@ -36,6 +45,7 @@ async function updateSpotify() {
             console.log("➡️ ADIM 4: Gelen JSON verisi:", data);
             
             if (data.isPlaying) {
+                nextDelay = SPOTIFY_PLAYING_MS;
                 console.log("🎵 ADIM 5: Şarkı çalıyor ->", data.title, "-", data.artist);
                 if(spotifyModul) spotifyModul.style.display = "flex";
                 
@@ -60,6 +70,8 @@ async function updateSpotify() {
         console.error("❌ KRİTİK HATA (Adım 2-5 arası patladı):", error);
         const spotifyModul = document.getElementById("spotify-mini");
         if(spotifyModul) spotifyModul.style.display = "none";
+    } finally {
+        spotifyTimer = setTimeout(updateSpotify, nextDelay);
     }
 }
 
