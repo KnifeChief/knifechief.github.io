@@ -88,4 +88,13 @@ Tüm bölümler için `startValid: True`, `pumpkinsReachable: 3/3`, `finishReach
 - **Tam Akış (Logo → Giriş → İnceleme Ekle → Kaydet):** Sahte `/api/admin` yanıtıyla `Knife Chief` logosundan giriş yapılıp `admin311087.html` paneline geçildi, `İncelemeler` sekmesinden yeni inceleme eklendi ve `target: 'incelemeler'` (`4` öğe) olarak başarıyla gönderildi.
 - Toplam sayfa JS hatası (`pageerror`): `0`.
 
+---
+
+## 2026-12-03 — Oyun Ekranında Fare Yıldız İzi Testi
+- `Halloween.html` üzerinde Playwright ile test edildi:
+  - Fare `.oyun-kapsayici` içindeyken oluşan `.yildiz-izi` sayısı: `0`
+  - Fare `.oyun-kapsayici` dışına çıktığında oluşan `.yildiz-izi` sayısı: `2`
+  - Sayfa JS hatası (`pageerror`): `0`
+
+
 

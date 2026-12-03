@@ -34,5 +34,7 @@
 3. **Güvenli Yönetim Paneli (`admin311087.html`, `java/indexhelper2.js`):**
    - İstemci kodundaki sabit şifre (`"1234"`) kaldırıldı; giriş modalı ve `admin311087.html` doğrudan sunucu doğrulamasına bağlandı.
    - Ana Sayfa (metinler, iletişim, hakkımda, çalışmalar, projeler), İncelemeler (yeni inceleme ekleme/düzenleme/silme) ve Diğer Sayfalar sekmeli yönetim arayüzü oluşturuldu.
+4. **Oyun Ekranı Fare Yıldız İzi (`java/indexhelper2.js`):**
+   - Fare `.oyun-kapsayici` içindeyken yıldız partiküllerinin (`yildiz-izi`) oluşmaması, dışına çıkınca oluşması sağlandı.
 
 
