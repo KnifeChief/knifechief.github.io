@@ -29,10 +29,12 @@ Bu repo, **Samed Çoban (Knife Chief)** için hazırlanmış kişisel portfolyo 
 - **`abdest.html` (Etkileşimli Kedi Sayfası):**
   - 5 dakikalık geri sayım sayacı, kedi görselleri değişimi, animasyonlu yan kediler ve ses oynatma (`muzik/ilahi.mp3`).
 
-- **`admin311087.html` (Admin Paneli):**
-  - `localStorage` üzerinden ana sayfadaki e-posta ve telefon bilgilerini güncelleme arayüzü.
+- **`admin311087.html` (Güvenli Yönetim Paneli / CMS):**
+  - Vercel `spotify-backend/api/admin.js` üzerinden şifre ve HMAC token doğrulaması ile korunur.
+  - **Ana Sayfa**, **İncelemeler** (yeni inceleme ekleme/düzenleme/silme) ve **Diğer Sayfalar** sekmeleriyle `data/site.json` ve `data/incelemeler.json` dosyalarını GitHub API üzerinden doğrudan günceller.
 
-## Ortak Stil ve Betikler
+## Veri Dosyaları, Stil ve Betikler
+- **`data/site.json` & `data/incelemeler.json`:** Ana sayfa metinleri, projeler ve inceleme kartlarının merkezi JSON kaynakları.
 - **`css/yazi.css`:** Tüm site genelindeki karanlık tema (`#111` / `#0a0a0a`), altın sarısı (`#FFD700`) vurgular, animasyonlar, responsive mobil kurallar ve Spotify modülü stilleri.
-- **`java/app.js`:** `navbar.html` yükleme (`loadNavbar`), Spotify backend bağlantısı (`updateSpotify`) ve incelemeler filtreleme (`initFilters`).
-- **`java/indexhelper2.js`:** Fare yıldız izi efekti, özel smooth-scroll, admin modal kontrolü, yüzen baloncuk animasyonları, hamburger menü ve Formspree iletişim formu yönetimi.
+- **`java/app.js`:** `navbar.html` yükleme (`loadNavbar`), Spotify backend bağlantısı (`updateSpotify`), JSON CMS yükleyicileri (`loadSiteContent`, `loadReviewsContent`) ve incelemeler filtreleme (`initFilters`).
+- **`java/indexhelper2.js`:** Fare yıldız izi efekti, özel smooth-scroll, sunucu doğrulamalı admin modal kontrolü, yüzen baloncuk animasyonları, hamburger menü ve Formspree iletişim formu yönetimi.

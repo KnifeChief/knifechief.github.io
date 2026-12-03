@@ -1,0 +1,30 @@
+{
+  "baslik": "İnceleme & Notlar",
+  "altMetin": "Oynadığım, izlediğim ve deneyimlediğim şeyler üzerine şahsi düşüncelerim.",
+  "incelemeler": [
+    {
+      "kategori": "oyun",
+      "kategoriEtiketi": "Oyun",
+      "baslik": "Ready or Not",
+      "puan": 4,
+      "metin": "Taktiksel atış mekanikleri ve CQB (yakın mesafe çatışma) atmosferi harika. Ancak yapay zekanın bazen duvar arkasından insanüstü tepkiler vermesi genel deneyimi biraz baltalayabiliyor.",
+      "link": "#"
+    },
+    {
+      "kategori": "dizi",
+      "kategoriEtiketi": "Dizi",
+      "baslik": "From",
+      "puan": 5,
+      "metin": "Gizem ve gerilimi inanılmaz iyi harmanlıyor. Girdiğin kasabadan çıkamama hissi ve gece çöktüğünde başlayan o tekinsiz atmosfer izleyiciyi tamamen ekrana kilitliyor.",
+      "link": "#"
+    },
+    {
+      "kategori": "film",
+      "kategoriEtiketi": "Film",
+      "baslik": "28 Days Later",
+      "puan": 4,
+      "metin": "Dijital kameralarla çekilmiş olmasının verdiği o gergin, belgeselvari hava post-apokaliptik bir Londra ile birleşince zombi türünün en kült örneklerinden birini ortaya çıkarmış.",
+      "link": "#"
+    }
+  ]
+}

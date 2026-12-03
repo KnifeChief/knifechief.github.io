@@ -77,8 +77,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const sifreInput = document.getElementById('admin-sifre-input');
     const hataMesaji = document.getElementById('hata-mesaji');
 
-    // Belirleyeceğin gizli admin şifresi
-    const DOGRU_SIFRE = "1234"; 
+    const ADMIN_API_URL = 'https://spotify-backend-two-mauve.vercel.app/api/admin';
 
     // Navbar sonradan yüklense bile logoya tıklanmasını yakalar
     document.addEventListener('click', (e) => {
@@ -109,14 +108,44 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Giriş Yap butonuna basınca şifreyi kontrol et
+    // Giriş Yap butonuna basınca şifreyi sunucu üzerinden kontrol et
     if (girisBtn) {
-        girisBtn.addEventListener('click', () => {
-            if (sifreInput.value === DOGRU_SIFRE) {
-                window.location.href = 'admin311087.html'; // Şifre doğruysa admin sayfasına git
-            } else {
-                hataMesaji.style.display = 'block'; // Yanlışsa hata yazısını göster
-                sifreInput.value = '';
+        girisBtn.addEventListener('click', async () => {
+            const sifre = sifreInput.value;
+            if (!sifre) {
+                hataMesaji.textContent = 'Lütfen şifre girin!';
+                hataMesaji.style.display = 'block';
+                return;
+            }
+
+            girisBtn.disabled = true;
+            const eskiMetin = girisBtn.textContent;
+            girisBtn.textContent = 'Kontrol ediliyor...';
+            hataMesaji.style.display = 'none';
+
+            try {
+                const res = await fetch(ADMIN_API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ action: 'login', password: sifre })
+                });
+                const data = await res.json();
+
+                if (res.ok && data.ok && data.token) {
+                    sessionStorage.setItem('admin_token', data.token);
+                    window.location.href = 'admin311087.html';
+                } else {
+                    hataMesaji.textContent = data.error || 'Hatalı şifre!';
+                    hataMesaji.style.display = 'block';
+                    sifreInput.value = '';
+                    sifreInput.focus();
+                }
+            } catch {
+                hataMesaji.textContent = 'Sunucuya bağlanılamadı!';
+                hataMesaji.style.display = 'block';
+            } finally {
+                girisBtn.disabled = false;
+                girisBtn.textContent = eskiMetin;
             }
         });
     }
@@ -124,7 +153,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Klavyeden "Enter" tuşuna basıldığında giriş yapma
     if (sifreInput) {
         sifreInput.addEventListener('keypress', (e) => {
-            if (e.key === 'Enter') {
+            if (e.key === 'Enter' && girisBtn) {
                 girisBtn.click();
             }
         });

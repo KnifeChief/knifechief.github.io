@@ -1,0 +1,52 @@
+{
+  "hero": {
+    "isim": "Samed Çoban",
+    "eposta": "drksamedcoban@gmail.com",
+    "telefon": "+90 530 927 10 87"
+  },
+  "hakkimda": {
+    "baslik": "Hakkımda",
+    "altBaslik": "",
+    "paragraflar": [
+      "Merhaba, ben Samed. Bartın Üniversitesi Bilgisayar Programcılığı 2. sınıf öğrencisiyim.",
+      "Şu an sıradan bir devlet dairesinde stajıma devam ediyorum."
+    ],
+    "calismalarBaslik": "Çalışmalarım",
+    "calismalar": [
+      {
+        "baslik": "Web geliştirme",
+        "aciklama": ""
+      }
+    ]
+  },
+  "projeler": {
+    "baslik": "Neler Ürettim?",
+    "altMetin": "",
+    "kartlar": [
+      {
+        "ad": "Halloween Escape",
+        "aciklama": "Eski tip insanı kanser etmeyi hedefleyen zorlayıcı hayaletlerden kaçtığımız parkur oyunu",
+        "durum": "Geliştirilmiş",
+        "durumSinif": "durum-tamam",
+        "link": "Halloween.html",
+        "etiketler": [
+          "JS"
+        ]
+      },
+      {
+        "ad": "Quackua",
+        "aciklama": "VAK VAK",
+        "durum": "Geliştirilmemiş",
+        "durumSinif": "durum-pasif",
+        "link": "",
+        "etiketler": [
+          "C#"
+        ]
+      }
+    ]
+  },
+  "iletisim": {
+    "baslik": "Benimle İletişime Geç",
+    "altMetin": ""
+  }
+}

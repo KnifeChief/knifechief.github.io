@@ -50,30 +50,6 @@
              <a href="#projeler" class="projeler-link">Projeler</a>
              <a href="#hakkimda" class="hakkimda-link">Hakkımda</a>
          </div>
-    
-         <script>
-        window.addEventListener('DOMContentLoaded', () => {
-             const kaydedilenEposta = localStorage.getItem('samed_eposta');
-             const kaydedilenTelefon = localStorage.getItem('samed_telefon');
-
-          if (kaydedilenEposta) {
-                     const epostaLink = document.getElementById('footer-eposta');
-              if (epostaLink) {
-                     epostaLink.textContent = kaydedilenEposta;
-                     epostaLink.href = 'mailto:' + kaydedilenEposta;
-        }
-    }
-
-                  if (kaydedilenTelefon) {
-                const telefonLink = document.getElementById('footer-telefon');
-                                 if (telefonLink) {
-                                   telefonLink.textContent = kaydedilenTelefon;
-                                          telefonLink.href = 'tel:' + kaydedilenTelefon;
-        }
-    }
-});
-
-</script>
 
     <div class="iletisim-alani">
         <h3 class="iletisim-baslik">İletişim</h3>

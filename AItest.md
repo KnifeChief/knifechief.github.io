@@ -67,3 +67,25 @@ Tüm bölümler için `startValid: True`, `pumpkinsReachable: 3/3`, `finishReach
 - `R` tuşu ile hızlı yeniden başlatmanın oyuncuyu başlangıç noktasına `(50, 280)` döndürdüğü doğrulandı.
 - Tüm 10 bölüm sırayla yüklendi; toplam sayfa JS hatası (`pageerror`): `0`.
 
+---
+
+## 2026-12-03 — Güvenli Admin Paneli ve JSON CMS Testi
+
+**Test Ortamı:**
+- Node.js birim testi (`spotify-backend/api/admin.js` handler) + Yerel HTTP sunucusu (`python3 -m http.server`) + **Playwright (Headless Chromium)**.
+
+### 1. Backend (`spotify-backend/api/admin.js`) Doğrulaması
+- `node --check` sözdizimi kontrolleri (`admin.js`, `app.js`, `indexhelper2.js`) hatasız geçti.
+- Yanlış şifre ile `login` → `401`
+- Doğru şifre ile `login` → `200` ve imzalı HMAC token
+- Geçerli token ile `verify` → `200`
+- Geçersiz token ile `verify` → `401`
+
+### 2. Tarayıcı (Playwright) E2E Doğrulaması
+- **`index.html`:** `data/site.json` yüklendi (`hero='Samed Çoban'`, `cards=2`, `quackua_empty=1`).
+- **`incelemeler.html`:** `data/incelemeler.json` yüklendi (`total=3`), `dizi` filtresi `1` kart gösterdi.
+- **`admin311087.html` (Yetkisiz Erişim):** Token yokken giriş kapısı (`#panel-giris`) görünür, yönetim paneli (`#panel-icerik`) gizli doğrulandı.
+- **Tam Akış (Logo → Giriş → İnceleme Ekle → Kaydet):** Sahte `/api/admin` yanıtıyla `Knife Chief` logosundan giriş yapılıp `admin311087.html` paneline geçildi, `İncelemeler` sekmesinden yeni inceleme eklendi ve `target: 'incelemeler'` (`4` öğe) olarak başarıyla gönderildi.
+- Toplam sayfa JS hatası (`pageerror`): `0`.
+
+

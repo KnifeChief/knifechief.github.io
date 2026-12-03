@@ -3,84 +3,273 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Paneli - İletişim Güncelle</title>
-    
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-    
+    <title>Yönetim Paneli - Knife Chief</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/yazi.css">
-
     <style>
         body {
-            background-color: #111;
-            color: white;
+            background-color: #0a0a0a;
+            color: #fff;
             font-family: 'Poppins', sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
             margin: 0;
+            padding: 96px 20px 60px;
+            min-height: 100vh;
+            box-sizing: border-box;
         }
-        .admin-kutu {
-            background: #1a1a1a;
-            padding: 40px;
-            border-radius: 12px;
+
+        .panel-kapsayici {
+            max-width: 960px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 5;
+        }
+
+        /* Giriş Ekranı */
+        .giris-kutu {
+            max-width: 380px;
+            margin: 80px auto 0;
+            background: rgba(17, 17, 17, 0.92);
             border: 2px solid #FFD700;
-            width: 100%;
-            max-width: 400px;
-            box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
-        }
-        h2 {
-            color: #FFD700;
+            border-radius: 14px;
+            padding: 36px;
             text-align: center;
-            margin-bottom: 25px;
-            letter-spacing: 2px;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.2);
+            backdrop-filter: blur(10px);
         }
-        .form-grup {
+
+        .giris-kutu h2 {
+            color: #FFD700;
+            margin: 0 0 10px;
+            letter-spacing: 1.5px;
+        }
+
+        .giris-kutu p {
+            color: #aaa;
+            font-size: 0.9rem;
             margin-bottom: 20px;
         }
-        label {
-            display: block;
-            margin-bottom: 8px;
+
+        /* Üst Bar */
+        .panel-ust {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 24px;
+        }
+
+        .panel-ust h1 {
+            margin: 0;
+            color: #FFD700;
+            font-size: 1.8rem;
+        }
+
+        .panel-ust p {
+            margin: 4px 0 0;
+            color: #888;
             font-size: 0.9rem;
+        }
+
+        /* Sekmeler (Sayfalar) */
+        .sekmeler {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+
+        .sekme-btn {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 215, 0, 0.3);
             color: #ccc;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 0.92rem;
+            cursor: pointer;
+            transition: all 0.25s ease;
         }
-        input {
+
+        .sekme-btn:hover,
+        .sekme-btn.aktif {
+            background: #FFD700;
+            color: #111;
+            border-color: #FFD700;
+        }
+
+        .sekme-icerik {
+            display: none;
+        }
+
+        .sekme-icerik.aktif {
+            display: block;
+        }
+
+        /* Kartlar */
+        .bolum-karti {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .bolum-karti h3 {
+            margin: 0 0 16px;
+            color: #FFD700;
+            font-size: 1.15rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .alan-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+        }
+
+        .form-grup {
+            margin-bottom: 14px;
+        }
+
+        .form-grup label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 0.85rem;
+            color: #bbb;
+        }
+
+        input, textarea, select {
             width: 100%;
-            padding: 12px;
-            background: #222;
-            border: 1px solid #444;
-            color: white;
-            border-radius: 6px;
+            padding: 11px 13px;
+            background: #171717;
+            border: 1px solid #333;
+            color: #fff;
+            border-radius: 8px;
             box-sizing: border-box;
-            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.92rem;
+            transition: border-color 0.2s;
         }
-        input:focus {
+
+        input:focus, textarea:focus, select:focus {
             border-color: #FFD700;
             outline: none;
         }
-        button {
-            width: 100%;
-            padding: 12px;
-            background-color: #FFD700;
+
+        /* Butonlar */
+        .btn-ana {
+            background: #FFD700;
             color: #111;
             border: none;
-            border-radius: 6px;
-            font-weight: 600;
-            font-size: 1rem;
+            border-radius: 8px;
+            padding: 12px 22px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 0.95rem;
             cursor: pointer;
-            transition: 0.3s;
-            margin-top: 10px;
+            transition: all 0.25s ease;
         }
-        button:hover {
-            background-color: #e6c200;
-            box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+
+        .btn-ana:hover:not(:disabled) {
+            background: #e6c200;
+            box-shadow: 0 0 14px rgba(255, 215, 0, 0.35);
         }
-        .mesaj {
-            text-align: center;
-            margin-top: 15px;
-            color: #00ff00;
+
+        .btn-ana:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn-ikincil {
+            background: rgba(255, 255, 255, 0.06);
+            color: #eee;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 8px;
+            padding: 9px 16px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.2s;
+        }
+
+        .btn-ikincil:hover {
+            border-color: #FFD700;
+            color: #FFD700;
+        }
+
+        .btn-sil {
+            background: rgba(255, 50, 50, 0.14);
+            color: #ff6b6b;
+            border: 1px solid rgba(255, 50, 50, 0.35);
+            border-radius: 7px;
+            padding: 6px 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-sil:hover {
+            background: rgba(255, 50, 50, 0.28);
+        }
+
+        .alt-kart {
+            background: rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            padding: 16px;
+            margin-bottom: 14px;
+        }
+
+        .alt-kart-ust {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            color: #FFD700;
+            font-weight: 600;
+            font-size: 0.92rem;
+        }
+
+        .durum-cubugu {
+            position: sticky;
+            bottom: 16px;
+            background: rgba(17, 17, 17, 0.95);
+            border: 1px solid rgba(255, 215, 0, 0.35);
+            border-radius: 12px;
+            padding: 14px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+            z-index: 20;
+        }
+
+        .durum-mesaj {
             font-size: 0.9rem;
-            display: none;
+            color: #ccc;
+        }
+
+        .durum-mesaj.basari { color: #4ade80; }
+        .durum-mesaj.hata { color: #ff5555; }
+
+        .sayfa-link-kart {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
         }
     </style>
 </head>
@@ -92,60 +281,680 @@
 
     <div id="navbar-placeholder"></div>
 
+    <div class="panel-kapsayici">
+        <!-- GİRİŞ EKRANI -->
+        <div id="panel-giris" class="giris-kutu" style="display: none;">
+            <h2>YÖNETİCİ GİRİŞİ</h2>
+            <p>Devam etmek için yönetici şifresini girin.</p>
+            <div class="form-grup">
+                <input type="password" id="panel-sifre" placeholder="Şifre..." style="text-align: center;">
+            </div>
+            <div id="panel-giris-hata" class="hata-text" style="display: none;">Hatalı şifre!</div>
+            <button id="panel-giris-btn" class="btn-ana" style="width: 100%;">Giriş Yap</button>
+        </div>
 
-    <div class="admin-kutu">
-        <h2>İletişim Bilgileri Güncelle</h2>
-        <div class="form-grup">
-            <label>Yeni E-Posta Adresi:</label>
-            <input type="email" id="yeni-eposta" placeholder="ornek@gmail.com">
+        <!-- ANA YÖNETİM PANELİ -->
+        <div id="panel-icerik" style="display: none;">
+            <div class="panel-ust">
+                <div>
+                    <h1>Site Yönetim Paneli</h1>
+                    <p>Metinleri ve incelemeleri kod açmadan güncelleyebilirsin.</p>
+                </div>
+                <div style="display: flex; gap: 10px;">
+                    <a href="index.html" class="btn-ikincil">Siteyi Gör</a>
+                    <button id="cikis-btn" class="btn-sil">Çıkış Yap</button>
+                </div>
+            </div>
+
+            <div class="sekmeler">
+                <button class="sekme-btn aktif" data-sekme="anasayfa">🏠 Ana Sayfa</button>
+                <button class="sekme-btn" data-sekme="incelemeler">📝 İncelemeler</button>
+                <button class="sekme-btn" data-sekme="sayfalar">📄 Diğer Sayfalar</button>
+            </div>
+
+            <!-- SEKME 1: ANA SAYFA -->
+            <div id="sekme-anasayfa" class="sekme-icerik aktif">
+                <div class="bolum-karti">
+                    <h3>Üst Alan & İletişim</h3>
+                    <div class="alan-grid">
+                        <div class="form-grup">
+                            <label>İsim Başlığı</label>
+                            <input type="text" id="site-isim">
+                        </div>
+                        <div class="form-grup">
+                            <label>E-Posta</label>
+                            <input type="email" id="site-eposta">
+                        </div>
+                        <div class="form-grup">
+                            <label>Telefon</label>
+                            <input type="text" id="site-telefon">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bolum-karti">
+                    <h3>
+                        <span>Hakkımda Bölümü</span>
+                        <button type="button" id="paragraf-ekle-btn" class="btn-ikincil">+ Paragraf Ekle</button>
+                    </h3>
+                    <div class="alan-grid">
+                        <div class="form-grup">
+                            <label>Bölüm Başlığı</label>
+                            <input type="text" id="hakkimda-baslik">
+                        </div>
+                        <div class="form-grup">
+                            <label>Alt Başlık (isteğe bağlı)</label>
+                            <input type="text" id="hakkimda-alt-baslik">
+                        </div>
+                    </div>
+                    <div id="paragraflar-listesi"></div>
+
+                    <div class="form-grup" style="margin-top: 16px;">
+                        <label>Çalışmalarım Başlığı</label>
+                        <input type="text" id="calismalar-baslik">
+                    </div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                        <span style="color:#bbb; font-size:0.88rem;">Çalışma Kutuları</span>
+                        <button type="button" id="calisma-ekle-btn" class="btn-ikincil">+ Çalışma Ekle</button>
+                    </div>
+                    <div id="calismalar-listesi"></div>
+                </div>
+
+                <div class="bolum-karti">
+                    <h3>
+                        <span>Projeler Bölümü</span>
+                        <button type="button" id="proje-ekle-btn" class="btn-ikincil">+ Yeni Proje Ekle</button>
+                    </h3>
+                    <div class="alan-grid">
+                        <div class="form-grup">
+                            <label>Bölüm Başlığı</label>
+                            <input type="text" id="projeler-baslik">
+                        </div>
+                        <div class="form-grup">
+                            <label>Alt Metin</label>
+                            <input type="text" id="projeler-alt">
+                        </div>
+                    </div>
+                    <div id="projeler-listesi"></div>
+                </div>
+
+                <div class="bolum-karti">
+                    <h3>İletişim Formu Bölümü</h3>
+                    <div class="alan-grid">
+                        <div class="form-grup">
+                            <label>Bölüm Başlığı</label>
+                            <input type="text" id="iletisim-baslik">
+                        </div>
+                        <div class="form-grup">
+                            <label>Alt Metin</label>
+                            <input type="text" id="iletisim-alt">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="durum-cubugu">
+                    <span id="site-durum" class="durum-mesaj">Değişiklikler GitHub üzerinden tüm ziyaretçiler için yayınlanır.</span>
+                    <button id="site-kaydet-btn" class="btn-ana">Ana Sayfayı Kaydet ve Yayınla</button>
+                </div>
+            </div>
+
+            <!-- SEKME 2: İNCELEMELER -->
+            <div id="sekme-incelemeler" class="sekme-icerik">
+                <div class="bolum-karti">
+                    <h3>İncelemeler Sayfa Başlığı</h3>
+                    <div class="alan-grid">
+                        <div class="form-grup">
+                            <label>Ana Başlık</label>
+                            <input type="text" id="inc-sayfa-baslik">
+                        </div>
+                        <div class="form-grup">
+                            <label>Açıklama</label>
+                            <input type="text" id="inc-sayfa-alt">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bolum-karti">
+                    <h3>+ Yeni İnceleme Ekle</h3>
+                    <div class="alan-grid">
+                        <div class="form-grup">
+                            <label>Kategori</label>
+                            <select id="yeni-inc-kategori">
+                                <option value="oyun">Oyun</option>
+                                <option value="dizi">Dizi</option>
+                                <option value="film">Film</option>
+                            </select>
+                        </div>
+                        <div class="form-grup">
+                            <label>Başlık</label>
+                            <input type="text" id="yeni-inc-baslik" placeholder="Örn: Hollow Knight">
+                        </div>
+                        <div class="form-grup">
+                            <label>Puan (1–5 Yıldız)</label>
+                            <select id="yeni-inc-puan">
+                                <option value="5">★★★★★ (5/5)</option>
+                                <option value="4" selected>★★★★☆ (4/5)</option>
+                                <option value="3">★★★☆☆ (3/5)</option>
+                                <option value="2">★★☆☆☆ (2/5)</option>
+                                <option value="1">★☆☆☆☆ (1/5)</option>
+                            </select>
+                        </div>
+                        <div class="form-grup">
+                            <label>Detay Linki (isteğe bağlı)</label>
+                            <input type="text" id="yeni-inc-link" value="#">
+                        </div>
+                    </div>
+                    <div class="form-grup">
+                        <label>İnceleme Metni</label>
+                        <textarea id="yeni-inc-metin" rows="3" placeholder="Düşüncelerini yaz..."></textarea>
+                    </div>
+                    <button type="button" id="yeni-inc-ekle-btn" class="btn-ikincil">+ Listeye Ekle</button>
+                </div>
+
+                <div class="bolum-karti">
+                    <h3>Mevcut İncelemeler</h3>
+                    <div id="incelemeler-listesi"></div>
+                </div>
+
+                <div class="durum-cubugu">
+                    <span id="inc-durum" class="durum-mesaj">Yeni inceleme ekledikten sonra "Kaydet ve Yayınla" butonuna basmayı unutma.</span>
+                    <button id="inc-kaydet-btn" class="btn-ana">İncelemeleri Kaydet ve Yayınla</button>
+                </div>
+            </div>
+
+            <!-- SEKME 3: DİĞER SAYFALAR -->
+            <div id="sekme-sayfalar" class="sekme-icerik">
+                <div class="bolum-karti sayfa-link-kart">
+                    <div>
+                        <h3 style="margin-bottom:4px;">Ana Sayfa (Portfolyo)</h3>
+                        <span style="color:#888; font-size:0.85rem;">index.html — İçeriği "Ana Sayfa" sekmesinden düzenlenir.</span>
+                    </div>
+                    <a href="index.html" class="btn-ikincil">Sayfayı Aç</a>
+                </div>
+                <div class="bolum-karti sayfa-link-kart">
+                    <div>
+                        <h3 style="margin-bottom:4px;">İncelemeler</h3>
+                        <span style="color:#888; font-size:0.85rem;">incelemeler.html — İçeriği "İncelemeler" sekmesinden düzenlenir.</span>
+                    </div>
+                    <a href="incelemeler.html" class="btn-ikincil">Sayfayı Aç</a>
+                </div>
+                <div class="bolum-karti sayfa-link-kart">
+                    <div>
+                        <h3 style="margin-bottom:4px;">🎃 Halloween Escape Oyunu</h3>
+                        <span style="color:#888; font-size:0.85rem;">Halloween.html — 10 geniş haritalı parkur oyunu.</span>
+                    </div>
+                    <a href="Halloween.html" class="btn-ikincil">Oyunu Aç</a>
+                </div>
+                <div class="bolum-karti sayfa-link-kart">
+                    <div>
+                        <h3 style="margin-bottom:4px;">Kedi Abdest</h3>
+                        <span style="color:#888; font-size:0.85rem;">abdest.html — Etkileşimli sayaç sayfası.</span>
+                    </div>
+                    <a href="abdest.html" class="btn-ikincil">Sayfayı Aç</a>
+                </div>
+            </div>
         </div>
-        <div class="form-grup">
-            <label>Yeni Telefon Numarası:</label>
-            <input type="text" id="yeni-telefon" placeholder="+90 5xx xxx xx xx">
-        </div>
-        <button id="kaydet-btn">Değişiklikleri Kaydet</button>
-        <div id="basari-mesaji" class="mesaj">Bilgiler başarıyla güncellendi!</div>
     </div>
 
     <script>
-    
-    document.addEventListener('DOMContentLoaded', () => {
-        
-        
-        const epostaInput = document.getElementById('yeni-eposta');
-        const telefonInput = document.getElementById('yeni-telefon');
-        const kaydetBtn = document.getElementById('kaydet-btn');
-        const mesaj = document.getElementById('basari-mesaji');
+        const ADMIN_API_URL = 'https://spotify-backend-two-mauve.vercel.app/api/admin';
 
-       
-        const mevcutEposta = localStorage.getItem('samed_eposta');
-        const mevcutTelefon = localStorage.getItem('samed_telefon');
-        
-        if (mevcutEposta && epostaInput) epostaInput.value = mevcutEposta;
-        if (mevcutTelefon && telefonInput) telefonInput.value = mevcutTelefon;
+        let siteVeri = null;
+        let incelemeVeri = null;
 
-        
-        if (kaydetBtn) {
-            kaydetBtn.addEventListener('click', (e) => {
-                e.preventDefault(); 
+        const girisKutu = document.getElementById('panel-giris');
+        const panelIcerik = document.getElementById('panel-icerik');
+        const sifreInput = document.getElementById('panel-sifre');
+        const girisBtn = document.getElementById('panel-giris-btn');
+        const girisHata = document.getElementById('panel-giris-hata');
 
-              
-                if (epostaInput) localStorage.setItem('samed_eposta', epostaInput.value);
-                if (telefonInput) localStorage.setItem('samed_telefon', telefonInput.value);
+        function tokenGetir() {
+            return sessionStorage.getItem('admin_token') || '';
+        }
 
-            
-                if (mesaj) {
-                    mesaj.style.display = 'block';
-                    setTimeout(() => {
-                        mesaj.style.display = 'none';
-                    }, 3000);
-                }
-                
+        async function oturumuDogrula() {
+            const token = tokenGetir();
+            if (!token) return false;
+            try {
+                const res = await fetch(ADMIN_API_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({ action: 'verify' })
                 });
+                return res.ok;
+            } catch {
+                return false;
             }
-    });
-</script>
+        }
 
+        async function paneliBaslat() {
+            const gecerli = await oturumuDogrula();
+            if (!gecerli) {
+                sessionStorage.removeItem('admin_token');
+                panelIcerik.style.display = 'none';
+                girisKutu.style.display = 'block';
+                return;
+            }
+            girisKutu.style.display = 'none';
+            panelIcerik.style.display = 'block';
+            await verileriYukle();
+        }
+
+        girisBtn.addEventListener('click', async () => {
+            const sifre = sifreInput.value;
+            if (!sifre) return;
+            girisBtn.disabled = true;
+            girisBtn.textContent = 'Kontrol ediliyor...';
+            girisHata.style.display = 'none';
+            try {
+                const res = await fetch(ADMIN_API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ action: 'login', password: sifre })
+                });
+                const data = await res.json();
+                if (res.ok && data.ok && data.token) {
+                    sessionStorage.setItem('admin_token', data.token);
+                    sifreInput.value = '';
+                    await paneliBaslat();
+                } else {
+                    girisHata.textContent = data.error || 'Hatalı şifre!';
+                    girisHata.style.display = 'block';
+                }
+            } catch {
+                girisHata.textContent = 'Sunucuya bağlanılamadı!';
+                girisHata.style.display = 'block';
+            } finally {
+                girisBtn.disabled = false;
+                girisBtn.textContent = 'Giriş Yap';
+            }
+        });
+
+        sifreInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') girisBtn.click();
+        });
+
+        document.getElementById('cikis-btn').addEventListener('click', () => {
+            sessionStorage.removeItem('admin_token');
+            paneliBaslat();
+        });
+
+        // Sekme geçişleri
+        document.querySelectorAll('.sekme-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.sekme-btn').forEach(b => b.classList.remove('aktif'));
+                document.querySelectorAll('.sekme-icerik').forEach(s => s.classList.remove('aktif'));
+                btn.classList.add('aktif');
+                document.getElementById('sekme-' + btn.dataset.sekme).classList.add('aktif');
+            });
+        });
+
+        async function verileriYukle() {
+            const [siteRes, incRes] = await Promise.all([
+                fetch('data/site.json?v=' + Date.now()),
+                fetch('data/incelemeler.json?v=' + Date.now())
+            ]);
+            siteVeri = await siteRes.json();
+            incelemeVeri = await incRes.json();
+            siteFormunuDoldur();
+            incelemeFormunuDoldur();
+        }
+
+        function siteFormunuDoldur() {
+            document.getElementById('site-isim').value = siteVeri.hero?.isim || '';
+            document.getElementById('site-eposta').value = siteVeri.hero?.eposta || '';
+            document.getElementById('site-telefon').value = siteVeri.hero?.telefon || '';
+
+            document.getElementById('hakkimda-baslik').value = siteVeri.hakkimda?.baslik || '';
+            document.getElementById('hakkimda-alt-baslik').value = siteVeri.hakkimda?.altBaslik || '';
+            document.getElementById('calismalar-baslik').value = siteVeri.hakkimda?.calismalarBaslik || '';
+
+            document.getElementById('projeler-baslik').value = siteVeri.projeler?.baslik || '';
+            document.getElementById('projeler-alt').value = siteVeri.projeler?.altMetin || '';
+
+            document.getElementById('iletisim-baslik').value = siteVeri.iletisim?.baslik || '';
+            document.getElementById('iletisim-alt').value = siteVeri.iletisim?.altMetin || '';
+
+            paragraflariCiz();
+            calismalariCiz();
+            projeleriCiz();
+        }
+
+        function paragraflariCiz() {
+            const kap = document.getElementById('paragraflar-listesi');
+            kap.innerHTML = '';
+            (siteVeri.hakkimda.paragraflar || []).forEach((metin, idx) => {
+                const kart = document.createElement('div');
+                kart.className = 'alt-kart';
+                const ust = document.createElement('div');
+                ust.className = 'alt-kart-ust';
+                ust.innerHTML = `<span>Paragraf ${idx + 1}</span>`;
+                const sil = document.createElement('button');
+                sil.type = 'button';
+                sil.className = 'btn-sil';
+                sil.textContent = 'Sil';
+                sil.onclick = () => {
+                    siteVeri.hakkimda.paragraflar.splice(idx, 1);
+                    paragraflariCiz();
+                };
+                ust.appendChild(sil);
+
+                const ta = document.createElement('textarea');
+                ta.rows = 2;
+                ta.value = metin;
+                ta.oninput = () => { siteVeri.hakkimda.paragraflar[idx] = ta.value; };
+                kart.append(ust, ta);
+                kap.appendChild(kart);
+            });
+        }
+
+        document.getElementById('paragraf-ekle-btn').addEventListener('click', () => {
+            siteVeri.hakkimda.paragraflar.push('');
+            paragraflariCiz();
+        });
+
+        function calismalariCiz() {
+            const kap = document.getElementById('calismalar-listesi');
+            kap.innerHTML = '';
+            (siteVeri.hakkimda.calismalar || []).forEach((item, idx) => {
+                const kart = document.createElement('div');
+                kart.className = 'alt-kart';
+                const ust = document.createElement('div');
+                ust.className = 'alt-kart-ust';
+                ust.innerHTML = `<span>Çalışma ${idx + 1}</span>`;
+                const sil = document.createElement('button');
+                sil.type = 'button';
+                sil.className = 'btn-sil';
+                sil.textContent = 'Sil';
+                sil.onclick = () => {
+                    siteVeri.hakkimda.calismalar.splice(idx, 1);
+                    calismalariCiz();
+                };
+                ust.appendChild(sil);
+
+                const grid = document.createElement('div');
+                grid.className = 'alan-grid';
+                const inpBaslik = document.createElement('input');
+                inpBaslik.placeholder = 'Başlık';
+                inpBaslik.value = item.baslik || '';
+                inpBaslik.oninput = () => { item.baslik = inpBaslik.value; };
+
+                const inpAciklama = document.createElement('input');
+                inpAciklama.placeholder = 'Açıklama';
+                inpAciklama.value = item.aciklama || '';
+                inpAciklama.oninput = () => { item.aciklama = inpAciklama.value; };
+
+                grid.append(inpBaslik, inpAciklama);
+                kart.append(ust, grid);
+                kap.appendChild(kart);
+            });
+        }
+
+        document.getElementById('calisma-ekle-btn').addEventListener('click', () => {
+            siteVeri.hakkimda.calismalar.push({ baslik: '', aciklama: '' });
+            calismalariCiz();
+        });
+
+        function projeleriCiz() {
+            const kap = document.getElementById('projeler-listesi');
+            kap.innerHTML = '';
+            (siteVeri.projeler.kartlar || []).forEach((proje, idx) => {
+                const kart = document.createElement('div');
+                kart.className = 'alt-kart';
+                const ust = document.createElement('div');
+                ust.className = 'alt-kart-ust';
+                ust.innerHTML = `<span>Proje ${idx + 1}: ${proje.ad || 'Yeni Proje'}</span>`;
+                const sil = document.createElement('button');
+                sil.type = 'button';
+                sil.className = 'btn-sil';
+                sil.textContent = 'Sil';
+                sil.onclick = () => {
+                    siteVeri.projeler.kartlar.splice(idx, 1);
+                    projeleriCiz();
+                };
+                ust.appendChild(sil);
+
+                const grid = document.createElement('div');
+                grid.className = 'alan-grid';
+
+                const inpAd = document.createElement('input');
+                inpAd.placeholder = 'Proje Adı';
+                inpAd.value = proje.ad || '';
+                inpAd.oninput = () => { proje.ad = inpAd.value; };
+
+                const inpLink = document.createElement('input');
+                inpLink.placeholder = 'Link (boş bırakılabilir)';
+                inpLink.value = proje.link ?? '';
+                inpLink.oninput = () => { proje.link = inpLink.value; };
+
+                const selDurum = document.createElement('select');
+                [
+                    { sinif: 'durum-tamam', metin: 'Geliştirilmiş' },
+                    { sinif: 'durum-suruyor', metin: 'Geliştirme Aşamasında' },
+                    { sinif: 'durum-pasif', metin: 'Geliştirilmemiş' }
+                ].forEach(opt => {
+                    const o = document.createElement('option');
+                    o.value = opt.sinif;
+                    o.textContent = opt.metin;
+                    if (proje.durumSinif === opt.sinif) o.selected = true;
+                    selDurum.appendChild(o);
+                });
+                selDurum.onchange = () => {
+                    proje.durumSinif = selDurum.value;
+                    proje.durum = selDurum.options[selDurum.selectedIndex].textContent;
+                };
+
+                const inpEtiket = document.createElement('input');
+                inpEtiket.placeholder = 'Etiketler (virgülle: JS, HTML)';
+                inpEtiket.value = (proje.etiketler || []).join(', ');
+                inpEtiket.oninput = () => {
+                    proje.etiketler = inpEtiket.value.split(',').map(s => s.trim()).filter(Boolean);
+                };
+
+                grid.append(inpAd, inpLink, selDurum, inpEtiket);
+
+                const ta = document.createElement('textarea');
+                ta.rows = 2;
+                ta.style.marginTop = '10px';
+                ta.placeholder = 'Proje açıklaması';
+                ta.value = proje.aciklama || '';
+                ta.oninput = () => { proje.aciklama = ta.value; };
+
+                kart.append(ust, grid, ta);
+                kap.appendChild(kart);
+            });
+        }
+
+        document.getElementById('proje-ekle-btn').addEventListener('click', () => {
+            siteVeri.projeler.kartlar.push({
+                ad: 'Yeni Proje',
+                aciklama: '',
+                durum: 'Geliştirme Aşamasında',
+                durumSinif: 'durum-suruyor',
+                link: '',
+                etiketler: ['JS']
+            });
+            projeleriCiz();
+        });
+
+        function incelemeFormunuDoldur() {
+            document.getElementById('inc-sayfa-baslik').value = incelemeVeri.baslik || '';
+            document.getElementById('inc-sayfa-alt').value = incelemeVeri.altMetin || '';
+            incelemeleriCiz();
+        }
+
+        function kategoriEtiketiGetir(kat) {
+            if (kat === 'dizi') return 'Dizi';
+            if (kat === 'film') return 'Film';
+            return 'Oyun';
+        }
+
+        function incelemeleriCiz() {
+            const kap = document.getElementById('incelemeler-listesi');
+            kap.innerHTML = '';
+            (incelemeVeri.incelemeler || []).forEach((item, idx) => {
+                const kart = document.createElement('div');
+                kart.className = 'alt-kart';
+                const ust = document.createElement('div');
+                ust.className = 'alt-kart-ust';
+                ust.innerHTML = `<span>${item.baslik || 'İnceleme'} (${item.kategoriEtiketi || item.kategori})</span>`;
+                const sil = document.createElement('button');
+                sil.type = 'button';
+                sil.className = 'btn-sil';
+                sil.textContent = 'Sil';
+                sil.onclick = () => {
+                    incelemeVeri.incelemeler.splice(idx, 1);
+                    incelemeleriCiz();
+                };
+                ust.appendChild(sil);
+
+                const grid = document.createElement('div');
+                grid.className = 'alan-grid';
+
+                const selKat = document.createElement('select');
+                ['oyun', 'dizi', 'film'].forEach(k => {
+                    const o = document.createElement('option');
+                    o.value = k;
+                    o.textContent = kategoriEtiketiGetir(k);
+                    if (item.kategori === k) o.selected = true;
+                    selKat.appendChild(o);
+                });
+                selKat.onchange = () => {
+                    item.kategori = selKat.value;
+                    item.kategoriEtiketi = kategoriEtiketiGetir(selKat.value);
+                };
+
+                const inpBaslik = document.createElement('input');
+                inpBaslik.value = item.baslik || '';
+                inpBaslik.oninput = () => { item.baslik = inpBaslik.value; };
+
+                const selPuan = document.createElement('select');
+                [5, 4, 3, 2, 1].forEach(p => {
+                    const o = document.createElement('option');
+                    o.value = p;
+                    o.textContent = `${'★'.repeat(p)}${'☆'.repeat(5 - p)} (${p}/5)`;
+                    if (Number(item.puan) === p) o.selected = true;
+                    selPuan.appendChild(o);
+                });
+                selPuan.onchange = () => { item.puan = Number(selPuan.value); };
+
+                const inpLink = document.createElement('input');
+                inpLink.value = item.link || '#';
+                inpLink.oninput = () => { item.link = inpLink.value; };
+
+                grid.append(selKat, inpBaslik, selPuan, inpLink);
+
+                const ta = document.createElement('textarea');
+                ta.rows = 2;
+                ta.style.marginTop = '10px';
+                ta.value = item.metin || '';
+                ta.oninput = () => { item.metin = ta.value; };
+
+                kart.append(ust, grid, ta);
+                kap.appendChild(kart);
+            });
+        }
+
+        document.getElementById('yeni-inc-ekle-btn').addEventListener('click', () => {
+            const kat = document.getElementById('yeni-inc-kategori').value;
+            const baslik = document.getElementById('yeni-inc-baslik').value.trim();
+            const puan = Number(document.getElementById('yeni-inc-puan').value);
+            const link = document.getElementById('yeni-inc-link').value.trim() || '#';
+            const metin = document.getElementById('yeni-inc-metin').value.trim();
+
+            if (!baslik || !metin) {
+                const durum = document.getElementById('inc-durum');
+                durum.className = 'durum-mesaj hata';
+                durum.textContent = 'Yeni inceleme için en azından Başlık ve Metin girmelisin.';
+                return;
+            }
+
+            incelemeVeri.incelemeler.unshift({
+                kategori: kat,
+                kategoriEtiketi: kategoriEtiketiGetir(kat),
+                baslik,
+                puan,
+                metin,
+                link
+            });
+
+            document.getElementById('yeni-inc-baslik').value = '';
+            document.getElementById('yeni-inc-metin').value = '';
+            document.getElementById('yeni-inc-link').value = '#';
+            incelemeleriCiz();
+
+            const durum = document.getElementById('inc-durum');
+            durum.className = 'durum-mesaj basari';
+            durum.textContent = `"${baslik}" listeye eklendi. Yayınlamak için Kaydet'e bas.`;
+        });
+
+        async function githubaKaydet(target, data, durumEl, btnEl) {
+            btnEl.disabled = true;
+            const eskiMetin = btnEl.textContent;
+            btnEl.textContent = 'Kaydediliyor...';
+            durumEl.className = 'durum-mesaj';
+            durumEl.textContent = 'GitHub deposuna kaydediliyor...';
+
+            try {
+                const res = await fetch(ADMIN_API_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${tokenGetir()}`
+                    },
+                    body: JSON.stringify({ action: 'update', target, data })
+                });
+                const sonuc = await res.json();
+
+                if (res.status === 401) {
+                    sessionStorage.removeItem('admin_token');
+                    await paneliBaslat();
+                    return;
+                }
+
+                if (res.ok && sonuc.ok) {
+                    durumEl.className = 'durum-mesaj basari';
+                    durumEl.textContent = 'Kaydedildi! GitHub Pages ~20-30 saniye içinde herkes için güncellenecek.';
+                } else {
+                    durumEl.className = 'durum-mesaj hata';
+                    durumEl.textContent = sonuc.error || 'Kaydetme sırasında bir hata oluştu.';
+                }
+            } catch {
+                durumEl.className = 'durum-mesaj hata';
+                durumEl.textContent = 'Sunucuya bağlanılamadı.';
+            } finally {
+                btnEl.disabled = false;
+                btnEl.textContent = eskiMetin;
+            }
+        }
+
+        document.getElementById('site-kaydet-btn').addEventListener('click', () => {
+            siteVeri.hero.isim = document.getElementById('site-isim').value;
+            siteVeri.hero.eposta = document.getElementById('site-eposta').value;
+            siteVeri.hero.telefon = document.getElementById('site-telefon').value;
+            siteVeri.hakkimda.baslik = document.getElementById('hakkimda-baslik').value;
+            siteVeri.hakkimda.altBaslik = document.getElementById('hakkimda-alt-baslik').value;
+            siteVeri.hakkimda.calismalarBaslik = document.getElementById('calismalar-baslik').value;
+            siteVeri.projeler.baslik = document.getElementById('projeler-baslik').value;
+            siteVeri.projeler.altMetin = document.getElementById('projeler-alt').value;
+            siteVeri.iletisim.baslik = document.getElementById('iletisim-baslik').value;
+            siteVeri.iletisim.altMetin = document.getElementById('iletisim-alt').value;
+
+            githubaKaydet('site', siteVeri, document.getElementById('site-durum'), document.getElementById('site-kaydet-btn'));
+        });
+
+        document.getElementById('inc-kaydet-btn').addEventListener('click', () => {
+            incelemeVeri.baslik = document.getElementById('inc-sayfa-baslik').value;
+            incelemeVeri.altMetin = document.getElementById('inc-sayfa-alt').value;
+
+            githubaKaydet('incelemeler', incelemeVeri, document.getElementById('inc-durum'), document.getElementById('inc-kaydet-btn'));
+        });
+
+        document.addEventListener('DOMContentLoaded', paneliBaslat);
+    </script>
     <script src="java/app.js"></script>
 </body>
 </html>

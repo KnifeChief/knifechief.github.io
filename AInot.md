@@ -26,3 +26,13 @@
    - 10 bölümün tamamı `1150x600` ile `1800x1000` arasında geniş, duvardan geçmeyen hayalet devriyeli ve erişilebilir balkabaklı gerçek haritalar olarak yeniden tasarlandı.
    - Kazanılan yıldızların `localStorage` (`halloween_yildizlar`) ile bölüm seçim ekranında gösterilmesi sağlandı.
 
+## 2026-12-03 — Güvenli Admin Paneli ve JSON CMS Sistemi
+1. **Backend (`spotify-backend/api/admin.js`):**
+   - `ADMIN_PASSWORD` doğrulaması (timing-safe karşılaştırma), HMAC-SHA256 imzalı oturum token'ı ve `GITHUB_TOKEN` üzerinden `data/site.json` ve `data/incelemeler.json` dosyalarını güncelleyen serverless endpoint eklendi.
+2. **Dinamik İçerik (`data/site.json`, `data/incelemeler.json`, `java/app.js`):**
+   - Ana sayfa ve incelemeler sayfası JSON dosyalarından dinamik veri okuyacak şekilde güncellendi; kasıtlı boş `Quackua` linki (`href=""`) korundu.
+3. **Güvenli Yönetim Paneli (`admin311087.html`, `java/indexhelper2.js`):**
+   - İstemci kodundaki sabit şifre (`"1234"`) kaldırıldı; giriş modalı ve `admin311087.html` doğrudan sunucu doğrulamasına bağlandı.
+   - Ana Sayfa (metinler, iletişim, hakkımda, çalışmalar, projeler), İncelemeler (yeni inceleme ekleme/düzenleme/silme) ve Diğer Sayfalar sekmeli yönetim arayüzü oluşturuldu.
+
+
