@@ -749,6 +749,10 @@ body {
 
 .sol-kapsayici { left: 8%; }
 .sag-kapsayici { right: 8%; }
+.ust-balon { top: 28%; }
+.alt-balon { top: 58%; }
+.sol-kapsayici.alt-balon { left: 11%; }
+.sag-kapsayici.alt-balon { right: 11%; }
 
 /* Havada sürekli asılı kalma animasyonu */
 .balon-yuzen {
@@ -1412,8 +1416,8 @@ body {
     .hakkimda-bolumu { padding-inline: 96px; }
     .hakkimda-grid { width: 100%; }
     .balon-kapsayici { display: block; }
-    .sol-kapsayici { left: 16px; }
-    .sag-kapsayici { right: 16px; }
+    .sol-kapsayici, .sol-kapsayici.alt-balon { left: 16px; }
+    .sag-kapsayici, .sag-kapsayici.alt-balon { right: 16px; }
     .baloncuk-govde {
         width: 64px;
         height: 64px;
@@ -1423,8 +1427,8 @@ body {
 
 @media screen and (max-width: 600px) {
     .hakkimda-bolumu { padding-inline: 68px; }
-    .sol-kapsayici { left: 10px; }
-    .sag-kapsayici { right: 10px; }
+    .sol-kapsayici, .sol-kapsayici.alt-balon { left: 10px; }
+    .sag-kapsayici, .sag-kapsayici.alt-balon { right: 10px; }
     .baloncuk-govde {
         width: 48px;
         height: 48px;

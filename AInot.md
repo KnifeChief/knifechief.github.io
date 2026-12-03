@@ -36,5 +36,7 @@
    - Ana Sayfa (metinler, iletişim, hakkımda, çalışmalar, projeler), İncelemeler (yeni inceleme ekleme/düzenleme/silme) ve Diğer Sayfalar sekmeli yönetim arayüzü oluşturuldu.
 4. **Oyun Ekranı Fare Yıldız İzi (`java/indexhelper2.js`):**
    - Fare `.oyun-kapsayici` içindeyken yıldız partiküllerinin (`yildiz-izi`) oluşmaması, dışına çıkınca oluşması sağlandı.
+5. **Hakkımda Baloncukları (`index.html`, `css/yazi.css`):**
+   - `HTML` ve `CSS` baloncuklarına uyumlu konumlarda `JS` (sol alt) ve `C#` (sağ alt) baloncukları eklendi.
 
 

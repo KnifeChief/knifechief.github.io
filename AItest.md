@@ -96,5 +96,14 @@ Tüm bölümler için `startValid: True`, `pumpkinsReachable: 3/3`, `finishReach
   - Fare `.oyun-kapsayici` dışına çıktığında oluşan `.yildiz-izi` sayısı: `2`
   - Sayfa JS hatası (`pageerror`): `0`
 
+---
+
+## 2026-12-03 — Hakkımda Baloncukları (`HTML`, `JS`, `CSS`, `C#`) Testi
+- `index.html` üzerinde Playwright ile masaüstü (`1280x800`) ve mobil (`390x844`) görünümler test edildi:
+  - 4 baloncuk (`HTML`, `JS`, `CSS`, `C#`) iki görünümde de çakışmasız (`bubble_overlaps=0`) yerleşti.
+  - `JS` baloncuğuna tıklama animasyonu (`opacity: 0` patlama) doğrulandı.
+  - Sayfa JS hatası (`pageerror`): `0`
+
+
 
 
