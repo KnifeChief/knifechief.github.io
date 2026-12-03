@@ -5,6 +5,14 @@
     {
       "kategori": "oyun",
       "kategoriEtiketi": "Oyun",
+      "baslik": "Dead By Daylight",
+      "puan": 5,
+      "metin": "Sosyal ortamına doğru zamanda girersen eğlenceli ortama sahip güzel oyun",
+      "link": "#"
+    },
+    {
+      "kategori": "oyun",
+      "kategoriEtiketi": "Oyun",
       "baslik": "Ready or Not",
       "puan": 4,
       "metin": "Taktiksel atış mekanikleri ve CQB (yakın mesafe çatışma) atmosferi harika. Ancak yapay zekanın bazen duvar arkasından insanüstü tepkiler vermesi genel deneyimi biraz baltalayabiliyor.",
