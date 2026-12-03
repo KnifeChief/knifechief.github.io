@@ -38,5 +38,8 @@
    - Fare `.oyun-kapsayici` içindeyken yıldız partiküllerinin (`yildiz-izi`) oluşmaması, dışına çıkınca oluşması sağlandı.
 5. **Hakkımda Baloncukları (`index.html`, `css/yazi.css`):**
    - `HTML` ve `CSS` baloncuklarına uyumlu konumlarda `JS` (sol alt) ve `C#` (sağ alt) baloncukları eklendi.
+6. **Tam Mobil Entegrasyon & Oyun Sürükleme Barı (`Halloween.html`, `css/yazi.css`, `incelemeler.html`, `admin311087.html`):**
+   - Tüm sayfalarda `390x844` ve `360x740` mobil ekranlarda yatay taşma ve sabit navbar çakışması giderildi.
+   - `Halloween.html` içine mobil ekranlar için dokunmatik sürükleme barı (`#sanal-joystick`) ve mobil yeniden başlat butonu (`#btn-mobil-yeniden`) eklendi.
 
 

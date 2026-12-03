@@ -1500,7 +1500,7 @@ body {
 
 /* Üzerine gelince sağa doğru EKSİKSİZ ve UZUN açılma */
 .spotify-mini-modul:hover {
-    max-width: 400px; /* Çizimindeki gibi uzun şarkı isimlerine devasa bir alan veriyoruz */
+    max-width: min(400px, calc(100vw - 36px)); /* Mobilde ekran dışına taşmasını engeller */
     padding: 5px 20px 5px 5px; /* Sağ taraftan rahat bir boşluk bırakıyoruz */
     background: rgba(30, 215, 96, 0.15);
     border-color: rgba(30, 215, 96, 0.6);

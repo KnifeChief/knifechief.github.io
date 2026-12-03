@@ -157,6 +157,132 @@
             opacity: 0;
             transition: opacity 0.5s;
             z-index: 6;
+            white-space: nowrap;
+        }
+
+        /* --- MOBİL SÜRÜKLEME BARI (SANAL JOYSTICK) --- */
+        .mobil-kontrol-alani {
+            display: none;
+            width: 100%;
+            max-width: 800px;
+            margin-top: 14px;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            z-index: 5;
+            user-select: none;
+        }
+
+        .sanal-joystick {
+            position: relative;
+            width: 104px;
+            height: 104px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.04);
+            border: 2px solid rgba(255, 215, 0, 0.45);
+            box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.65), 0 0 16px rgba(255, 215, 0, 0.12);
+            touch-action: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .joystick-etiket {
+            position: absolute;
+            bottom: 8px;
+            font-size: 0.62rem;
+            color: rgba(255, 215, 0, 0.6);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            pointer-events: none;
+        }
+
+        .joystick-top {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #ffe66d, #FFD700);
+            box-shadow: 0 0 14px rgba(255, 215, 0, 0.6);
+            pointer-events: none;
+            transform: translate(0px, 0px);
+            transition: transform 0.08s ease-out;
+        }
+
+        .mobil-yeniden-btn {
+            background: rgba(255, 215, 0, 0.08);
+            color: #FFD700;
+            border: 1px solid rgba(255, 215, 0, 0.45);
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        @media screen and (max-width: 900px), (pointer: coarse) {
+            .mobil-kontrol-alani {
+                display: flex;
+            }
+        }
+
+        @media screen and (max-width: 768px) {
+            body {
+                padding: 108px 10px 24px;
+                justify-content: flex-start;
+                overflow-y: auto;
+            }
+
+            .oyun-kapsayici {
+                width: 100%;
+                max-width: 100%;
+                height: auto;
+                aspect-ratio: 8 / 5;
+                max-height: none;
+                box-sizing: border-box;
+            }
+
+            .oyun-baslik {
+                font-size: clamp(1.3rem, 5.8vw, 1.9rem);
+                letter-spacing: 1.5px;
+                margin-bottom: 10px;
+            }
+
+            .menu-btn {
+                width: min(220px, 76%);
+                padding: 9px 12px;
+                font-size: 0.9rem;
+                margin-bottom: 8px;
+            }
+
+            .level-grid {
+                gap: 8px;
+                margin-bottom: 14px;
+            }
+
+            .level-btn {
+                width: 44px;
+                height: 44px;
+                font-size: 1rem;
+            }
+
+            .yildiz-kutusu {
+                font-size: 2.1rem;
+                margin-bottom: 12px;
+            }
+
+            .oyun-hud {
+                top: 8px;
+                left: 12px;
+                right: 12px;
+                font-size: 0.88rem;
+            }
+
+            .kapi-uyari {
+                top: 32px;
+                font-size: 0.95rem;
+            }
         }
     </style>
 </head>
@@ -214,6 +340,14 @@
 
     </div>
 
+    <div class="mobil-kontrol-alani" id="mobil-kontrol-alani">
+        <div class="sanal-joystick" id="sanal-joystick" aria-label="Yön Sürükleme Çubuğu">
+            <div class="joystick-top" id="joystick-top"></div>
+            <span class="joystick-etiket">Sürükle</span>
+        </div>
+        <button type="button" class="mobil-yeniden-btn" id="btn-mobil-yeniden">↻ Yeniden Başlat</button>
+    </div>
+
     <script>
         const canvas = document.getElementById('oyunCanvas');
         const ctx = canvas.getContext('2d');
@@ -240,8 +374,9 @@
         let uyariZamanlayici = null;
         let sonKilitUyariZamani = 0;
 
-        // Kontroller (WASD + Yön Tuşları + R hızlı yeniden başlatma)
+        // Kontroller (WASD + Yön Tuşları + R hızlı yeniden başlatma + Mobil Sürükleme Barı)
         const tuslar = { w: false, a: false, s: false, d: false };
+        const mobilYon = { x: 0, y: 0 };
         const tusHaritasi = {
             w: 'w', arrowup: 'w',
             s: 's', arrowdown: 's',
@@ -249,11 +384,83 @@
             d: 'd', arrowright: 'd'
         };
 
+        const sanalJoystick = document.getElementById('sanal-joystick');
+        const joystickTop = document.getElementById('joystick-top');
+        let aktifPointerId = null;
+
+        function joystickSifirla() {
+            aktifPointerId = null;
+            mobilYon.x = 0;
+            mobilYon.y = 0;
+            if (joystickTop) {
+                joystickTop.style.transition = 'transform 0.12s ease-out';
+                joystickTop.style.transform = 'translate(0px, 0px)';
+            }
+        }
+
+        function joystickGuncelle(clientX, clientY) {
+            if (!sanalJoystick || !joystickTop) return;
+            const rect = sanalJoystick.getBoundingClientRect();
+            const merkezX = rect.left + rect.width / 2;
+            const merkezY = rect.top + rect.height / 2;
+            const maxYaricap = 32;
+
+            let dx = clientX - merkezX;
+            let dy = clientY - merkezY;
+            const mesafe = Math.hypot(dx, dy);
+            if (mesafe > maxYaricap) {
+                dx = (dx / mesafe) * maxYaricap;
+                dy = (dy / mesafe) * maxYaricap;
+            }
+
+            joystickTop.style.transition = 'none';
+            joystickTop.style.transform = `translate(${dx}px, ${dy}px)`;
+
+            const oranX = dx / maxYaricap;
+            const oranY = dy / maxYaricap;
+            const buyukluk = Math.hypot(oranX, oranY);
+            if (buyukluk < 0.15) {
+                mobilYon.x = 0;
+                mobilYon.y = 0;
+            } else {
+                mobilYon.x = oranX;
+                mobilYon.y = oranY;
+            }
+        }
+
+        if (sanalJoystick) {
+            sanalJoystick.addEventListener('pointerdown', (e) => {
+                e.preventDefault();
+                aktifPointerId = e.pointerId;
+                sanalJoystick.setPointerCapture(e.pointerId);
+                joystickGuncelle(e.clientX, e.clientY);
+            });
+            sanalJoystick.addEventListener('pointermove', (e) => {
+                if (e.pointerId !== aktifPointerId) return;
+                e.preventDefault();
+                joystickGuncelle(e.clientX, e.clientY);
+            });
+            sanalJoystick.addEventListener('pointerup', (e) => {
+                if (e.pointerId === aktifPointerId) joystickSifirla();
+            });
+            sanalJoystick.addEventListener('pointercancel', (e) => {
+                if (e.pointerId === aktifPointerId) joystickSifirla();
+            });
+        }
+
+        const mobilYenidenBtn = document.getElementById('btn-mobil-yeniden');
+        if (mobilYenidenBtn) {
+            mobilYenidenBtn.addEventListener('click', () => {
+                if (oyunAktif) bolumuYukle(mevcutBolumIndeksi);
+            });
+        }
+
         function tuslariSifirla() {
             tuslar.w = false;
             tuslar.a = false;
             tuslar.s = false;
             tuslar.d = false;
+            joystickSifirla();
         }
 
         window.addEventListener('keydown', e => {
@@ -791,13 +998,13 @@
             const dt = Math.min((simdikiZaman - sonZaman) / 16.667, 2.5) || 1;
             sonZaman = simdikiZaman;
 
-            // 1. OYUNCU HAREKETİ (Çapraz hız normalize edilmiş)
-            let dx = (tuslar.d ? 1 : 0) - (tuslar.a ? 1 : 0);
-            let dy = (tuslar.s ? 1 : 0) - (tuslar.w ? 1 : 0);
-            if (dx !== 0 && dy !== 0) {
-                const inv = 1 / Math.SQRT2;
-                dx *= inv;
-                dy *= inv;
+            // 1. OYUNCU HAREKETİ (Klavye + Mobil Sürükleme Barı, hız normalize edilmiş)
+            let dx = (tuslar.d ? 1 : 0) - (tuslar.a ? 1 : 0) + mobilYon.x;
+            let dy = (tuslar.s ? 1 : 0) - (tuslar.w ? 1 : 0) + mobilYon.y;
+            const yonBuyukluk = Math.hypot(dx, dy);
+            if (yonBuyukluk > 1) {
+                dx /= yonBuyukluk;
+                dy /= yonBuyukluk;
             }
 
             const yeniX = oyuncu.x + dx * oyuncu.hiz * dt;

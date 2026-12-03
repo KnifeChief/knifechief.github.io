@@ -104,6 +104,17 @@ Tüm bölümler için `startValid: True`, `pumpkinsReachable: 3/3`, `finishReach
   - `JS` baloncuğuna tıklama animasyonu (`opacity: 0` patlama) doğrulandı.
   - Sayfa JS hatası (`pageerror`): `0`
 
+---
+
+## 2026-12-03 — Tam Mobil Entegrasyon & Oyun Sürükleme Barı Testi
+- Playwright ile **`390x844`** ve **`360x740`** mobil ekranlarda tüm sayfalar (`index.html`, `incelemeler.html`, `Halloween.html`, `abdest.html`, `admin311087.html`) test edildi:
+  - Tüm sayfalarda `docOverflow: False`, `bodyOverflow: False` ve `pageerror: 0` doğrulandı (`Halloween.html` üzerindeki önceki yatay taşma tamamen giderildi).
+- `Halloween.html` mobil sürükleme barı (`#sanal-joystick`) `390x844` ekranında test edildi:
+  - Sürükleme barı görünür: `True`
+  - Sürükleme ile oyuncu hareketi: `(50, 280)` → `(155.95, 355.68)`
+  - Mobil `↻ Yeniden Başlat` butonu: `(50, 280)` konumuna sıfırladı (`errors=0`).
+
+
 
 
 
