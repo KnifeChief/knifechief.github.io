@@ -343,7 +343,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let p1 = { x: (sinir.minX + sinir.maxX) * 0.55, y: sinir.minY + 4 };
     let p2 = { x: sinir.maxX * 0.85, y: sinir.maxY * 0.78 };
     let segmentIlerleme = 0;
-    let segmentSuresi = 3700;
+    let segmentSuresi = 7400;
     let ucusFaz = 0;
     let sonKareZamani = performance.now();
     let mevcutX = p0.x;
@@ -365,8 +365,8 @@ document.addEventListener('DOMContentLoaded', () => {
             y: Math.max(sinir.minY - 10, Math.min(sinir.maxY + 10, (p0.y + p2.y) * 0.5 + sapmaY))
         };
         segmentIlerleme = 0;
-        // Önceki hızın 3/4'ü için süre 4/3 katına çıkarıldı
-        segmentSuresi = 2800 + Math.random() * 2267;
+        // Önceki hızın yarısı için süre 2 katına çıkarıldı
+        segmentSuresi = 5600 + Math.random() * 4534;
     }
 
     function kuadratikBezier(a, b, c, t) {
@@ -381,7 +381,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!gecisDevamEdiyor) {
             const hizCarpani = fareUzerinde ? 0.35 : 1;
             segmentIlerleme += dt * hizCarpani;
-            ucusFaz += dt * hizCarpani * 0.0018; // 0.0024'ün 3/4'ü
+            ucusFaz += dt * hizCarpani * 0.0009; // 0.0018'in yarısı
 
             const t = Math.min(1, segmentIlerleme / segmentSuresi);
 

@@ -124,6 +124,7 @@ Tüm bölümler için `startValid: True`, `pumpkinsReachable: 3/3`, `finishReach
   - `incelemeler.html` sayfasına geçildiğinde `data-tema="ionia"` kalıcılığı doğrulandı.
   - Classic kelebeğine tıklanınca `classic` temaya geri dönüş (`logoClassic=True`, `next=ionia`, `errors=0`) doğrulandı.
   - Fare kelebeğin üzerine getirildiğinde ışınlanma olmadığı (`hover_jump_px=7.79`), kanat çırpma animasyonunun aktif olduğu (`wing_anim=kanatCirpSol`) ve `errors=0` doğrulandı.
+  - Yarı hız ayarı sonrası 500ms uçuş mesafesi (`500ms_flight_dist_px=21.41`, `errors=0`) doğrulandı.
 
 
 
