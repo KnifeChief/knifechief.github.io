@@ -132,6 +132,7 @@ Tüm bölümler için `startValid: True`, `pumpkinsReachable: 3/3`, `finishReach
   - İlk tema geçişinde yaprakların sağdan zamanla çıkması doğrulandı (`right: -60px`, `inside_viewport_t0=0`, `inside_viewport_t2500=5`, `errors=0`).
   - Yaprak görünürlüğü ilk seferki canlılığa yükseltildi (`leaf_1_opacity_at_2.2s=0.95`, `errors=0`).
   - Duraksamasız `linear` rüzgar savrulması ve simetrik 18s/24s dalga yerleşimi doğrulandı (`count=36`, `fgTiming=linear`, `fgDur=18s`, `bgDur=24s`, `errors=0`).
+  - Gerçek SVG yaprak/taç yaprak grafikleri (`::before` `data:image/svg+xml`) ve ayrılmış rüzgar/salınım animasyonları doğrulandı (`classic_visible=6`, `classic_anim=sagaSolaKay`, `classic_before=none`; `ionia_visible=36`, `liAnim=ioniaRuzgarAkisi`, `liTiming=linear`, `beforeAnim=ioniaYaprakSalinim`, `hasSvg=True`, `overflow=False`, `errors=0`).
 
 
 
