@@ -327,9 +327,12 @@ document.addEventListener('DOMContentLoaded', () => {
     // Sol üst ile profil fotoğrafı çevresi arasında asimetrik uçuş sınırları
     function guvenliAlanHesapla() {
         const alan = ilkEkran.getBoundingClientRect();
+        const profilEl = document.querySelector('.profil-fotografi');
+        const profilRect = profilEl ? profilEl.getBoundingClientRect() : null;
         const mobil = alan.width <= 768;
         const minX = Math.max(14, alan.width * 0.05);
-        const maxX = mobil ? Math.max(minX + 60, alan.width * 0.34) : Math.max(minX + 120, alan.width * 0.38);
+        const profilSinirX = profilRect ? (profilRect.left - alan.left - (mobil ? 64 : 88)) : alan.width * 0.36;
+        const maxX = Math.max(minX + 50, Math.min(alan.width * (mobil ? 0.34 : 0.38), profilSinirX));
         const minY = mobil ? Math.max(106, alan.height * 0.14) : Math.max(82, alan.height * 0.14);
         const maxY = mobil ? Math.max(minY + 45, alan.height * 0.31) : Math.max(minY + 90, alan.height * 0.42);
         return { minX, maxX, minY, maxY };
