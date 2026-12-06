@@ -1,4 +1,87 @@
 // ==========================================
+// 0. TEMA & KELEBEK YARDIMCILARI
+// ==========================================
+function kelebekSvgOlustur(tema, idOnEk = 'ana') {
+    if (tema === 'ionia') {
+        return `
+        <svg class="kelebek-svg" viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="ionia-sol-${idOnEk}" x1="0" y1="0" x2="60" y2="90" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#f9a8d4"/>
+                    <stop offset="55%" stop-color="#ec4899"/>
+                    <stop offset="100%" stop-color="#2dd4bf"/>
+                </linearGradient>
+                <linearGradient id="ionia-sag-${idOnEk}" x1="120" y1="0" x2="60" y2="90" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#f9a8d4"/>
+                    <stop offset="55%" stop-color="#ec4899"/>
+                    <stop offset="100%" stop-color="#2dd4bf"/>
+                </linearGradient>
+            </defs>
+            <g class="kelebek-kanat-sol">
+                <path d="M58 46 C44 14, 12 10, 10 34 C8 50, 26 56, 46 54 C30 58, 18 72, 28 84 C38 94, 54 78, 58 60 Z" fill="url(#ionia-sol-${idOnEk})" fill-opacity="0.92" stroke="#fdf2f8" stroke-width="1.4"/>
+                <circle cx="30" cy="34" r="4" fill="#2dd4bf" fill-opacity="0.85"/>
+                <circle cx="36" cy="70" r="2.8" fill="#fdf2f8" fill-opacity="0.8"/>
+            </g>
+            <g class="kelebek-kanat-sag">
+                <path d="M62 46 C76 14, 108 10, 110 34 C112 50, 94 56, 74 54 C90 58, 102 72, 92 84 C82 94, 66 78, 62 60 Z" fill="url(#ionia-sag-${idOnEk})" fill-opacity="0.92" stroke="#fdf2f8" stroke-width="1.4"/>
+                <circle cx="90" cy="34" r="4" fill="#2dd4bf" fill-opacity="0.85"/>
+                <circle cx="84" cy="70" r="2.8" fill="#fdf2f8" fill-opacity="0.8"/>
+            </g>
+            <rect x="57.5" y="34" width="5" height="34" rx="2.5" fill="#fdf2f8"/>
+            <path d="M59 35 C55 24, 49 20, 46 22 M61 35 C65 24, 71 20, 74 22" stroke="#2dd4bf" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>`;
+    }
+    return `
+        <svg class="kelebek-svg" viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="classic-sol-${idOnEk}" x1="0" y1="0" x2="60" y2="90" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FFE875"/>
+                    <stop offset="55%" stop-color="#FFD700"/>
+                    <stop offset="100%" stop-color="#B8860B"/>
+                </linearGradient>
+                <linearGradient id="classic-sag-${idOnEk}" x1="120" y1="0" x2="60" y2="90" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FFE875"/>
+                    <stop offset="55%" stop-color="#FFD700"/>
+                    <stop offset="100%" stop-color="#B8860B"/>
+                </linearGradient>
+            </defs>
+            <g class="kelebek-kanat-sol">
+                <path d="M58 46 C44 14, 12 10, 10 34 C8 50, 26 56, 46 54 C30 58, 18 72, 28 84 C38 94, 54 78, 58 60 Z" fill="url(#classic-sol-${idOnEk})" fill-opacity="0.92" stroke="#1a1a1a" stroke-width="1.8"/>
+                <circle cx="30" cy="34" r="4" fill="#111" fill-opacity="0.75"/>
+                <circle cx="36" cy="70" r="2.8" fill="#fff8dc" fill-opacity="0.8"/>
+            </g>
+            <g class="kelebek-kanat-sag">
+                <path d="M62 46 C76 14, 108 10, 110 34 C112 50, 94 56, 74 54 C90 58, 102 72, 92 84 C82 94, 66 78, 62 60 Z" fill="url(#classic-sag-${idOnEk})" fill-opacity="0.92" stroke="#1a1a1a" stroke-width="1.8"/>
+                <circle cx="90" cy="34" r="4" fill="#111" fill-opacity="0.75"/>
+                <circle cx="84" cy="70" r="2.8" fill="#fff8dc" fill-opacity="0.8"/>
+            </g>
+            <rect x="57.5" y="34" width="5" height="34" rx="2.5" fill="#fff8dc"/>
+            <path d="M59 35 C55 24, 49 20, 46 22 M61 35 C65 24, 71 20, 74 22" stroke="#FFD700" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>`;
+}
+
+function aktifTemaGetir() {
+    try {
+        return localStorage.getItem('site_tema') === 'ionia' ? 'ionia' : 'classic';
+    } catch {
+        return 'classic';
+    }
+}
+
+function logoKelebegiGuncelle(tema, gorunur = true) {
+    const figur = document.getElementById('logo-kelebek-figuru');
+    if (!figur) return;
+    figur.innerHTML = kelebekSvgOlustur(tema, 'logo');
+    figur.style.opacity = gorunur ? '' : '0';
+}
+
+window.knifeChiefTema = {
+    aktifTemaGetir,
+    kelebekSvgOlustur,
+    logoKelebegiGuncelle
+};
+
+// ==========================================
 // 1. NAVBAR YÜKLEME VE YÖNETİMİ
 // ==========================================
 function loadNavbar() {
@@ -9,6 +92,7 @@ function loadNavbar() {
             document.getElementById('navbar-placeholder').innerHTML = data;
             console.log("✅ ADIM 1 BAŞARILI: Navbar HTML sayfaya basıldı.");
             
+            logoKelebegiGuncelle(aktifTemaGetir(), true);
             updateSpotify();
         })
         .catch(error => console.error("❌ ADIM 1 HATASI (Navbar yüklenemedi):", error));

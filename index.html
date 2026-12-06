@@ -5,6 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Samed Çoban - Portfolyo</title>
     <link rel="stylesheet" href="css/yazi.css">
+    <script>
+        (function () {
+            try {
+                if (localStorage.getItem('site_tema') === 'ionia') {
+                    document.documentElement.setAttribute('data-tema', 'ionia');
+                }
+            } catch (e) {}
+        })();
+    </script>
 </head>
 <body>
 
@@ -30,8 +39,14 @@
                           <li></li>
         </ul>
 
+    <div class="kelebek-gecis-katmani" id="kelebek-gecis-katmani" aria-hidden="true">
+        <div class="kelebek-gecis-perde" id="kelebek-gecis-perde"></div>
+        <div class="gecis-kelebek-sarici" id="gecis-kelebek-sarici"></div>
+    </div>
+
     <div class="ilk-ekran">
        <div id="navbar-placeholder"></div>
+       <button type="button" id="tema-kelebek-btn" class="tema-kelebek-buton" aria-label="Temayı değiştir" title="Tema Kelebeği"></button>
        
 
     <div class="ana-icerik">

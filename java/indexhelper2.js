@@ -292,6 +292,250 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 
+// ==========================================
+// KELEBEK TEMA GEÇİŞİ & ASİMETRİK UÇUŞ
+// ==========================================
+document.addEventListener('DOMContentLoaded', () => {
+    const kelebekBtn = document.getElementById('tema-kelebek-btn');
+    const ilkEkran = document.querySelector('.ilk-ekran');
+    const gecisKatmani = document.getElementById('kelebek-gecis-katmani');
+    const gecisPerde = document.getElementById('kelebek-gecis-perde');
+    const gecisSarici = document.getElementById('gecis-kelebek-sarici');
+
+    if (!kelebekBtn || !ilkEkran || !gecisKatmani || !gecisPerde || !gecisSarici) return;
+
+    const temaApi = window.knifeChiefTema;
+    let aktifTema = temaApi ? temaApi.aktifTemaGetir() : 'classic';
+    let gecisDevamEdiyor = false;
+    let fareUzerinde = false;
+
+    function karsiTema(tema) {
+        return tema === 'ionia' ? 'classic' : 'ionia';
+    }
+
+    function kelebekGorseliniAyarla(hedefTema) {
+        kelebekBtn.setAttribute('data-hedef', hedefTema);
+        kelebekBtn.setAttribute('aria-label', hedefTema === 'ionia' ? 'Ionia temasına geç' : 'Classic temaya geç');
+        kelebekBtn.title = hedefTema === 'ionia' ? 'Ionia Teması' : 'Classic Teması';
+        if (temaApi) {
+            kelebekBtn.innerHTML = temaApi.kelebekSvgOlustur(hedefTema, 'roam');
+        }
+    }
+
+    kelebekGorseliniAyarla(karsiTema(aktifTema));
+
+    // Sol üst ile profil fotoğrafı çevresi arasında asimetrik uçuş sınırları
+    function guvenliAlanHesapla() {
+        const alan = ilkEkran.getBoundingClientRect();
+        const mobil = alan.width <= 768;
+        const minX = Math.max(14, alan.width * 0.05);
+        const maxX = mobil ? Math.max(minX + 60, alan.width * 0.34) : Math.max(minX + 120, alan.width * 0.38);
+        const minY = mobil ? Math.max(106, alan.height * 0.14) : Math.max(82, alan.height * 0.14);
+        const maxY = mobil ? Math.max(minY + 45, alan.height * 0.31) : Math.max(minY + 90, alan.height * 0.42);
+        return { minX, maxX, minY, maxY };
+    }
+
+    let sinir = guvenliAlanHesapla();
+    let p0 = { x: sinir.minX + 18, y: sinir.minY + 12 };
+    let p1 = { x: (sinir.minX + sinir.maxX) * 0.55, y: sinir.minY + 4 };
+    let p2 = { x: sinir.maxX * 0.85, y: sinir.maxY * 0.78 };
+    let segmentBaslangic = performance.now();
+    let segmentSuresi = 2800;
+    let mevcutX = p0.x;
+    let mevcutY = p0.y;
+    let mevcutAci = 12;
+
+    function yeniHedefSec(mevcutNokta) {
+        sinir = guvenliAlanHesapla();
+        // Kimi zaman sol üste, kimi zaman profil fotoğrafına yakın köşeye asimetrik nokta seç
+        const hedefX = sinir.minX + Math.random() * (sinir.maxX - sinir.minX);
+        const hedefY = sinir.minY + Math.random() * (sinir.maxY - sinir.minY);
+        const sapmaX = (Math.random() - 0.35) * 90;
+        const sapmaY = (Math.random() - 0.65) * 75;
+
+        p0 = { x: mevcutNokta.x, y: mevcutNokta.y };
+        p2 = { x: hedefX, y: hedefY };
+        p1 = {
+            x: Math.max(sinir.minX - 10, Math.min(sinir.maxX + 10, (p0.x + p2.x) * 0.5 + sapmaX)),
+            y: Math.max(sinir.minY - 10, Math.min(sinir.maxY + 10, (p0.y + p2.y) * 0.5 + sapmaY))
+        };
+        segmentBaslangic = performance.now();
+        segmentSuresi = 2100 + Math.random() * 1700;
+    }
+
+    function kuadratikBezier(a, b, c, t) {
+        const u = 1 - t;
+        return u * u * a + 2 * u * t * b + t * t * c;
+    }
+
+    function ucusDongusu(simdi) {
+        if (!gecisDevamEdiyor) {
+            const hizCarpani = fareUzerinde ? 0.35 : 1;
+            const gecen = (simdi - segmentBaslangic) * hizCarpani;
+            let t = Math.min(1, gecen / segmentSuresi);
+
+            // Doğal asimetrik hızlanma/yavaşlama
+            const ease = t < 0.5
+                ? 2 * t * t
+                : 1 - Math.pow(-2 * t + 2, 2) / 2;
+
+            const bazX = kuadratikBezier(p0.x, p1.x, p2.x, ease);
+            const bazY = kuadratikBezier(p0.y, p1.y, p2.y, ease);
+
+            // Çoklu frekansta asimetrik kelebek süzülme salınımı
+            const s = simdi * 0.0024;
+            const salinimX = Math.sin(s) * 9 + Math.sin(s * 2.3 + 1.1) * 4;
+            const salinimY = Math.cos(s * 1.4 + 0.6) * 11 + Math.sin(s * 3.1) * 4;
+
+            const yeniX = bazX + salinimX;
+            const yeniY = bazY + salinimY;
+
+            const dx = yeniX - mevcutX;
+            const dy = yeniY - mevcutY;
+            const hedefAci = Math.max(-28, Math.min(28, dx * 4.5 + Math.sin(s * 1.9) * 8));
+            mevcutAci += (hedefAci - mevcutAci) * 0.12;
+
+            mevcutX = yeniX;
+            mevcutY = yeniY;
+
+            kelebekBtn.style.transform = `translate3d(${mevcutX.toFixed(1)}px, ${mevcutY.toFixed(1)}px, 0) rotate(${mevcutAci.toFixed(1)}deg)`;
+
+            if (t >= 1) {
+                yeniHedefSec({ x: bazX, y: bazY });
+            }
+        }
+        requestAnimationFrame(ucusDongusu);
+    }
+
+    kelebekBtn.addEventListener('mouseenter', () => { fareUzerinde = true; });
+    kelebekBtn.addEventListener('mouseleave', () => { fareUzerinde = false; });
+    window.addEventListener('resize', () => { sinir = guvenliAlanHesapla(); });
+    requestAnimationFrame(ucusDongusu);
+
+    function temaUygula(yeniTema) {
+        aktifTema = yeniTema;
+        if (yeniTema === 'ionia') {
+            document.documentElement.setAttribute('data-tema', 'ionia');
+        } else {
+            document.documentElement.removeAttribute('data-tema');
+        }
+        try {
+            localStorage.setItem('site_tema', yeniTema);
+        } catch {}
+    }
+
+    kelebekBtn.addEventListener('click', () => {
+        if (gecisDevamEdiyor) return;
+        gecisDevamEdiyor = true;
+
+        const hedefTema = karsiTema(aktifTema);
+        const baslangicRect = kelebekBtn.getBoundingClientRect();
+        const basX = baslangicRect.left + baslangicRect.width / 2 - 34;
+        const basY = baslangicRect.top + baslangicRect.height / 2 - 29;
+        const merkezX = window.innerWidth / 2 - 34;
+        const merkezY = window.innerHeight / 2 - 29;
+
+        kelebekBtn.style.opacity = '0';
+        kelebekBtn.style.pointerEvents = 'none';
+
+        if (temaApi) {
+            gecisSarici.innerHTML = temaApi.kelebekSvgOlustur(hedefTema, 'gecis');
+        }
+        gecisPerde.classList.toggle('classic-perde', hedefTema === 'classic');
+        gecisPerde.style.opacity = '0';
+        gecisKatmani.classList.add('aktif');
+
+        const yaklasmaSure = 560;
+        const kalkisSure = 880;
+        const baslangicZamani = performance.now();
+        let temaDegisti = false;
+
+        // Merkezden logoya asimetrik kavis için kontrol noktaları
+        const yaklasmaKontrol = {
+            x: (basX + merkezX) * 0.5 - 80,
+            y: (basY + merkezY) * 0.5 + 45
+        };
+
+        function gecisAnimasyonu(simdi) {
+            const gecen = simdi - baslangicZamani;
+
+            if (gecen < yaklasmaSure) {
+                const p = gecen / yaklasmaSure;
+                const ease = p * p * (3 - 2 * p);
+                const x = kuadratikBezier(basX, yaklasmaKontrol.x, merkezX, ease);
+                const y = kuadratikBezier(basY, yaklasmaKontrol.y, merkezY, ease);
+                const olcek = 1 + Math.pow(ease, 1.7) * 24;
+                const aci = (1 - ease) * mevcutAci + Math.sin(p * Math.PI * 2) * 10;
+
+                gecisSarici.style.opacity = '1';
+                gecisSarici.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${olcek.toFixed(2)}) rotate(${aci.toFixed(1)}deg)`;
+                gecisPerde.style.opacity = Math.min(1, Math.max(0, (p - 0.35) / 0.55)).toFixed(3);
+
+                requestAnimationFrame(gecisAnimasyonu);
+                return;
+            }
+
+            if (!temaDegisti) {
+                temaDegisti = true;
+                temaUygula(hedefTema);
+                if (temaApi) {
+                    temaApi.logoKelebegiGuncelle(hedefTema, false);
+                }
+            }
+
+            const kalkisP = Math.min(1, (gecen - yaklasmaSure) / kalkisSure);
+            const easeKalkis = 1 - Math.pow(1 - kalkisP, 3);
+
+            const logoEl = document.getElementById('knifechief-logo');
+            const logoRect = logoEl ? logoEl.getBoundingClientRect() : { left: 70, top: 24, width: 120, height: 32 };
+            const hedefLogoX = logoRect.left + logoRect.width / 2 - 34;
+            const hedefLogoY = logoRect.top + logoRect.height / 2 - 29;
+
+            // Doğal asimetrik kelebek kalkış & konma yayı
+            const kavis1 = {
+                x: merkezX + window.innerWidth * 0.14,
+                y: merkezY - window.innerHeight * 0.18
+            };
+            const baseX = kuadratikBezier(merkezX, kavis1.x, hedefLogoX, easeKalkis);
+            const baseY = kuadratikBezier(merkezY, kavis1.y, hedefLogoY, easeKalkis);
+            const yalpalamaX = Math.sin(kalkisP * Math.PI * 3.5) * (1 - kalkisP) * 34;
+            const yalpalamaY = Math.cos(kalkisP * Math.PI * 2.5) * (1 - kalkisP) * 22;
+
+            const olcekKalkis = 25 - easeKalkis * 24.08;
+            const aciKalkis = Math.sin(kalkisP * Math.PI * 4) * (1 - kalkisP) * 22 - easeKalkis * 10;
+
+            gecisPerde.style.opacity = Math.max(0, 1 - kalkisP * 2.4).toFixed(3);
+            gecisSarici.style.opacity = kalkisP > 0.85 ? ((1 - kalkisP) / 0.15 + 0.44).toFixed(2) : '1';
+            gecisSarici.style.transform = `translate3d(${(baseX + yalpalamaX).toFixed(1)}px, ${(baseY + yalpalamaY).toFixed(1)}px, 0) scale(${olcekKalkis.toFixed(2)}) rotate(${aciKalkis.toFixed(1)}deg)`;
+
+            if (kalkisP < 1) {
+                requestAnimationFrame(gecisAnimasyonu);
+            } else {
+                // Kelebek Knife Chief arkasına kondu, karşı tema kelebeği sol üstte uçmaya başlar
+                if (temaApi) {
+                    temaApi.logoKelebegiGuncelle(hedefTema, true);
+                }
+                gecisKatmani.classList.remove('aktif');
+                gecisPerde.style.opacity = '0';
+
+                kelebekGorseliniAyarla(karsiTema(hedefTema));
+                sinir = guvenliAlanHesapla();
+                mevcutX = sinir.minX;
+                mevcutY = sinir.minY;
+                p0 = { x: mevcutX, y: mevcutY };
+                yeniHedefSec(p0);
+
+                kelebekBtn.style.opacity = '1';
+                kelebekBtn.style.pointerEvents = 'auto';
+                gecisDevamEdiyor = false;
+            }
+        }
+
+        requestAnimationFrame(gecisAnimasyonu);
+    });
+});
+
+
 
 
 

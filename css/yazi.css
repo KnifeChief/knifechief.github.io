@@ -1,5 +1,39 @@
 @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;600&display=swap');
 
+:root {
+    --bg-ana: #111;
+    --bg-ikincil: #0a0a0a;
+    --vurgu: #FFD700;
+    --vurgu-koyu: #e6c200;
+    --vurgu-rgb: 255, 215, 0;
+    --ikincil-vurgu: #FFD700;
+    --ikincil-vurgu-rgb: 255, 215, 0;
+    --aura: rgba(255, 215, 0, 0.05);
+    --daire-1: rgba(255, 215, 0, 0.12);
+    --daire-2: rgba(255, 50, 0, 0.10);
+    --daire-3: rgba(255, 150, 0, 0.10);
+    --daire-4: rgba(255, 200, 0, 0.12);
+    --daire-5: rgba(200, 0, 0, 0.10);
+    --daire-6: rgba(255, 220, 0, 0.15);
+}
+
+[data-tema="ionia"] {
+    --bg-ana: #120d1d;
+    --bg-ikincil: #0c0816;
+    --vurgu: #f472b6;
+    --vurgu-koyu: #ec4899;
+    --vurgu-rgb: 244, 114, 182;
+    --ikincil-vurgu: #2dd4bf;
+    --ikincil-vurgu-rgb: 45, 212, 191;
+    --aura: rgba(244, 114, 182, 0.08);
+    --daire-1: rgba(244, 114, 182, 0.15);
+    --daire-2: rgba(45, 212, 191, 0.12);
+    --daire-3: rgba(168, 85, 247, 0.12);
+    --daire-4: rgba(244, 114, 182, 0.12);
+    --daire-5: rgba(45, 212, 191, 0.11);
+    --daire-6: rgba(251, 191, 36, 0.12);
+}
+
 html {
     scroll-behavior: smooth;
 }
@@ -9,11 +43,12 @@ body {
     margin: 0;
     padding: 0;
     width: 100%;
-    background-color: #111; 
+    background-color: var(--bg-ana); 
     color: white;
     overflow-x: hidden; 
     font-family: 'Poppins', sans-serif; 
     position: relative;
+    transition: background-color 0.5s ease;
 }
 .ilk-ekran {
     position: relative;
@@ -55,7 +90,7 @@ body {
     width: 250px;
     height: 250px;
     top: 15%;
-    background: rgba(255, 215, 0, 0.12); /* Görünürlüğü artırdık */
+    background: var(--daire-1);
     animation-duration: 25s;
 }
 
@@ -64,7 +99,7 @@ body {
     width: 120px;
     height: 120px;
     top: 45%;
-    background: rgba(255, 50, 0, 0.10); /* Görünürlüğü artırdık */
+    background: var(--daire-2);
     animation-duration: 18s;
     animation-delay: 2s;
 }
@@ -74,7 +109,7 @@ body {
     width: 350px;
     height: 350px;
     top: 70%;
-    background: rgba(255, 150, 0, 0.10); /* Görünürlüğü artırdık */
+    background: var(--daire-3);
     animation-duration: 35s;
     animation-delay: 4s;
 }
@@ -84,7 +119,7 @@ body {
     width: 180px;
     height: 180px;
     top: 10%;
-    background: rgba(255, 200, 0, 0.12);
+    background: var(--daire-4);
     animation-duration: 22s;
     animation-delay: 0s;
 }
@@ -94,7 +129,7 @@ body {
     width: 280px;
     height: 280px;
     top: 85%;
-    background: rgba(200, 0, 0, 0.10);
+    background: var(--daire-5);
     animation-duration: 28s;
     animation-delay: 7s;
 }
@@ -104,7 +139,7 @@ body {
     width: 90px;
     height: 90px;
     top: 55%;
-    background: rgba(255, 220, 0, 0.15);
+    background: var(--daire-6);
     animation-duration: 15s;
     animation-delay: 5s;
 }
@@ -1590,3 +1625,314 @@ body {
     50% { transform: scale(1.5) translateY(-5px); opacity: 1; box-shadow: 0 0 6px #1db954; }
     100% { transform: scale(0) translateY(-10px); opacity: 0; }
 }
+
+/* ========================================================= */
+/* --- SPIRIT BLOSSOM IONIA TEMA VURGULARI --- */
+/* ========================================================= */
+[data-tema="ionia"] body {
+    background-color: var(--bg-ana);
+}
+
+[data-tema="ionia"] .ust-menu {
+    background: rgba(18, 13, 29, 0.84);
+    border-bottom: 1px solid rgba(244, 114, 182, 0.14);
+}
+
+[data-tema="ionia"] .ust-menu .logo,
+[data-tema="ionia"] .hakkimda-ana-baslik,
+[data-tema="ionia"] .bolum-ana-baslik,
+[data-tema="ionia"] .sayfa-baslik-alani h1,
+[data-tema="ionia"] .modal-kutu h3,
+[data-tema="ionia"] .oyun-baslik,
+[data-tema="ionia"] .panel-ust h1,
+[data-tema="ionia"] .bolum-karti h3 {
+    color: var(--vurgu);
+}
+
+[data-tema="ionia"] .menu-linkleri a:hover {
+    color: var(--ikincil-vurgu);
+    text-shadow: 0 0 12px rgba(45, 212, 191, 0.6);
+}
+
+[data-tema="ionia"] .profil-fotografi {
+    border-color: var(--vurgu);
+    box-shadow: 0 0 28px rgba(244, 114, 182, 0.45), 0 0 48px rgba(45, 212, 191, 0.22);
+}
+
+[data-tema="ionia"] .isim-animasyonu {
+    text-shadow: 0 0 22px rgba(244, 114, 182, 0.42), 0 0 40px rgba(45, 212, 191, 0.2);
+}
+
+[data-tema="ionia"] .hakkimda-link,
+[data-tema="ionia"] .projeler-link {
+    border-color: var(--vurgu);
+}
+
+[data-tema="ionia"] .hakkimda-link:hover,
+[data-tema="ionia"] .projeler-link:hover {
+    background-color: var(--vurgu);
+    color: #120d1d;
+    box-shadow: 0 0 22px rgba(244, 114, 182, 0.45);
+}
+
+[data-tema="ionia"] .iletisim-bilgileri a:hover {
+    color: var(--ikincil-vurgu);
+    text-shadow: 0 0 10px rgba(45, 212, 191, 0.55);
+}
+
+[data-tema="ionia"] .hakkimda-bolumu,
+[data-tema="ionia"] .projeler-bolumu,
+[data-tema="ionia"] .iletisim-bolumu {
+    background-color: var(--bg-ikincil);
+}
+
+[data-tema="ionia"] .hakkimda-bolumu::before,
+[data-tema="ionia"] .projeler-bolumu::before {
+    background: radial-gradient(circle, rgba(244, 114, 182, 0.09) 0%, rgba(45, 212, 191, 0.04) 35%, rgba(18, 13, 29, 0) 65%);
+}
+
+[data-tema="ionia"] .uretim-kutusu:hover,
+[data-tema="ionia"] .proje-karti:hover,
+[data-tema="ionia"] .inceleme-kart:hover {
+    border-color: rgba(244, 114, 182, 0.38);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5), 0 0 22px rgba(45, 212, 191, 0.14);
+}
+
+[data-tema="ionia"] .ikon-alani {
+    background: rgba(244, 114, 182, 0.08);
+}
+
+[data-tema="ionia"] .ikon-alani svg,
+[data-tema="ionia"] .proje-ikon svg {
+    stroke: var(--vurgu);
+}
+
+[data-tema="ionia"] .proje-ikon:hover {
+    background-color: var(--vurgu);
+    box-shadow: 0 0 15px rgba(244, 114, 182, 0.45);
+}
+
+[data-tema="ionia"] .proje-ikon:hover svg {
+    stroke: #120d1d;
+}
+
+[data-tema="ionia"] .proje-durum.durum-tamam,
+[data-tema="ionia"] .gonder-btn,
+[data-tema="ionia"] #giris-yap-btn,
+[data-tema="ionia"] .filtre-btn:hover,
+[data-tema="ionia"] .filtre-btn.aktif,
+[data-tema="ionia"] .sekme-btn.aktif,
+[data-tema="ionia"] .btn-ana {
+    background-color: var(--vurgu);
+    border-color: var(--vurgu);
+    color: #120d1d;
+}
+
+[data-tema="ionia"] .proje-durum.durum-tamam {
+    box-shadow: 0 0 12px rgba(244, 114, 182, 0.35);
+}
+
+[data-tema="ionia"] .proje-durum.durum-suruyor {
+    background: rgba(45, 212, 191, 0.12);
+    color: var(--ikincil-vurgu);
+    border-color: rgba(45, 212, 191, 0.45);
+}
+
+[data-tema="ionia"] .proje-etiketler span::before,
+[data-tema="ionia"] .devamini-oku {
+    color: var(--ikincil-vurgu);
+}
+
+[data-tema="ionia"] .baloncuk-govde:hover {
+    border-color: var(--ikincil-vurgu);
+    color: var(--ikincil-vurgu);
+    box-shadow: 0 0 20px rgba(45, 212, 191, 0.35);
+}
+
+[data-tema="ionia"] .hamburger-btn:hover span,
+[data-tema="ionia"] .hamburger-btn.aktif span:nth-child(1),
+[data-tema="ionia"] .hamburger-btn.aktif span:nth-child(3) {
+    background-color: var(--vurgu);
+}
+
+[data-tema="ionia"] .kisisel-menu {
+    background: rgba(18, 13, 29, 0.95);
+    border-color: rgba(244, 114, 182, 0.25);
+}
+
+[data-tema="ionia"] .kisisel-menu a:hover {
+    color: var(--vurgu);
+    border-left-color: var(--vurgu);
+}
+
+[data-tema="ionia"] .iletisim-formu .form-grup input:focus,
+[data-tema="ionia"] .iletisim-formu .form-grup textarea:focus,
+[data-tema="ionia"] .modal-kutu input:focus {
+    border-color: var(--vurgu);
+    box-shadow: 0 0 10px rgba(244, 114, 182, 0.25);
+}
+
+[data-tema="ionia"] .modal-kutu {
+    background: rgba(18, 13, 29, 0.96);
+    border-color: var(--vurgu);
+    box-shadow: 0 0 28px rgba(244, 114, 182, 0.35);
+}
+
+[data-tema="ionia"] .yildiz-izi {
+    background-color: #f472b6;
+}
+
+/* ========================================================= */
+/* --- KELEBEK TEMA SİSTEMİ --- */
+/* ========================================================= */
+.ust-menu .logo {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+.ust-menu .logo a {
+    position: relative;
+    z-index: 2;
+}
+
+.logo-kelebek-figuru {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 64px;
+    height: 54px;
+    transform: translate(-50%, -50%) rotate(-10deg);
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.44;
+    filter: drop-shadow(0 0 10px rgba(var(--vurgu-rgb), 0.35));
+    transition: opacity 0.4s ease, filter 0.4s ease;
+}
+
+.logo-kelebek-figuru .kelebek-kanat-sol {
+    animation-duration: 1.5s;
+}
+
+.logo-kelebek-figuru .kelebek-kanat-sag {
+    animation-duration: 1.5s;
+}
+
+/* Ana ekranda sol üstte gezinen tema kelebeği */
+.tema-kelebek-buton {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 18;
+    background: transparent;
+    border: none;
+    padding: 8px;
+    cursor: pointer;
+    will-change: transform;
+    outline: none;
+    transition: opacity 0.25s ease, filter 0.25s ease;
+}
+
+.tema-kelebek-buton:hover .kelebek-svg {
+    filter: drop-shadow(0 0 18px rgba(var(--kelebek-parlama-rgb, 244, 114, 182), 0.85));
+    transform: scale(1.08);
+}
+
+.tema-kelebek-buton[data-hedef="ionia"] {
+    --kelebek-parlama-rgb: 244, 114, 182;
+}
+
+.tema-kelebek-buton[data-hedef="classic"] {
+    --kelebek-parlama-rgb: 255, 215, 0;
+}
+
+.kelebek-svg {
+    width: 68px;
+    height: 58px;
+    display: block;
+    overflow: visible;
+    filter: drop-shadow(0 0 12px rgba(var(--kelebek-parlama-rgb, 244, 114, 182), 0.55));
+    transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+/* Asimetrik doğal kanat çırpma */
+.kelebek-kanat-sol {
+    transform-box: fill-box;
+    transform-origin: right center;
+    animation: kanatCirpSol 0.62s ease-in-out infinite alternate;
+}
+
+.kelebek-kanat-sag {
+    transform-box: fill-box;
+    transform-origin: left center;
+    animation: kanatCirpSag 0.62s ease-in-out infinite alternate;
+}
+
+@keyframes kanatCirpSol {
+    0% { transform: scaleX(1) skewY(0deg); }
+    100% { transform: scaleX(0.36) skewY(-6deg); }
+}
+
+@keyframes kanatCirpSag {
+    0% { transform: scaleX(1) skewY(0deg); }
+    100% { transform: scaleX(0.36) skewY(6deg); }
+}
+
+/* Tıklama anında tam ekran kaplama ve uçuş katmanı */
+.kelebek-gecis-katmani {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9998;
+    overflow: hidden;
+    display: none;
+}
+
+.kelebek-gecis-katmani.aktif {
+    display: block;
+}
+
+.kelebek-gecis-perde {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    background: radial-gradient(circle at center, rgba(244, 114, 182, 0.92) 0%, rgba(45, 212, 191, 0.85) 45%, rgba(18, 13, 29, 0.98) 100%);
+    transition: opacity 0.28s ease;
+}
+
+.kelebek-gecis-perde.classic-perde {
+    background: radial-gradient(circle at center, rgba(255, 215, 0, 0.9) 0%, rgba(160, 110, 0, 0.85) 45%, rgba(17, 17, 17, 0.98) 100%);
+}
+
+.gecis-kelebek-sarici {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 68px;
+    height: 58px;
+    transform-origin: center center;
+    will-change: transform, opacity;
+}
+
+.gecis-kelebek-sarici .kelebek-svg {
+    width: 100%;
+    height: 100%;
+}
+
+.gecis-kelebek-sarici .kelebek-kanat-sol,
+.gecis-kelebek-sarici .kelebek-kanat-sag {
+    animation-duration: 0.24s;
+}
+
+@media screen and (max-width: 768px) {
+    .kelebek-svg {
+        width: 52px;
+        height: 44px;
+    }
+
+    .logo-kelebek-figuru {
+        width: 52px;
+        height: 44px;
+    }
+}
+

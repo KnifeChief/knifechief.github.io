@@ -114,6 +114,17 @@ Tüm bölümler için `startValid: True`, `pumpkinsReachable: 3/3`, `finishReach
   - Sürükleme ile oyuncu hareketi: `(50, 280)` → `(155.95, 355.68)`
   - Mobil `↻ Yeniden Başlat` butonu: `(50, 280)` konumuna sıfırladı (`errors=0`).
 
+---
+
+## 2026-12-06 — Ionia (Spirit Blossom) & Classic Kelebek Tema Sistemi Testi
+- `node --check java/app.js` ve `node --check java/indexhelper2.js` hatasız geçti.
+- Playwright ile masaüstü (`1280x800`) ve mobil (`390x844`) görünümlerde test edildi:
+  - Sol üstte Ionia kelebeğinin asimetrik gezinme hareketi (`moved=True`, `overflow=False`) doğrulandı.
+  - Ionia kelebeğine tıklama → ekran kaplama → `data-tema="ionia"` → `Knife Chief` yazısının arkasında Ionia figürü (`logoIonia=True`) → sol üste Classic kelebeğinin geçmesi (`next=classic`) doğrulandı.
+  - `incelemeler.html` sayfasına geçildiğinde `data-tema="ionia"` kalıcılığı doğrulandı.
+  - Classic kelebeğine tıklanınca `classic` temaya geri dönüş (`logoClassic=True`, `next=ionia`, `errors=0`) doğrulandı.
+
+
 
 
 

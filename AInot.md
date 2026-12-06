@@ -41,5 +41,9 @@
 6. **Tam Mobil Entegrasyon & Oyun Sürükleme Barı (`Halloween.html`, `css/yazi.css`, `incelemeler.html`, `admin311087.html`):**
    - Tüm sayfalarda `390x844` ve `360x740` mobil ekranlarda yatay taşma ve sabit navbar çakışması giderildi.
    - `Halloween.html` içine mobil ekranlar için dokunmatik sürükleme barı (`#sanal-joystick`) ve mobil yeniden başlat butonu (`#btn-mobil-yeniden`) eklendi.
+7. **Ionia (Spirit Blossom) & Classic Kelebek Tema Sistemi (`index.html`, `navbar.html`, `css/yazi.css`, `java/app.js`, `java/indexhelper2.js`):**
+   - Sol üst ile profil fotoğrafı arasında asimetrik uçuş yapan tıklanabilir tema kelebeği eklendi.
+   - Tıklandığında tam ekran yaklaşıp kaplayan, Spirit Blossom Ionia / Classic temasına geçiş yapan ve ardından asimetrik süzülerek `Knife Chief` yazısının arkasına figür olarak konan koreografi kuruldu.
+   - Karşı tema kelebeğinin sol üste geçmesi ve tüm alt sayfalarda tema kalıcılığı (`localStorage`) sağlandı.
 
 

@@ -6,6 +6,7 @@ Bu repo, **Samed Çoban (Knife Chief)** için hazırlanmış kişisel portfolyo 
 
 - **`index.html` (Ana Sayfa / Portfolyo):**
   - Sabit üst menü (`navbar.html` üzerinden dinamik yüklenir) ve arka plan hareketli daire animasyonları.
+  - **Classic & Ionia (Spirit Blossom) Kelebek Tema Sistemi:** Sol üstte asimetrik uçan tema kelebeğine tıklandığında tam ekran geçişle tema değişir, kelebek `Knife Chief` yazısının arkasına figür olarak konar ve karşı tema kelebeği sol üstte uçmaya başlar (seçim tüm sayfalarda korunur).
   - Profil fotoğrafı, animasyonlu isim başlığı (`Dancing Script`), "Projeler" ve "Hakkımda" kısayol butonları ve alt kısımda iletişim bilgileri (`mailto:` / `tel:`).
   - `localStorage` (`samed_eposta`, `samed_telefon`) desteği ile admin panelinden güncellenen iletişim bilgilerini gösterebilme.
   - **Hakkımda Bölümü (`#hakkimda`):** Tanıtım metni, "Çalışmalarım" kartı ve tıklanabilir/patlayıp geri gelen yüzen HTML & CSS baloncukları.
