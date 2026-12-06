@@ -392,7 +392,7 @@ async function loadReviewsContent() {
 document.addEventListener("DOMContentLoaded", async () => {
     const arkaplan = document.querySelector('.arkaplan-daireleri');
     if (arkaplan && !arkaplan.querySelector('.ionia-ekstra-yaprak')) {
-        for (let i = 0; i < 12; i++) {
+        for (let i = 0; i < 30; i++) {
             const li = document.createElement('li');
             li.className = 'ionia-ekstra-yaprak';
             arkaplan.appendChild(li);
