@@ -46,6 +46,6 @@
    - Tıklandığında tam ekran yaklaşıp kaplayan, Spirit Blossom Ionia / Classic temasına geçiş yapan ve ardından asimetrik süzülerek `Knife Chief` yazısının arkasına figür olarak konan koreografi kuruldu.
    - Karşı tema kelebeğinin sol üste geçmesi ve tüm alt sayfalarda tema kalıcılığı (`localStorage`) sağlandı.
    - Kanat çırpma animasyonu gövde eksenine (`view-box`) sabitlenerek belirginleştirildi, uçuş hızı `3/4` sonrası tekrar yarıya (`0.5x`) düşürüldü ve fare üzerine gelince oluşan ışınlanma hatası `dt` tabanlı kesintisiz integrasyon ile giderildi.
-   - Ionia teması aktifken arka plan dairelerinin `::before` üzerinde gerçek Spirit Blossom SVG yaprak/taç yaprak grafiklerine (Lotus Pembe, Ionia Yeşimi, Yumuşak Beyaz-Pembe) dönüşmesi, 36 yaprağın boşluk bırakmayacak şekilde 18s/24s simetrik dalgalarla `ioniaRuzgarAkisi` (`linear`) boyunca sağdan sola savrulurken `ioniaYaprakSalinim` ile organik şekilde dönüp salınması sağlandı (`yazi.css?v=20261206k`).
+   - Ionia teması aktifken arka plan dairelerinin `::before` üzerinde gerçek Spirit Blossom SVG yaprak/taç yaprak grafiklerine dönüşmesi ve 36 yaprağın her birinin kendine özgü hız (`14.3s`–`26.2s`), gecikme (`0s`–`24s`), 4 farklı eğrisel rüzgar koridoru (`ioniaRuzgar1`–`4`) ve 3 farklı 3B dönüş/salınım animasyonu (`ioniaYaprakSalinim`, `ioniaYaprakDonus`, `ioniaYaprakTitresim`) ile sonbahar rüzgarında asimetrik savrulması sağlandı (`yazi.css?v=20261206l`).
 
 
