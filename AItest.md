@@ -129,6 +129,7 @@ Tüm bölümler için `startValid: True`, `pumpkinsReachable: 3/3`, `finishReach
   - Yaprak sıklığı (`classic_visible=6`, `ionia_visible=18`) ve rüzgar animasyonu (`errors=0`) doğrulandı.
   - Yaprak sayısı 2 katına çıkarılarak (`classic_visible=6`, `ionia_visible=36`, `timing=linear`, `errors=0`) doğrulandı.
   - Yaprak süzülme animasyonu estetikleştirildi (`count=36`, `dur=21s`, `timing=ease-in-out`, `errors=0`).
+  - İlk tema geçişinde yaprakların sağdan zamanla çıkması doğrulandı (`right: -60px`, `inside_viewport_t0=0`, `inside_viewport_t2500=5`, `errors=0`).
 
 
 
