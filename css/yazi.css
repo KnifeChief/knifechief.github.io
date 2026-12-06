@@ -1674,8 +1674,13 @@ body {
 }
 
 [data-tema="ionia"] .arkaplan-daireleri li:nth-child(5n)::before {
+    animation-direction: alternate-reverse;
+    animation-duration: 3.4s;
+}
+
+[data-tema="ionia"] .arkaplan-daireleri li:nth-child(15n)::before {
     animation-direction: reverse;
-    animation-duration: 5.2s;
+    animation-duration: 5.8s;
 }
 
 [data-tema="ionia"] .arkaplan-daireleri li:nth-child(2n)::before {
