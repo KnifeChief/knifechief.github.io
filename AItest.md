@@ -125,6 +125,7 @@ Tüm bölümler için `startValid: True`, `pumpkinsReachable: 3/3`, `finishReach
   - Classic kelebeğine tıklanınca `classic` temaya geri dönüş (`logoClassic=True`, `next=ionia`, `errors=0`) doğrulandı.
   - Fare kelebeğin üzerine getirildiğinde ışınlanma olmadığı (`hover_jump_px=7.79`), kanat çırpma animasyonunun aktif olduğu (`wing_anim=kanatCirpSol`) ve `errors=0` doğrulandı.
   - Yarı hız ayarı sonrası 500ms uçuş mesafesi (`500ms_flight_dist_px=21.41`, `errors=0`) doğrulandı.
+  - Ionia temasında arka plan dairelerinin Spirit Blossom yapraklarına dönüştüğü (`anim=ioniaYaprakSuzul`, `borderRadius=0px 78%`, Classic'te `sagaSolaKay` / `50%`, `overflow=False`, `errors=0`) doğrulandı.
 
 
 

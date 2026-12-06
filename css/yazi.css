@@ -1633,6 +1633,89 @@ body {
     background-color: var(--bg-ana);
 }
 
+[data-tema="ionia"] .arkaplan-daireleri li {
+    border-radius: 0 78% 0 78%;
+    filter: blur(1.2px);
+    box-shadow: 0 0 14px rgba(244, 114, 182, 0.28);
+    animation-name: ioniaYaprakSuzul;
+    animation-timing-function: ease-in-out;
+}
+
+[data-tema="ionia"] .arkaplan-daireleri li:nth-child(1) {
+    width: 36px;
+    height: 24px;
+    top: 8%;
+    background: linear-gradient(135deg, rgba(249, 168, 212, 0.65), rgba(236, 72, 153, 0.28));
+    animation-duration: 18s;
+}
+
+[data-tema="ionia"] .arkaplan-daireleri li:nth-child(2) {
+    width: 24px;
+    height: 16px;
+    top: 28%;
+    background: linear-gradient(135deg, rgba(45, 212, 191, 0.55), rgba(244, 114, 182, 0.25));
+    filter: blur(0.8px);
+    animation-duration: 14s;
+    animation-delay: 1.5s;
+}
+
+[data-tema="ionia"] .arkaplan-daireleri li:nth-child(3) {
+    width: 46px;
+    height: 30px;
+    top: 48%;
+    background: linear-gradient(135deg, rgba(244, 114, 182, 0.5), rgba(168, 85, 247, 0.22));
+    filter: blur(2.4px);
+    animation-duration: 24s;
+    animation-delay: 3s;
+}
+
+[data-tema="ionia"] .arkaplan-daireleri li:nth-child(4) {
+    width: 30px;
+    height: 20px;
+    top: 16%;
+    background: linear-gradient(135deg, rgba(253, 242, 248, 0.6), rgba(244, 114, 182, 0.3));
+    animation-duration: 16s;
+    animation-delay: 5s;
+}
+
+[data-tema="ionia"] .arkaplan-daireleri li:nth-child(5) {
+    width: 40px;
+    height: 26px;
+    top: 66%;
+    background: linear-gradient(135deg, rgba(236, 72, 153, 0.55), rgba(45, 212, 191, 0.22));
+    filter: blur(1.8px);
+    animation-duration: 21s;
+    animation-delay: 2s;
+}
+
+[data-tema="ionia"] .arkaplan-daireleri li:nth-child(6) {
+    width: 22px;
+    height: 15px;
+    top: 38%;
+    background: linear-gradient(135deg, rgba(249, 168, 212, 0.72), rgba(244, 114, 182, 0.32));
+    filter: blur(0.6px);
+    animation-duration: 13s;
+    animation-delay: 4s;
+}
+
+@keyframes ioniaYaprakSuzul {
+    0% {
+        transform: translate3d(0, -10vh, 0) rotate(0deg) scale(0.95);
+    }
+    25% {
+        transform: translate3d(-30vw, 4vh, 0) rotate(75deg) scale(1.05);
+    }
+    50% {
+        transform: translate3d(-62vw, -3vh, 0) rotate(145deg) scale(0.92);
+    }
+    75% {
+        transform: translate3d(-94vw, 12vh, 0) rotate(215deg) scale(1.04);
+    }
+    100% {
+        transform: translate3d(-125vw, 24vh, 0) rotate(290deg) scale(0.95);
+    }
+}
+
 [data-tema="ionia"] .ust-menu {
     background: rgba(18, 13, 29, 0.84);
     border-bottom: 1px solid rgba(244, 114, 182, 0.14);
