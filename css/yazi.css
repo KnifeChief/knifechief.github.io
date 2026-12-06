@@ -1857,25 +1857,25 @@ body {
 
 /* Asimetrik doğal kanat çırpma */
 .kelebek-kanat-sol {
-    transform-box: fill-box;
-    transform-origin: right center;
-    animation: kanatCirpSol 0.62s ease-in-out infinite alternate;
+    transform-box: view-box;
+    transform-origin: 58px 50px;
+    animation: kanatCirpSol 0.38s ease-in-out infinite alternate;
 }
 
 .kelebek-kanat-sag {
-    transform-box: fill-box;
-    transform-origin: left center;
-    animation: kanatCirpSag 0.62s ease-in-out infinite alternate;
+    transform-box: view-box;
+    transform-origin: 62px 50px;
+    animation: kanatCirpSag 0.38s ease-in-out infinite alternate;
 }
 
 @keyframes kanatCirpSol {
-    0% { transform: scaleX(1) skewY(0deg); }
-    100% { transform: scaleX(0.36) skewY(-6deg); }
+    0% { transform: scaleX(1) skewY(0deg) translateY(0px); }
+    100% { transform: scaleX(0.16) skewY(-9deg) translateY(-2px); }
 }
 
 @keyframes kanatCirpSag {
-    0% { transform: scaleX(1) skewY(0deg); }
-    100% { transform: scaleX(0.36) skewY(6deg); }
+    0% { transform: scaleX(1) skewY(0deg) translateY(0px); }
+    100% { transform: scaleX(0.16) skewY(9deg) translateY(-2px); }
 }
 
 /* Tıklama anında tam ekran kaplama ve uçuş katmanı */

@@ -342,8 +342,10 @@ document.addEventListener('DOMContentLoaded', () => {
     let p0 = { x: sinir.minX + 18, y: sinir.minY + 12 };
     let p1 = { x: (sinir.minX + sinir.maxX) * 0.55, y: sinir.minY + 4 };
     let p2 = { x: sinir.maxX * 0.85, y: sinir.maxY * 0.78 };
-    let segmentBaslangic = performance.now();
-    let segmentSuresi = 2800;
+    let segmentIlerleme = 0;
+    let segmentSuresi = 3700;
+    let ucusFaz = 0;
+    let sonKareZamani = performance.now();
     let mevcutX = p0.x;
     let mevcutY = p0.y;
     let mevcutAci = 12;
@@ -362,8 +364,9 @@ document.addEventListener('DOMContentLoaded', () => {
             x: Math.max(sinir.minX - 10, Math.min(sinir.maxX + 10, (p0.x + p2.x) * 0.5 + sapmaX)),
             y: Math.max(sinir.minY - 10, Math.min(sinir.maxY + 10, (p0.y + p2.y) * 0.5 + sapmaY))
         };
-        segmentBaslangic = performance.now();
-        segmentSuresi = 2100 + Math.random() * 1700;
+        segmentIlerleme = 0;
+        // Önceki hızın 3/4'ü için süre 4/3 katına çıkarıldı
+        segmentSuresi = 2800 + Math.random() * 2267;
     }
 
     function kuadratikBezier(a, b, c, t) {
@@ -372,10 +375,15 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function ucusDongusu(simdi) {
+        const dt = Math.min(50, Math.max(0, simdi - sonKareZamani));
+        sonKareZamani = simdi;
+
         if (!gecisDevamEdiyor) {
             const hizCarpani = fareUzerinde ? 0.35 : 1;
-            const gecen = (simdi - segmentBaslangic) * hizCarpani;
-            let t = Math.min(1, gecen / segmentSuresi);
+            segmentIlerleme += dt * hizCarpani;
+            ucusFaz += dt * hizCarpani * 0.0018; // 0.0024'ün 3/4'ü
+
+            const t = Math.min(1, segmentIlerleme / segmentSuresi);
 
             // Doğal asimetrik hızlanma/yavaşlama
             const ease = t < 0.5
@@ -386,7 +394,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const bazY = kuadratikBezier(p0.y, p1.y, p2.y, ease);
 
             // Çoklu frekansta asimetrik kelebek süzülme salınımı
-            const s = simdi * 0.0024;
+            const s = ucusFaz;
             const salinimX = Math.sin(s) * 9 + Math.sin(s * 2.3 + 1.1) * 4;
             const salinimY = Math.cos(s * 1.4 + 0.6) * 11 + Math.sin(s * 3.1) * 4;
 
@@ -394,7 +402,6 @@ document.addEventListener('DOMContentLoaded', () => {
             const yeniY = bazY + salinimY;
 
             const dx = yeniX - mevcutX;
-            const dy = yeniY - mevcutY;
             const hedefAci = Math.max(-28, Math.min(28, dx * 4.5 + Math.sin(s * 1.9) * 8));
             mevcutAci += (hedefAci - mevcutAci) * 0.12;
 
@@ -526,6 +533,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 mevcutX = sinir.minX;
                 mevcutY = sinir.minY;
                 p0 = { x: mevcutX, y: mevcutY };
+                sonKareZamani = performance.now();
                 yeniHedefSec(p0);
 
                 kelebekBtn.style.opacity = '1';

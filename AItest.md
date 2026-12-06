@@ -123,6 +123,7 @@ Tüm bölümler için `startValid: True`, `pumpkinsReachable: 3/3`, `finishReach
   - Ionia kelebeğine tıklama → ekran kaplama → `data-tema="ionia"` → `Knife Chief` yazısının arkasında Ionia figürü (`logoIonia=True`) → sol üste Classic kelebeğinin geçmesi (`next=classic`) doğrulandı.
   - `incelemeler.html` sayfasına geçildiğinde `data-tema="ionia"` kalıcılığı doğrulandı.
   - Classic kelebeğine tıklanınca `classic` temaya geri dönüş (`logoClassic=True`, `next=ionia`, `errors=0`) doğrulandı.
+  - Fare kelebeğin üzerine getirildiğinde ışınlanma olmadığı (`hover_jump_px=7.79`), kanat çırpma animasyonunun aktif olduğu (`wing_anim=kanatCirpSol`) ve `errors=0` doğrulandı.
 
 
 

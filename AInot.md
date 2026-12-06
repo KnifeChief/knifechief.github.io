@@ -45,5 +45,6 @@
    - Sol üst ile profil fotoğrafı arasında asimetrik uçuş yapan tıklanabilir tema kelebeği eklendi.
    - Tıklandığında tam ekran yaklaşıp kaplayan, Spirit Blossom Ionia / Classic temasına geçiş yapan ve ardından asimetrik süzülerek `Knife Chief` yazısının arkasına figür olarak konan koreografi kuruldu.
    - Karşı tema kelebeğinin sol üste geçmesi ve tüm alt sayfalarda tema kalıcılığı (`localStorage`) sağlandı.
+   - Kanat çırpma animasyonu gövde eksenine (`view-box`) sabitlenerek belirginleştirildi, uçuş hızı `3/4` oranına düşürüldü ve fare üzerine gelince oluşan ışınlanma hatası `dt` tabanlı kesintisiz integrasyon ile giderildi.
 
 
