@@ -128,6 +128,7 @@ Tüm bölümler için `startValid: True`, `pumpkinsReachable: 3/3`, `finishReach
   - Ionia temasında arka plan dairelerinin Spirit Blossom yapraklarına dönüştüğü (`anim=ioniaYaprakSuzul`, `borderRadius=0px 78%`, Classic'te `sagaSolaKay` / `50%`, `overflow=False`, `errors=0`) doğrulandı.
   - Yaprak sıklığı (`classic_visible=6`, `ionia_visible=18`) ve rüzgar animasyonu (`errors=0`) doğrulandı.
   - Yaprak sayısı 2 katına çıkarılarak (`classic_visible=6`, `ionia_visible=36`, `timing=linear`, `errors=0`) doğrulandı.
+  - Yaprak süzülme animasyonu estetikleştirildi (`count=36`, `dur=21s`, `timing=ease-in-out`, `errors=0`).
 
 
 
