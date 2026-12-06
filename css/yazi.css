@@ -1645,7 +1645,7 @@ body {
     filter: none;
     box-shadow: none;
     background: transparent !important;
-    animation-name: ioniaRuzgar1;
+    animation-name: ioniaRuzgarOzel;
     animation-timing-function: linear;
 }
 
@@ -1686,81 +1686,52 @@ body {
     animation-delay: -2.7s;
 }
 
-/* Farklı rüzgar koridorları */
-[data-tema="ionia"] .arkaplan-daireleri li:nth-child(4n+2) { animation-name: ioniaRuzgar2; }
-[data-tema="ionia"] .arkaplan-daireleri li:nth-child(4n+3) { animation-name: ioniaRuzgar3; }
-[data-tema="ionia"] .arkaplan-daireleri li:nth-child(4n)   { animation-name: ioniaRuzgar4; }
+/* --- ÖN KATMAN (18 YAPRAK: HER BİRİNE ÖZGÜ ÇİZELGE; YARISI NORMAL, YARISI YARI HIZDA) --- */
+[data-tema="ionia"] .arkaplan-daireleri li:nth-child(1)  { width: 34px; height: 25px; top: 7%;  animation-duration: 15.2s; animation-delay: 0s;    --x1: -28vw; --x2: -64vw; --x3: -95vw; --y0: -9vh;  --y1: 5vh;   --y2: -2vh;  --y3: 14vh; --y4: 23vh; }
+[data-tema="ionia"] .arkaplan-daireleri li:nth-child(2)  { width: 25px; height: 19px; top: 54%; animation-duration: 36.4s; animation-delay: 0.8s;  --x1: -34vw; --x2: -70vw; --x3: -102vw; --y0: 3vh;  --y1: 16vh;  --y2: 8vh;   --y3: 22vh; --y4: 15vh; }
+[data-tema="ionia"] .arkaplan-daireleri li:nth-child(3)  { width: 30px; height: 22px; top: 23%; animation-duration: 16.8s; animation-delay: 1.9s;  --x1: -26vw; --x2: -58vw; --x3: -92vw; --y0: -11vh; --y1: -1vh;  --y2: 12vh;  --y3: 5vh;  --y4: 26vh; }
+[data-tema="ionia"] .arkaplan-daireleri li:nth-child(4)  { width: 23px; height: 17px; top: 79%; animation-duration: 30.6s; animation-delay: 2.5s;  --x1: -32vw; --x2: -62vw; --x3: -99vw; --y0: -4vh;  --y1: 11vh;  --y2: 4vh;   --y3: 19vh; --y4: 11vh; }
+[data-tema="ionia"] .arkaplan-daireleri li:nth-child(5)  { width: 36px; height: 26px; top: 41%; animation-duration: 19.4s; animation-delay: 3.4s;  --x1: -36vw; --x2: -73vw; --x3: -104vw; --y0: 6vh;  --y1: -3vh;  --y2: 15vh;  --y3: 24vh; --y4: 31vh; }
+[data-tema="ionia"] .arkaplan-daireleri li:nth-child(6)  { width: 27px; height: 20px; top: 12%; animation-duration: 34.2s; animation-delay: 4.5s;  --x1: -24vw; --x2: -61vw; --x3: -94vw; --y0: -7vh;  --y1: 9vh;   --y2: 18vh;  --y3: 9vh;  --y4: 25vh; }
+[data-tema="ionia"] .arkaplan-daireleri li:nth-child(7)  { width: 31px; height: 23px; top: 66%; animation-duration: 15.9s; animation-delay: 5.3s;  --x1: -31vw; --x2: -68vw; --x3: -100vw; --y0: 2vh;  --y1: 14vh;  --y2: 3vh;   --y3: -2vh; --y4: 17vh; }
+[data-tema="ionia"] .arkaplan-daireleri li:nth-child(8)  { width: 22px; height: 16px; top: 34%; animation-duration: 38.8s; animation-delay: 6.4s;  --x1: -29vw; --x2: -56vw; --x3: -91vw; --y0: -13vh; --y1: 2vh;   --y2: -4vh;  --y3: 13vh; --y4: 21vh; }
+[data-tema="ionia"] .arkaplan-daireleri li:nth-child(9)  { width: 33px; height: 24px; top: 86%; animation-duration: 17.3s; animation-delay: 7.5s;  --x1: -35vw; --x2: -71vw; --x3: -103vw; --y0: -2vh; --y1: -9vh;  --y2: 6vh;   --y3: 1vh;  --y4: 12vh; }
+[data-tema="ionia"] .arkaplan-daireleri li:nth-child(10) { width: 26px; height: 19px; top: 17%; animation-duration: 31.4s; animation-delay: 8.3s;  --x1: -27vw; --x2: -65vw; --x3: -96vw; --y0: -5vh;  --y1: 12vh;  --y2: 20vh;  --y3: 14vh; --y4: 33vh; }
+[data-tema="ionia"] .arkaplan-daireleri li:nth-child(11) { width: 35px; height: 26px; top: 49%; animation-duration: 20.6s; animation-delay: 9.6s;  --x1: -33vw; --x2: -60vw; --x3: -98vw; --y0: 5vh;   --y1: 17vh;  --y2: 9vh;   --y3: 26vh; --y4: 19vh; }
+[data-tema="ionia"] .arkaplan-daireleri li:nth-child(12) { width: 24px; height: 18px; top: 72%; animation-duration: 35.0s; animation-delay: 10.7s; --x1: -25vw; --x2: -67vw; --x3: -93vw; --y0: -8vh;  --y1: 4vh;   --y2: 14vh;  --y3: 6vh;  --y4: 24vh; }
+[data-tema="ionia"] .arkaplan-daireleri li:nth-child(13) { width: 29px; height: 22px; top: 3%;  animation-duration: 16.1s; animation-delay: 11.8s; --x1: -37vw; --x2: -74vw; --x3: -105vw; --y0: -3vh; --y1: 13vh;  --y2: 7vh;   --y3: 23vh; --y4: 29vh; }
+[data-tema="ionia"] .arkaplan-daireleri li:nth-child(14) { width: 32px; height: 24px; top: 60%; animation-duration: 39.6s; animation-delay: 12.9s; --x1: -30vw; --x2: -63vw; --x3: -97vw; --y0: 1vh;   --y1: -6vh;  --y2: 9vh;   --y3: 18vh; --y4: 14vh; }
+[data-tema="ionia"] .arkaplan-daireleri li:nth-child(15) { width: 23px; height: 17px; top: 29%; animation-duration: 14.9s; animation-delay: 13.7s; --x1: -23vw; --x2: -57vw; --x3: -90vw; --y0: -10vh; --y1: 7vh;   --y2: -1vh;  --y3: 16vh; --y4: 27vh; }
+[data-tema="ionia"] .arkaplan-daireleri li:nth-child(16) { width: 30px; height: 22px; top: 83%; animation-duration: 36.8s; animation-delay: 14.8s; --x1: -34vw; --x2: -69vw; --x3: -101vw; --y0: 4vh;  --y1: -4vh;  --y2: 8vh;   --y3: 2vh;  --y4: 16vh; }
+[data-tema="ionia"] .arkaplan-daireleri li:nth-child(17) { width: 28px; height: 21px; top: 44%; animation-duration: 17.8s; animation-delay: 15.9s; --x1: -28vw; --x2: -66vw; --x3: -95vw; --y0: -6vh;  --y1: 15vh;  --y2: 5vh;   --y3: 21vh; --y4: 30vh; }
+[data-tema="ionia"] .arkaplan-daireleri li:nth-child(18) { width: 25px; height: 19px; top: 14%; animation-duration: 40.8s; animation-delay: 17.1s; --x1: -31vw; --x2: -59vw; --x3: -92vw; --y0: -12vh; --y1: 1vh;   --y2: 11vh;  --y3: 19vh; --y4: 22vh; }
 
-/* --- ÖN KATMAN (18 YAPRAK: ASİMETRİK SONBAHAR ESİNTİSİ, FARKLI HIZ VE GECİKMELER) --- */
-[data-tema="ionia"] .arkaplan-daireleri li:nth-child(1)  { width: 34px; height: 25px; top: 7%;  animation-duration: 15.2s; animation-delay: 0s; }
-[data-tema="ionia"] .arkaplan-daireleri li:nth-child(2)  { width: 25px; height: 19px; top: 54%; animation-duration: 18.6s; animation-delay: 0.7s; }
-[data-tema="ionia"] .arkaplan-daireleri li:nth-child(3)  { width: 30px; height: 22px; top: 23%; animation-duration: 16.4s; animation-delay: 1.6s; }
-[data-tema="ionia"] .arkaplan-daireleri li:nth-child(4)  { width: 23px; height: 17px; top: 79%; animation-duration: 14.3s; animation-delay: 2.3s; }
-[data-tema="ionia"] .arkaplan-daireleri li:nth-child(5)  { width: 36px; height: 26px; top: 41%; animation-duration: 20.1s; animation-delay: 3.1s; }
-[data-tema="ionia"] .arkaplan-daireleri li:nth-child(6)  { width: 27px; height: 20px; top: 12%; animation-duration: 17.0s; animation-delay: 4.2s; }
-[data-tema="ionia"] .arkaplan-daireleri li:nth-child(7)  { width: 31px; height: 23px; top: 66%; animation-duration: 15.8s; animation-delay: 5.0s; }
-[data-tema="ionia"] .arkaplan-daireleri li:nth-child(8)  { width: 22px; height: 16px; top: 34%; animation-duration: 19.3s; animation-delay: 6.1s; }
-[data-tema="ionia"] .arkaplan-daireleri li:nth-child(9)  { width: 33px; height: 24px; top: 86%; animation-duration: 16.7s; animation-delay: 7.2s; }
-[data-tema="ionia"] .arkaplan-daireleri li:nth-child(10) { width: 26px; height: 19px; top: 17%; animation-duration: 14.8s; animation-delay: 8.1s; }
-[data-tema="ionia"] .arkaplan-daireleri li:nth-child(11) { width: 35px; height: 26px; top: 49%; animation-duration: 21.0s; animation-delay: 9.3s; }
-[data-tema="ionia"] .arkaplan-daireleri li:nth-child(12) { width: 24px; height: 18px; top: 72%; animation-duration: 17.5s; animation-delay: 10.2s; }
-[data-tema="ionia"] .arkaplan-daireleri li:nth-child(13) { width: 29px; height: 22px; top: 3%;  animation-duration: 16.1s; animation-delay: 11.4s; }
-[data-tema="ionia"] .arkaplan-daireleri li:nth-child(14) { width: 32px; height: 24px; top: 60%; animation-duration: 19.8s; animation-delay: 12.5s; }
-[data-tema="ionia"] .arkaplan-daireleri li:nth-child(15) { width: 23px; height: 17px; top: 29%; animation-duration: 15.0s; animation-delay: 13.3s; }
-[data-tema="ionia"] .arkaplan-daireleri li:nth-child(16) { width: 30px; height: 22px; top: 83%; animation-duration: 18.2s; animation-delay: 14.4s; }
-[data-tema="ionia"] .arkaplan-daireleri li:nth-child(17) { width: 28px; height: 21px; top: 44%; animation-duration: 16.9s; animation-delay: 15.6s; }
-[data-tema="ionia"] .arkaplan-daireleri li:nth-child(18) { width: 25px; height: 19px; top: 14%; animation-duration: 20.4s; animation-delay: 16.7s; }
+/* --- ARKA KATMAN (18 YAPRAK: HER BİRİNE ÖZGÜ ÇİZELGE; YARISI NORMAL, YARISI YARI HIZDA) --- */
+[data-tema="ionia"] .arkaplan-daireleri li:nth-child(19) { width: 21px; height: 16px; top: 31%; opacity: 0.68; animation-duration: 21.8s; animation-delay: 0.4s;  --x1: -29vw; --x2: -62vw; --x3: -96vw; --y0: -8vh;  --y1: 6vh;   --y2: 16vh;  --y3: 10vh; --y4: 24vh; }
+[data-tema="ionia"] .arkaplan-daireleri li:nth-child(20) { width: 25px; height: 19px; top: 76%; opacity: 0.64; animation-duration: 46.2s; animation-delay: 2.1s;  --x1: -35vw; --x2: -71vw; --x3: -102vw; --y0: 2vh;  --y1: -5vh;  --y2: 7vh;   --y3: 15vh; --y4: 9vh;  }
+[data-tema="ionia"] .arkaplan-daireleri li:nth-child(21) { width: 18px; height: 14px; top: 9%;  opacity: 0.72; animation-duration: 20.4s; animation-delay: 3.6s;  --x1: -25vw; --x2: -58vw; --x3: -91vw; --y0: -11vh; --y1: 4vh;   --y2: -2vh;  --y3: 14vh; --y4: 28vh; }
+[data-tema="ionia"] .arkaplan-daireleri li:nth-child(22) { width: 23px; height: 17px; top: 58%; opacity: 0.66; animation-duration: 44.8s; animation-delay: 5.0s;  --x1: -33vw; --x2: -67vw; --x3: -99vw; --y0: 5vh;   --y1: 18vh;  --y2: 10vh;  --y3: 23vh; --y4: 18vh; }
+[data-tema="ionia"] .arkaplan-daireleri li:nth-child(23) { width: 26px; height: 19px; top: 19%; opacity: 0.62; animation-duration: 23.6s; animation-delay: 6.7s;  --x1: -27vw; --x2: -64vw; --x3: -94vw; --y0: -4vh;  --y1: 11vh;  --y2: 19vh;  --y3: 12vh; --y4: 32vh; }
+[data-tema="ionia"] .arkaplan-daireleri li:nth-child(24) { width: 19px; height: 14px; top: 88%; opacity: 0.70; animation-duration: 42.4s; animation-delay: 7.9s;  --x1: -36vw; --x2: -72vw; --x3: -104vw; --y0: -1vh; --y1: -8vh;  --y2: 3vh;   --y3: -2vh; --y4: 10vh; }
+[data-tema="ionia"] .arkaplan-daireleri li:nth-child(25) { width: 24px; height: 18px; top: 43%; opacity: 0.67; animation-duration: 22.1s; animation-delay: 9.2s;  --x1: -26vw; --x2: -60vw; --x3: -93vw; --y0: -9vh;  --y1: 8vh;   --y2: 1vh;   --y3: 17vh; --y4: 26vh; }
+[data-tema="ionia"] .arkaplan-daireleri li:nth-child(26) { width: 20px; height: 15px; top: 67%; opacity: 0.71; animation-duration: 41.6s; animation-delay: 10.8s; --x1: -31vw; --x2: -68vw; --x3: -100vw; --y0: 3vh;  --y1: 14vh;  --y2: 6vh;   --y3: 20vh; --y4: 13vh; }
+[data-tema="ionia"] .arkaplan-daireleri li:nth-child(27) { width: 26px; height: 19px; top: 5%;  opacity: 0.63; animation-duration: 24.5s; animation-delay: 12.1s; --x1: -28vw; --x2: -57vw; --x3: -92vw; --y0: -6vh;  --y1: 12vh;  --y2: 21vh;  --y3: 16vh; --y4: 35vh; }
+[data-tema="ionia"] .arkaplan-daireleri li:nth-child(28) { width: 22px; height: 16px; top: 51%; opacity: 0.69; animation-duration: 45.2s; animation-delay: 13.4s; --x1: -34vw; --x2: -69vw; --x3: -98vw; --y0: 1vh;   --y1: -4vh;  --y2: 12vh;  --y3: 6vh;  --y4: 21vh; }
+[data-tema="ionia"] .arkaplan-daireleri li:nth-child(29) { width: 25px; height: 18px; top: 27%; opacity: 0.65; animation-duration: 21.2s; animation-delay: 15.0s; --x1: -24vw; --x2: -63vw; --x3: -95vw; --y0: -12vh; --y1: 3vh;   --y2: 13vh;  --y3: 24vh; --y4: 29vh; }
+[data-tema="ionia"] .arkaplan-daireleri li:nth-child(30) { width: 19px; height: 14px; top: 81%; opacity: 0.73; animation-duration: 43.4s; animation-delay: 16.2s; --x1: -32vw; --x2: -66vw; --x3: -101vw; --y0: 4vh;  --y1: 15vh;  --y2: 5vh;   --y3: 18vh; --y4: 12vh; }
+[data-tema="ionia"] .arkaplan-daireleri li:nth-child(31) { width: 24px; height: 18px; top: 15%; opacity: 0.66; animation-duration: 24.9s; animation-delay: 17.5s; --x1: -30vw; --x2: -61vw; --x3: -97vw; --y0: -7vh;  --y1: 9vh;   --y2: -1vh;  --y3: 15vh; --y4: 25vh; }
+[data-tema="ionia"] .arkaplan-daireleri li:nth-child(32) { width: 21px; height: 16px; top: 63%; opacity: 0.72; animation-duration: 44.2s; animation-delay: 18.8s; --x1: -26vw; --x2: -70vw; --x3: -103vw; --y0: 0vh;  --y1: 13vh;  --y2: 8vh;   --y3: 22vh; --y4: 17vh; }
+[data-tema="ionia"] .arkaplan-daireleri li:nth-child(33) { width: 26px; height: 19px; top: 38%; opacity: 0.64; animation-duration: 22.9s; animation-delay: 20.1s; --x1: -35vw; --x2: -65vw; --x3: -94vw; --y0: -5vh;  --y1: 10vh;  --y2: 2vh;   --y3: 19vh; --y4: 27vh; }
+[data-tema="ionia"] .arkaplan-daireleri li:nth-child(34) { width: 20px; height: 15px; top: 73%; opacity: 0.70; animation-duration: 43.8s; animation-delay: 21.4s; --x1: -29vw; --x2: -58vw; --x3: -91vw; --y0: 6vh;   --y1: -3vh;  --y2: 9vh;   --y3: 4vh;  --y4: 15vh; }
+[data-tema="ionia"] .arkaplan-daireleri li:nth-child(35) { width: 25px; height: 18px; top: 22%; opacity: 0.67; animation-duration: 23.3s; animation-delay: 22.8s; --x1: -33vw; --x2: -73vw; --x3: -105vw; --y0: -10vh; --y1: 5vh;  --y2: 17vh;  --y3: 11vh; --y4: 31vh; }
+[data-tema="ionia"] .arkaplan-daireleri li:nth-child(36) { width: 22px; height: 16px; top: 90%; opacity: 0.69; animation-duration: 46.8s; animation-delay: 24.2s; --x1: -27vw; --x2: -64vw; --x3: -99vw; --y0: -2vh;  --y1: 7vh;   --y2: -3vh;  --y3: 10vh; --y4: 8vh;  }
 
-/* --- ARKA KATMAN (18 YAPRAK: DERİNLİK KATAN YAVAŞ VE DAĞINIK SÜZÜLME) --- */
-[data-tema="ionia"] .arkaplan-daireleri li:nth-child(19) { width: 21px; height: 16px; top: 31%; opacity: 0.68; animation-duration: 22.4s; animation-delay: 0.4s; }
-[data-tema="ionia"] .arkaplan-daireleri li:nth-child(20) { width: 25px; height: 19px; top: 76%; opacity: 0.64; animation-duration: 25.1s; animation-delay: 1.9s; }
-[data-tema="ionia"] .arkaplan-daireleri li:nth-child(21) { width: 18px; height: 14px; top: 9%;  opacity: 0.72; animation-duration: 21.3s; animation-delay: 3.4s; }
-[data-tema="ionia"] .arkaplan-daireleri li:nth-child(22) { width: 23px; height: 17px; top: 58%; opacity: 0.66; animation-duration: 24.6s; animation-delay: 4.8s; }
-[data-tema="ionia"] .arkaplan-daireleri li:nth-child(23) { width: 26px; height: 19px; top: 19%; opacity: 0.62; animation-duration: 26.2s; animation-delay: 6.5s; }
-[data-tema="ionia"] .arkaplan-daireleri li:nth-child(24) { width: 19px; height: 14px; top: 88%; opacity: 0.70; animation-duration: 22.8s; animation-delay: 7.7s; }
-[data-tema="ionia"] .arkaplan-daireleri li:nth-child(25) { width: 24px; height: 18px; top: 43%; opacity: 0.67; animation-duration: 23.9s; animation-delay: 9.0s; }
-[data-tema="ionia"] .arkaplan-daireleri li:nth-child(26) { width: 20px; height: 15px; top: 67%; opacity: 0.71; animation-duration: 20.8s; animation-delay: 10.6s; }
-[data-tema="ionia"] .arkaplan-daireleri li:nth-child(27) { width: 26px; height: 19px; top: 5%;  opacity: 0.63; animation-duration: 25.7s; animation-delay: 11.9s; }
-[data-tema="ionia"] .arkaplan-daireleri li:nth-child(28) { width: 22px; height: 16px; top: 51%; opacity: 0.69; animation-duration: 23.1s; animation-delay: 13.1s; }
-[data-tema="ionia"] .arkaplan-daireleri li:nth-child(29) { width: 25px; height: 18px; top: 27%; opacity: 0.65; animation-duration: 24.4s; animation-delay: 14.8s; }
-[data-tema="ionia"] .arkaplan-daireleri li:nth-child(30) { width: 19px; height: 14px; top: 81%; opacity: 0.73; animation-duration: 21.7s; animation-delay: 16.0s; }
-[data-tema="ionia"] .arkaplan-daireleri li:nth-child(31) { width: 24px; height: 18px; top: 15%; opacity: 0.66; animation-duration: 26.0s; animation-delay: 17.3s; }
-[data-tema="ionia"] .arkaplan-daireleri li:nth-child(32) { width: 21px; height: 16px; top: 63%; opacity: 0.72; animation-duration: 22.1s; animation-delay: 18.6s; }
-[data-tema="ionia"] .arkaplan-daireleri li:nth-child(33) { width: 26px; height: 19px; top: 38%; opacity: 0.64; animation-duration: 24.9s; animation-delay: 19.9s; }
-[data-tema="ionia"] .arkaplan-daireleri li:nth-child(34) { width: 20px; height: 15px; top: 73%; opacity: 0.70; animation-duration: 21.9s; animation-delay: 21.2s; }
-[data-tema="ionia"] .arkaplan-daireleri li:nth-child(35) { width: 25px; height: 18px; top: 22%; opacity: 0.67; animation-duration: 25.3s; animation-delay: 22.6s; }
-[data-tema="ionia"] .arkaplan-daireleri li:nth-child(36) { width: 22px; height: 16px; top: 90%; opacity: 0.69; animation-duration: 23.4s; animation-delay: 24.0s; }
-
-@keyframes ioniaRuzgar1 {
-    0%   { transform: translate3d(0, -8vh, 0); }
-    28%  { transform: translate3d(-34vw, 6vh, 0); }
-    58%  { transform: translate3d(-72vw, 1vh, 0); }
-    82%  { transform: translate3d(-104vw, 17vh, 0); }
-    100% { transform: translate3d(-128vw, 26vh, 0); }
-}
-
-@keyframes ioniaRuzgar2 {
-    0%   { transform: translate3d(0, 4vh, 0); }
-    25%  { transform: translate3d(-32vw, 18vh, 0); }
-    55%  { transform: translate3d(-68vw, 10vh, 0); }
-    80%  { transform: translate3d(-100vw, 24vh, 0); }
-    100% { transform: translate3d(-128vw, 16vh, 0); }
-}
-
-@keyframes ioniaRuzgar3 {
-    0%   { transform: translate3d(0, -12vh, 0); }
-    22%  { transform: translate3d(-28vw, -2vh, 0); }
-    48%  { transform: translate3d(-60vw, 11vh, 0); }
-    74%  { transform: translate3d(-94vw, 3vh, 0); }
-    100% { transform: translate3d(-128vw, 22vh, 0); }
-}
-
-@keyframes ioniaRuzgar4 {
-    0%   { transform: translate3d(0, -4vh, 0); }
-    30%  { transform: translate3d(-38vw, 14vh, 0); }
-    52%  { transform: translate3d(-64vw, 6vh, 0); }
-    78%  { transform: translate3d(-98vw, 28vh, 0); }
-    100% { transform: translate3d(-128vw, 34vh, 0); }
+@keyframes ioniaRuzgarOzel {
+    0%   { transform: translate3d(0, var(--y0, -6vh), 0); }
+    24%  { transform: translate3d(var(--x1, -30vw), var(--y1, 8vh), 0); }
+    52%  { transform: translate3d(var(--x2, -66vw), var(--y2, 2vh), 0); }
+    78%  { transform: translate3d(var(--x3, -98vw), var(--y3, 20vh), 0); }
+    100% { transform: translate3d(-128vw, var(--y4, 28vh), 0); }
 }
 
 @keyframes ioniaYaprakSalinim {

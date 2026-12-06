@@ -134,6 +134,7 @@ Tüm bölümler için `startValid: True`, `pumpkinsReachable: 3/3`, `finishReach
   - Duraksamasız `linear` rüzgar savrulması ve simetrik 18s/24s dalga yerleşimi doğrulandı (`count=36`, `fgTiming=linear`, `fgDur=18s`, `bgDur=24s`, `errors=0`).
   - Gerçek SVG yaprak/taç yaprak grafikleri (`::before` `data:image/svg+xml`) ve ayrılmış rüzgar/salınım animasyonları doğrulandı (`classic_visible=6`, `classic_anim=sagaSolaKay`, `classic_before=none`; `ionia_visible=36`, `liAnim=ioniaRuzgarAkisi`, `liTiming=linear`, `beforeAnim=ioniaYaprakSalinim`, `hasSvg=True`, `overflow=False`, `errors=0`).
   - Sonbahar rüzgarı asimetrik uçuş düzeni doğrulandı (`classic_visible=6`, `ionia_visible=36`, `liAnims=[ioniaRuzgar1..4]`, `beforeAnims=[ioniaYaprakDonus, ioniaYaprakSalinim, ioniaYaprakTitresim]`, `uniqueDurations=36`, `uniqueDelays=36`, `hasSvg=True`, `overflow=False`, `errors=0`).
+  - Her yaprağa özgü bireysel çizelge (`ioniaRuzgarOzel` + CSS değişkenleri) ve yarı hız / normal hız dağılımı doğrulandı (`classic_visible=6`, `ionia_visible=36`, `normalSpeed=18`, `halfSpeed=18`, `minDur=14.9s`, `maxDur=46.8s`, `uniquePaths=36`, `overflow=False`, `errors=0`).
 
 
 
