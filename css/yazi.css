@@ -2119,6 +2119,50 @@ body {
     100% { opacity: 0.11;  transform: translate(-50%, -50%) scale(1.03); }
 }
 
+/* 90'lar korku filmi sinematik vinyet + hafif VHS tarama greni */
+[data-tema="ghostface"] .ilk-ekran::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at center, rgba(7, 7, 9, 0) 42%, rgba(0, 0, 0, 0.74) 100%),
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.018) 0px, rgba(255, 255, 255, 0.018) 1px, transparent 1px, transparent 3px);
+}
+
+.ghostface-replik {
+    display: none;
+}
+
+[data-tema="ghostface"] .ghostface-replik {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: -4px 0 14px;
+    font-size: 0.76rem;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(244, 244, 245, 0.62);
+    text-shadow: 0 0 12px rgba(220, 38, 38, 0.55);
+}
+
+[data-tema="ghostface"] .ghostface-replik::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #dc2626;
+    box-shadow: 0 0 8px rgba(220, 38, 38, 0.9);
+    animation: ghostfaceNabiz 1.8s ease-in-out infinite;
+}
+
+@keyframes ghostfaceNabiz {
+    0%, 100% { opacity: 0.45; transform: scale(0.9); }
+    50%      { opacity: 1;    transform: scale(1.2); }
+}
+
 [data-tema="ghostface"] .arkaplan-daireleri li,
 [data-tema="ghostface"] .arkaplan-daireleri li.ionia-ekstra-yaprak {
     display: block;

@@ -52,5 +52,6 @@
    - Sayfa yenilendiğinde sol ve sağ kelebeklerin ekran dışından (`-92px` / `alanGenislik + 28px`) süzülerek içeri girip ardından normal gezinme döngüsüne devam etmesi sağlandı (`indexhelper2.js?v=20261206f`).
    - Ghostface temasının kimliği güçlendirildi: ana ekran arkasına nefes alan büyük Ghostface maske filigranı (`.ilk-ekran::before`), süzülen Ghostface maskesi SVG'leri (`3n+1`), eski beyaz sis noktaları (`3n+2`), kan kırmızısı kıvılcımlar (`3n`) ve kelebek merkezindeki büyütülmüş belirgin Ghostface maskesi eklendi (`yazi.css?v=20261206r`, `app.js?v=20261206h`).
    - Tema geçişi dinamik yer değişimine çevrildi: tıklanan kelebek merkeze büyüyüp `Knife Chief` arkasına konarken (`880ms`) önceki aktif kelebek (`#gecis-cikan-kelebek-sarici`) daha yavaş süzülerek (`1480ms`) `Knife Chief` arkasından çıkıp tıklanan bölgeye uçuyor ve diğer taraftaki kelebek sabit kalarak uçmaya devam ediyor; yerleşim `localStorage` (`site_tema_sol` / `site_tema_sag`) ile korunuyor (`indexhelper2.js?v=20261206h`).
+   - Ghostface temasına 90'lar korku filmi atmosferi (4. madde) eklendi: `.ilk-ekran::after` üzerinde karanlık sinematik vinyet + hafif VHS tarama greni ve ana başlık altında *"What's your favorite scary movie?"* alt metni (`yazi.css?v=20261206s`).
 
 
