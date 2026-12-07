@@ -3195,25 +3195,6 @@ html[data-tema="ionia"] body {
     filter: drop-shadow(0 0 18px rgba(192, 132, 252, 0.95)) drop-shadow(0 0 28px rgba(239, 68, 68, 0.55));
 }
 
-.shadow-replik {
-    display: none;
-    position: relative;
-    z-index: 2;
-    margin: 4px 0 12px;
-    font-size: 0.95rem;
-    font-style: italic;
-    letter-spacing: 0.7px;
-    color: rgba(216, 180, 254, 0.85);
-    text-shadow: 0 0 14px rgba(168, 85, 247, 0.65);
-    text-align: center;
-    padding: 0 16px;
-}
-
-[data-tema="shadow"] .shadow-replik {
-    display: block;
-    animation: asagidanYukari 0.9s ease both;
-}
-
 /* Kızıl Ay & Shadow Garden Atmosferi */
 [data-tema="shadow"] .ilk-ekran::before {
     content: "";
