@@ -18,14 +18,14 @@
 }
 
 [data-tema="ionia"] {
-    --bg-ana: #120d1d;
-    --bg-ikincil: #0c0816;
-    --vurgu: #f472b6;
-    --vurgu-koyu: #ec4899;
-    --vurgu-rgb: 244, 114, 182;
-    --ikincil-vurgu: #2dd4bf;
-    --ikincil-vurgu-rgb: 45, 212, 191;
-    --aura: rgba(244, 114, 182, 0.08);
+    --bg-ana: #efe9ef;
+    --bg-ikincil: #e6dee8;
+    --vurgu: #db2777;
+    --vurgu-koyu: #be185d;
+    --vurgu-rgb: 219, 39, 119;
+    --ikincil-vurgu: #0d9488;
+    --ikincil-vurgu-rgb: 13, 148, 136;
+    --aura: rgba(244, 114, 182, 0.12);
     --daire-1: rgba(244, 114, 182, 0.15);
     --daire-2: rgba(45, 212, 191, 0.12);
     --daire-3: rgba(168, 85, 247, 0.12);
@@ -1814,9 +1814,46 @@ body {
     100% { transform: translateY(-6px) rotate(-40deg) scale(0.9, 0.72); }
 }
 
+[data-tema="ionia"] body,
+body[data-tema="ionia"] {
+    color: #231a2c;
+}
+
+html[data-tema="ionia"] body {
+    color: #231a2c;
+}
+
 [data-tema="ionia"] .ust-menu {
-    background: rgba(18, 13, 29, 0.84);
-    border-bottom: 1px solid rgba(244, 114, 182, 0.14);
+    background: rgba(243, 238, 244, 0.90);
+    border-bottom: 1px solid rgba(219, 39, 119, 0.16);
+}
+
+[data-tema="ionia"] .menu-linkleri a,
+[data-tema="ionia"] .hamburger-btn span,
+[data-tema="ionia"] .kisisel-menu a,
+[data-tema="ionia"] .hakkimda-alt-baslik,
+[data-tema="ionia"] .bolum-alt-metin,
+[data-tema="ionia"] .sayfa-baslik-alani p,
+[data-tema="ionia"] .iletisim-bilgileri a {
+    color: #3a2e46;
+}
+
+[data-tema="ionia"] .hamburger-btn span {
+    background-color: #3a2e46;
+}
+
+[data-tema="ionia"] .hakkimda-metin,
+[data-tema="ionia"] .kutu-icerik p,
+[data-tema="ionia"] .proje-icerik p,
+[data-tema="ionia"] .inceleme-metin,
+[data-tema="ionia"] .inceleme-modal-icerik {
+    color: #4c3e59;
+}
+
+[data-tema="ionia"] .kutu-icerik h4,
+[data-tema="ionia"] .proje-icerik h3,
+[data-tema="ionia"] .uretim-baslik {
+    color: #231a2c;
 }
 
 [data-tema="ionia"] .ust-menu .logo,
@@ -1826,39 +1863,46 @@ body {
 [data-tema="ionia"] .modal-kutu h3,
 [data-tema="ionia"] .oyun-baslik,
 [data-tema="ionia"] .panel-ust h1,
-[data-tema="ionia"] .bolum-karti h3 {
+[data-tema="ionia"] .bolum-karti h3,
+[data-tema="ionia"] .inceleme-baslik,
+[data-tema="ionia"] .kategori-etiketi,
+[data-tema="ionia"] .inceleme-yildizlar {
     color: var(--vurgu);
 }
 
 [data-tema="ionia"] .menu-linkleri a:hover {
     color: var(--ikincil-vurgu);
-    text-shadow: 0 0 12px rgba(45, 212, 191, 0.6);
+    text-shadow: 0 0 10px rgba(13, 148, 136, 0.28);
 }
 
 [data-tema="ionia"] .profil-fotografi {
-    border-color: var(--vurgu);
-    box-shadow: 0 0 28px rgba(244, 114, 182, 0.45), 0 0 48px rgba(45, 212, 191, 0.22);
+    border-color: #f472b6;
+    box-shadow: 0 0 28px rgba(244, 114, 182, 0.35), 0 0 48px rgba(45, 212, 191, 0.2);
 }
 
 [data-tema="ionia"] .isim-animasyonu {
-    text-shadow: 0 0 22px rgba(244, 114, 182, 0.42), 0 0 40px rgba(45, 212, 191, 0.2);
+    color: #231a2c;
+    text-shadow: 0 0 22px rgba(244, 114, 182, 0.32), 0 0 40px rgba(45, 212, 191, 0.16);
 }
 
 [data-tema="ionia"] .hakkimda-link,
-[data-tema="ionia"] .projeler-link {
-    border-color: var(--vurgu);
+[data-tema="ionia"] .projeler-link,
+[data-tema="ionia"] .baloncuk-govde {
+    color: #231a2c;
+    border-color: rgba(219, 39, 119, 0.55);
+    background: rgba(255, 252, 255, 0.68);
 }
 
 [data-tema="ionia"] .hakkimda-link:hover,
 [data-tema="ionia"] .projeler-link:hover {
     background-color: var(--vurgu);
-    color: #120d1d;
-    box-shadow: 0 0 22px rgba(244, 114, 182, 0.45);
+    color: #fff;
+    box-shadow: 0 0 22px rgba(219, 39, 119, 0.35);
 }
 
 [data-tema="ionia"] .iletisim-bilgileri a:hover {
     color: var(--ikincil-vurgu);
-    text-shadow: 0 0 10px rgba(45, 212, 191, 0.55);
+    text-shadow: 0 0 10px rgba(13, 148, 136, 0.25);
 }
 
 [data-tema="ionia"] .hakkimda-bolumu,
@@ -1869,18 +1913,31 @@ body {
 
 [data-tema="ionia"] .hakkimda-bolumu::before,
 [data-tema="ionia"] .projeler-bolumu::before {
-    background: radial-gradient(circle, rgba(244, 114, 182, 0.09) 0%, rgba(45, 212, 191, 0.04) 35%, rgba(18, 13, 29, 0) 65%);
+    background: radial-gradient(circle, rgba(244, 114, 182, 0.12) 0%, rgba(45, 212, 191, 0.06) 35%, rgba(230, 222, 232, 0) 65%);
+}
+
+[data-tema="ionia"] .uretim-kutusu,
+[data-tema="ionia"] .proje-karti,
+[data-tema="ionia"] .inceleme-kart,
+[data-tema="ionia"] .iletisim-formu {
+    background: rgba(255, 252, 255, 0.78);
+    border-color: rgba(219, 39, 119, 0.16);
+}
+
+[data-tema="ionia"] .proje-etiketler span {
+    background: rgba(219, 39, 119, 0.08);
+    color: #3a2e46;
 }
 
 [data-tema="ionia"] .uretim-kutusu:hover,
 [data-tema="ionia"] .proje-karti:hover,
 [data-tema="ionia"] .inceleme-kart:hover {
-    border-color: rgba(244, 114, 182, 0.38);
-    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5), 0 0 22px rgba(45, 212, 191, 0.14);
+    border-color: rgba(219, 39, 119, 0.42);
+    box-shadow: 0 15px 30px rgba(35, 26, 44, 0.12), 0 0 22px rgba(45, 212, 191, 0.16);
 }
 
 [data-tema="ionia"] .ikon-alani {
-    background: rgba(244, 114, 182, 0.08);
+    background: rgba(244, 114, 182, 0.12);
 }
 
 [data-tema="ionia"] .ikon-alani svg,
@@ -1890,11 +1947,11 @@ body {
 
 [data-tema="ionia"] .proje-ikon:hover {
     background-color: var(--vurgu);
-    box-shadow: 0 0 15px rgba(244, 114, 182, 0.45);
+    box-shadow: 0 0 15px rgba(219, 39, 119, 0.35);
 }
 
 [data-tema="ionia"] .proje-ikon:hover svg {
-    stroke: #120d1d;
+    stroke: #fff;
 }
 
 [data-tema="ionia"] .proje-durum.durum-tamam,
@@ -1906,17 +1963,23 @@ body {
 [data-tema="ionia"] .btn-ana {
     background-color: var(--vurgu);
     border-color: var(--vurgu);
-    color: #120d1d;
+    color: #fff;
+}
+
+[data-tema="ionia"] .filtre-btn {
+    background: rgba(255, 252, 255, 0.78);
+    color: #3a2e46;
+    border-color: rgba(219, 39, 119, 0.22);
 }
 
 [data-tema="ionia"] .proje-durum.durum-tamam {
-    box-shadow: 0 0 12px rgba(244, 114, 182, 0.35);
+    box-shadow: 0 0 12px rgba(219, 39, 119, 0.25);
 }
 
 [data-tema="ionia"] .proje-durum.durum-suruyor {
-    background: rgba(45, 212, 191, 0.12);
+    background: rgba(13, 148, 136, 0.12);
     color: var(--ikincil-vurgu);
-    border-color: rgba(45, 212, 191, 0.45);
+    border-color: rgba(13, 148, 136, 0.4);
 }
 
 [data-tema="ionia"] .proje-etiketler span::before,
@@ -1927,7 +1990,7 @@ body {
 [data-tema="ionia"] .baloncuk-govde:hover {
     border-color: var(--ikincil-vurgu);
     color: var(--ikincil-vurgu);
-    box-shadow: 0 0 20px rgba(45, 212, 191, 0.35);
+    box-shadow: 0 0 20px rgba(13, 148, 136, 0.28);
 }
 
 [data-tema="ionia"] .hamburger-btn:hover span,
@@ -1937,8 +2000,8 @@ body {
 }
 
 [data-tema="ionia"] .kisisel-menu {
-    background: rgba(18, 13, 29, 0.95);
-    border-color: rgba(244, 114, 182, 0.25);
+    background: rgba(246, 241, 247, 0.97);
+    border-color: rgba(219, 39, 119, 0.25);
 }
 
 [data-tema="ionia"] .kisisel-menu a:hover {
@@ -1946,17 +2009,27 @@ body {
     border-left-color: var(--vurgu);
 }
 
+[data-tema="ionia"] .iletisim-formu .form-grup input,
+[data-tema="ionia"] .iletisim-formu .form-grup textarea,
+[data-tema="ionia"] .modal-kutu input {
+    background: rgba(255, 255, 255, 0.85);
+    color: #231a2c;
+    border-color: rgba(219, 39, 119, 0.22);
+}
+
 [data-tema="ionia"] .iletisim-formu .form-grup input:focus,
 [data-tema="ionia"] .iletisim-formu .form-grup textarea:focus,
 [data-tema="ionia"] .modal-kutu input:focus {
     border-color: var(--vurgu);
-    box-shadow: 0 0 10px rgba(244, 114, 182, 0.25);
+    box-shadow: 0 0 10px rgba(219, 39, 119, 0.2);
 }
 
-[data-tema="ionia"] .modal-kutu {
-    background: rgba(18, 13, 29, 0.96);
+[data-tema="ionia"] .modal-kutu,
+[data-tema="ionia"] .inceleme-modal-kutu {
+    background: rgba(247, 242, 248, 0.98);
+    color: #231a2c;
     border-color: var(--vurgu);
-    box-shadow: 0 0 28px rgba(244, 114, 182, 0.35);
+    box-shadow: 0 0 28px rgba(219, 39, 119, 0.22);
 }
 
 [data-tema="ionia"] .yildiz-izi {
