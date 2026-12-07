@@ -303,6 +303,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const gecisKatmani = document.getElementById('kelebek-gecis-katmani');
     const gecisPerde = document.getElementById('kelebek-gecis-perde');
     const bicakKesik = document.getElementById('kelebek-bicak-kesik');
+    const sarmasikKatmani = document.getElementById('kelebek-sarmasik-katmani');
     const gecisSarici = document.getElementById('gecis-kelebek-sarici');
     const gecisCikanSarici = document.getElementById('gecis-cikan-kelebek-sarici');
 
@@ -562,6 +563,11 @@ document.addEventListener('DOMContentLoaded', () => {
                     bicakKesik.classList.add('aktif');
                 }
             }
+            const sarmasikKollar = sarmasikKatmani ? Array.from(sarmasikKatmani.querySelectorAll('.sarmasik-kol')) : [];
+            if (sarmasikKatmani) {
+                sarmasikKatmani.style.opacity = '0';
+                sarmasikKollar.forEach((kol) => { kol.style.transform = 'scale(0.55)'; });
+            }
             gecisPerde.style.opacity = '0';
             gecisKatmani.classList.add('aktif');
 
@@ -595,6 +601,15 @@ document.addEventListener('DOMContentLoaded', () => {
                     gecisSarici.style.opacity = '1';
                     gecisSarici.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${olcek.toFixed(2)}) rotate(${aci.toFixed(1)}deg)`;
                     gecisPerde.style.opacity = Math.min(1, Math.max(0, (p - 0.35) / 0.55)).toFixed(3);
+
+                    if (hedefTema === 'tomb' && sarmasikKatmani) {
+                        const sarmasikOp = Math.min(0.95, Math.max(0, (p - 0.12) / 0.72) * 0.95);
+                        const sarmasikScale = 0.55 + ease * 0.5;
+                        sarmasikKatmani.style.opacity = sarmasikOp.toFixed(3);
+                        sarmasikKollar.forEach((kol) => {
+                            kol.style.transform = `scale(${sarmasikScale.toFixed(3)})`;
+                        });
+                    }
 
                     requestAnimationFrame(gecisAnimasyonu);
                     return;
@@ -644,6 +659,16 @@ document.addEventListener('DOMContentLoaded', () => {
                     }
                 }
 
+                // Tomb Raider sarmaşıkları kelebek yerine giderken yavaşça dağılır
+                if (hedefTema === 'tomb' && sarmasikKatmani) {
+                    const dagilmaOp = Math.max(0, 0.95 * Math.pow(1 - cikanP, 1.35));
+                    const dagilmaScale = 1.05 + easeCikan * 0.14;
+                    sarmasikKatmani.style.opacity = dagilmaOp.toFixed(3);
+                    sarmasikKollar.forEach((kol) => {
+                        kol.style.transform = `scale(${dagilmaScale.toFixed(3)})`;
+                    });
+                }
+
                 // 2) Önceki aktif tema kelebeği Knife Chief arkasından daha yavaş süzülerek tıklanan bölgeye uçar
                 if (gecisCikanSarici) {
                     const cikanKontrol = {
@@ -667,6 +692,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     }
                     gecisKatmani.classList.remove('aktif');
                     if (bicakKesik) bicakKesik.classList.remove('aktif');
+                    if (sarmasikKatmani) sarmasikKatmani.style.opacity = '0';
                     if (gecisCikanSarici) gecisCikanSarici.style.opacity = '0';
                     gecisSarici.style.opacity = '0';
                     gecisPerde.style.opacity = '0';

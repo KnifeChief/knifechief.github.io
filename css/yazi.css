@@ -2436,6 +2436,28 @@ body {
     background: radial-gradient(circle at center, rgba(20, 184, 166, 0.88) 0%, rgba(16, 185, 129, 0.82) 48%, rgba(13, 19, 17, 0.98) 100%);
 }
 
+.kelebek-sarmasik-katmani {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    will-change: opacity, transform;
+    z-index: 1;
+}
+
+.sarmasik-kol {
+    position: absolute;
+    width: min(46vw, 440px);
+    height: auto;
+    filter: drop-shadow(0 0 18px rgba(16, 185, 129, 0.35));
+    will-change: transform;
+}
+
+.sarmasik-sol-ust { top: -8px; left: -8px; transform-origin: top left; }
+.sarmasik-sag-ust { top: -8px; right: -8px; transform-origin: top right; }
+.sarmasik-sol-alt { bottom: -8px; left: -8px; transform-origin: bottom left; }
+.sarmasik-sag-alt { bottom: -8px; right: -8px; transform-origin: bottom right; }
+
 [data-tema="tomb"] body {
     background-color: var(--bg-ana);
 }
