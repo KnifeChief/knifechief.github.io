@@ -153,6 +153,9 @@ Tüm bölümler için `startValid: True`, `pumpkinsReachable: 3/3`, `finishReach
   - Tomb Raider teması önceki koyu orman yeşili (`#0d1311`) ve yeşim/zümrüt (`#14b8a6` / `#10b981`) paletine ayarlandı ve doğrulandı (`bg=#0d1311`, `vurgu=#14b8a6`, `ikincil=#10b981`, `butterflyJadeEmerald=True`, `overflow=False`, `errors=0`).
   - Tomb Raider pusula filigranına `N / NE / E / SE / S / SW / W / NW` yön işaretleri eklendi ve doğrulandı (`hasCompassLabels=True`, `opacity=0.11`, `overflow=False`, `errors=0`).
   - Tomb Raider kelebek geçişinde köşelerden uzanan sarmaşıklar (`#kelebek-sarmasik-katmani`) ve kelebek yerine giderken yavaşça dağılma animasyonu doğrulandı (`op_approach=0.796`, `op_disperse=0.664`, `op_done=0`, `tema=tomb`, `errors=0`).
+- İncelemeler detay modalı ve gizli Doki Doki Literature Club (`ddlc`) teması Playwright E2E ile doğrulandı:
+  - `incelemeler.html`: `5` kart yüklendi (`Doki Doki Literature Club!` dahil), `overflow_incelemeler=False`, `.devamini-oku` tıklanınca `#inceleme-modal-arkaplan.acik` açıldı.
+  - `.ddlc-gizemli-mesaj` tıklanınca `ddlc` kelebeğinin `Ana Sayfa` linkine uçup ekranı kaplayarak `index.html` açılışında `Knife Chief` logosuna konması (`data-tema="ddlc"`, `site_ddlc_acik="1"`, `logo_svg_class="kelebek-svg kelebek-svg-ddlc"`), önceki aktif temanın (`classic`) profil fotoğrafının üst-orta bölgesinde çakışmadan gezinmesi (`ust_orta_visible=True`, `ustOrta.bottom <= profil.top`) ve arka planda `sayori.webp`, `natsuki.webp`, `yuri.webp`, `monika.webp` chibi sprite'larının yüklü olduğu doğrulandı (`overflow=False`, `errors=0`).
 
 
 

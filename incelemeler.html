@@ -7,12 +7,12 @@
     
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
     <!-- Ana tasarım dosyan -->
-    <link rel="stylesheet" href="css/yazi.css?v=20261207a">
+    <link rel="stylesheet" href="css/yazi.css?v=20261207g">
     <script>
         (function () {
             try {
                 var t = localStorage.getItem('site_tema');
-                if (t === 'ionia' || t === 'ghostface' || t === 'tomb') {
+                if (t === 'ionia' || t === 'ghostface' || t === 'tomb' || t === 'ddlc') {
                     document.documentElement.setAttribute('data-tema', t);
                 }
             } catch (e) {}
@@ -173,6 +173,165 @@
         .devamini-oku:hover {
             color: #fff;
         }
+
+        .inceleme-tam-metin {
+            display: none;
+        }
+
+        /* İNCELEME DETAY MODALI */
+        .inceleme-modal-arkaplan {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 5, 8, 0.78);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            z-index: 9500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.28s ease;
+        }
+
+        .inceleme-modal-arkaplan.acik {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .inceleme-modal-kutu {
+            width: 100%;
+            max-width: 680px;
+            max-height: 85vh;
+            overflow-y: auto;
+            background: var(--bg-kart, rgba(24, 24, 30, 0.96));
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 18px;
+            padding: 34px 36px;
+            position: relative;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+            transform: scale(0.92) translateY(16px);
+            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .inceleme-modal-arkaplan.acik .inceleme-modal-kutu {
+            transform: scale(1) translateY(0);
+        }
+
+        .inceleme-modal-kapat {
+            position: absolute;
+            top: 18px;
+            right: 20px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: rgba(255, 255, 255, 0.06);
+            color: #d4d4d8;
+            font-size: 1.25rem;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.2s;
+        }
+
+        .inceleme-modal-kapat:hover {
+            background: rgba(255, 255, 255, 0.16);
+            color: #fff;
+        }
+
+        .inceleme-modal-icerik {
+            margin-top: 18px;
+            color: #d4d4d8;
+            font-size: 1.02rem;
+            line-height: 1.85;
+        }
+
+        .inceleme-modal-icerik p {
+            margin-bottom: 14px;
+        }
+
+        .ddlc-gizemli-mesaj {
+            margin-top: 22px;
+            padding: 16px 20px;
+            border-radius: 10px;
+            background: rgba(255, 126, 182, 0.08);
+            border: 1px dashed rgba(255, 126, 182, 0.55);
+            color: #fbcfe8;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.95rem;
+            line-height: 1.65;
+            cursor: pointer;
+            position: relative;
+            transition: transform 0.2s ease, background 0.25s ease, box-shadow 0.25s ease;
+            user-select: none;
+        }
+
+        .ddlc-gizemli-mesaj:hover {
+            background: rgba(255, 126, 182, 0.16);
+            box-shadow: 0 0 24px rgba(255, 126, 182, 0.28);
+            transform: translateY(-2px);
+        }
+
+        .ddlc-gizemli-etiket {
+            display: block;
+            font-size: 0.78rem;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            color: #ff7eb6;
+            margin-bottom: 6px;
+            font-weight: 700;
+        }
+
+        /* DDLC Kelebek Geçiş Katmanı */
+        .ddlc-gecis-katmani {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 12000;
+            opacity: 0;
+        }
+
+        .ddlc-gecis-katmani.aktif {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .ddlc-gecis-perde {
+            position: fixed;
+            inset: 0;
+            opacity: 0;
+            background:
+                radial-gradient(circle at 50% 45%, rgba(255, 126, 182, 0.42), rgba(26, 15, 24, 0.96) 70%),
+                repeating-linear-gradient(
+                    0deg,
+                    rgba(255, 182, 217, 0.06) 0px,
+                    rgba(255, 182, 217, 0.06) 2px,
+                    transparent 2px,
+                    transparent 6px
+                );
+            transition: opacity 0.45s ease;
+        }
+
+        .ddlc-gecis-kelebek-sarici {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 68px;
+            height: 58px;
+            transform-origin: center center;
+            will-change: transform, opacity;
+            filter: drop-shadow(0 0 18px rgba(255, 126, 182, 0.9));
+        }
+
+        @media (max-width: 640px) {
+            .inceleme-modal-kutu {
+                padding: 24px 20px;
+            }
+        }
     </style>
 </head>
 <body>
@@ -235,13 +394,199 @@
             <a href="#" class="devamini-oku">Tüm Notları Gör →</a>
         </div>
 
-    
+        <!-- Kart: Oyun (DDLC) -->
+        <div class="inceleme-kart" data-kategori="oyun">
+            <span class="kategori-etiketi">Oyun</span>
+            <h3 class="inceleme-baslik">Doki Doki Literature Club!</h3>
+            <div class="inceleme-yildizlar">★★★★★</div>
+            <p class="inceleme-metin">
+                İlk bakışta masum bir edebiyat kulübü görsel romanı gibi başlasa da dördüncü duvarı paramparça edişi ve psikolojik derinliğiyle beni derinden sarsan, unutulmaz bir başyapıt.
+            </p>
+            <div class="inceleme-tam-metin">
+                <p>Doki Doki Literature Club!, oyun dünyasında karşılaştığım en zekice kurgulanmış ve duygusal olarak en çok iz bırakan deneyimlerden biri. Başlangıçta sıradan bir şiir yazma ve arkadaşlık hikayesi gibi ilerlerken, karakterlerin iç dünyalarına indikçe her şey bambaşka bir boyuta taşınıyor.</p>
+                <p>Sayori, Natsuki, Yuri ve Monika ile kurulan bağın ardından gelen o ani atmosfer değişimi, müziklerin bozulması ve oyunun doğrudan dosya sisteminle oynaması beni gerçekten büyüledi. Bu oyunu neden bu kadar çok sevdiğimi tek kelimeyle özetlemek zor; hem kalbe dokunan hem de tüyleri diken diken eden eşsiz bir sanat eseri.</p>
+                <div class="ddlc-gizemli-mesaj" role="button" tabindex="0" aria-label="Gizemli mesajı aç">
+                    <span class="ddlc-gizemli-etiket">[traceback.txt // 4. Duvar İhlali]</span>
+                    "Beni duyabiliyorsan... şiirler hâlâ burada. Ana sayfaya dönmeden önce kelebeği takip et. Just Monika."
+                </div>
+            </div>
+            <a href="#" class="devamini-oku">Tüm Notları Gör →</a>
+        </div>
 
         <!-- İleride eklemek istediğin yeni kartları tam buraya yapıştıracaksın -->
 
     </div>
 
-    <script src="java/app.js?v=20261206"></script>
-    <script src="java/indexhelper2.js?v=20261206"></script>
+    <!-- İNCELEME DETAY MODALI -->
+    <div class="inceleme-modal-arkaplan" id="inceleme-modal-arkaplan" aria-hidden="true">
+        <div class="inceleme-modal-kutu" role="dialog" aria-modal="true" aria-labelledby="inceleme-modal-baslik">
+            <button type="button" class="inceleme-modal-kapat" id="inceleme-modal-kapat" aria-label="Kapat">×</button>
+            <span class="kategori-etiketi" id="inceleme-modal-kategori"></span>
+            <h3 class="inceleme-baslik" id="inceleme-modal-baslik"></h3>
+            <div class="inceleme-yildizlar" id="inceleme-modal-yildizlar"></div>
+            <div class="inceleme-modal-icerik" id="inceleme-modal-icerik"></div>
+        </div>
+    </div>
+
+    <!-- DDLC KELEBEK GEÇİŞ KATMANI -->
+    <div class="ddlc-gecis-katmani" id="ddlc-gecis-katmani" aria-hidden="true">
+        <div class="ddlc-gecis-perde" id="ddlc-gecis-perde"></div>
+        <div class="ddlc-gecis-kelebek-sarici" id="ddlc-gecis-kelebek-sarici"></div>
+    </div>
+
+    <script src="java/app.js?v=20261207d"></script>
+    <script src="java/indexhelper2.js?v=20261207d"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const modalArkaplan = document.getElementById('inceleme-modal-arkaplan');
+            const modalKapat = document.getElementById('inceleme-modal-kapat');
+            const modalKategori = document.getElementById('inceleme-modal-kategori');
+            const modalBaslik = document.getElementById('inceleme-modal-baslik');
+            const modalYildizlar = document.getElementById('inceleme-modal-yildizlar');
+            const modalIcerik = document.getElementById('inceleme-modal-icerik');
+            const ddlcGecisKatmani = document.getElementById('ddlc-gecis-katmani');
+            const ddlcGecisPerde = document.getElementById('ddlc-gecis-perde');
+            const ddlcGecisSarici = document.getElementById('ddlc-gecis-kelebek-sarici');
+
+            let gecisCalisiyor = false;
+
+            function modalAc(kart) {
+                const kategori = kart.querySelector('.kategori-etiketi')?.textContent || '';
+                const baslik = kart.querySelector('.inceleme-baslik')?.textContent || '';
+                const yildizlar = kart.querySelector('.inceleme-yildizlar')?.textContent || '';
+                const tamMetin = kart.querySelector('.inceleme-tam-metin');
+                const kisaMetin = kart.querySelector('.inceleme-metin')?.textContent || '';
+
+                modalKategori.textContent = kategori;
+                modalBaslik.textContent = baslik;
+                modalYildizlar.textContent = yildizlar;
+                if (tamMetin) {
+                    modalIcerik.innerHTML = tamMetin.innerHTML;
+                } else {
+                    modalIcerik.innerHTML = `<p>${kisaMetin}</p>`;
+                }
+
+                modalArkaplan.classList.add('acik');
+                modalArkaplan.setAttribute('aria-hidden', 'false');
+            }
+
+            function modalKapatFn() {
+                if (gecisCalisiyor) return;
+                modalArkaplan.classList.remove('acik');
+                modalArkaplan.setAttribute('aria-hidden', 'true');
+            }
+
+            const incelemeListesi = document.getElementById('inceleme-listesi');
+            incelemeListesi?.addEventListener('click', (e) => {
+                const btn = e.target.closest('.devamini-oku');
+                if (!btn) return;
+                e.preventDefault();
+                const kart = btn.closest('.inceleme-kart');
+                if (kart) modalAc(kart);
+            });
+
+            modalKapat?.addEventListener('click', modalKapatFn);
+            modalArkaplan?.addEventListener('click', (e) => {
+                if (e.target === modalArkaplan) modalKapatFn();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && modalArkaplan?.classList.contains('acik')) {
+                    modalKapatFn();
+                }
+            });
+
+            function bezier(a, b, c, t) {
+                const u = 1 - t;
+                return u * u * a + 2 * u * t * b + t * t * c;
+            }
+
+            function ddlcTemaGecisiniBaslat(mesajEl) {
+                if (gecisCalisiyor) return;
+                gecisCalisiyor = true;
+
+                const temaApi = window.knifeChiefTema;
+                const suAnkiTema = temaApi ? temaApi.aktifTemaGetir() : 'classic';
+                const eskiAktif = (suAnkiTema && suAnkiTema !== 'ddlc')
+                    ? suAnkiTema
+                    : (localStorage.getItem('site_tema_ust_orta') || 'classic');
+
+                try {
+                    localStorage.setItem('site_tema_ust_orta', eskiAktif);
+                    localStorage.setItem('site_tema', 'ddlc');
+                    localStorage.setItem('site_ddlc_acik', '1');
+                    localStorage.setItem('ddlc_giris_anim', '1');
+                } catch (err) {}
+
+                const mesajRect = mesajEl.getBoundingClientRect();
+                const basX = mesajRect.left + mesajRect.width / 2 - 34;
+                const basY = mesajRect.top + mesajRect.height / 2 - 29;
+
+                const anaSayfaLink = document.querySelector('#navbar-placeholder a[href="index.html"], a[href="index.html"]');
+                const anaSayfaRect = anaSayfaLink
+                    ? anaSayfaLink.getBoundingClientRect()
+                    : { left: window.innerWidth * 0.5, top: 24, width: 80, height: 24 };
+                const hedefX = anaSayfaRect.left + anaSayfaRect.width / 2 - 34;
+                const hedefY = anaSayfaRect.top + anaSayfaRect.height / 2 - 29;
+
+                const merkezX = window.innerWidth / 2 - 34;
+                const merkezY = window.innerHeight / 2 - 29;
+
+                if (temaApi) {
+                    ddlcGecisSarici.innerHTML = temaApi.kelebekSvgOlustur('ddlc', 'gecis');
+                }
+                ddlcGecisPerde.style.opacity = '0';
+                ddlcGecisKatmani.classList.add('aktif');
+
+                const ucusSure = 760;
+                const kaplamaSure = 520;
+                const basZaman = performance.now();
+
+                const kontrol1 = {
+                    x: (basX + hedefX) * 0.5 - 90,
+                    y: Math.min(basY, hedefY) - 60
+                };
+
+                function kare(simdi) {
+                    const gecen = simdi - basZaman;
+                    if (gecen < ucusSure) {
+                        const p = gecen / ucusSure;
+                        const ease = p * p * (3 - 2 * p);
+                        const x = bezier(basX, kontrol1.x, hedefX, ease);
+                        const y = bezier(basY, kontrol1.y, hedefY, ease);
+                        const olcek = 0.7 + ease * 0.8;
+                        const aci = -18 + ease * 28 + Math.sin(p * Math.PI * 3) * 10;
+                        ddlcGecisSarici.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${olcek.toFixed(2)}) rotate(${aci.toFixed(1)}deg)`;
+                        requestAnimationFrame(kare);
+                        return;
+                    }
+
+                    const kapP = Math.min(1, (gecen - ucusSure) / kaplamaSure);
+                    const easeKap = kapP * kapP * (3 - 2 * kapP);
+                    const x = bezier(hedefX, (hedefX + merkezX) * 0.5, merkezX, easeKap);
+                    const y = bezier(hedefY, (hedefY + merkezY) * 0.5, merkezY, easeKap);
+                    const olcek = 1.5 + Math.pow(easeKap, 1.6) * 24;
+                    const aci = 10 * (1 - easeKap);
+
+                    ddlcGecisSarici.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${olcek.toFixed(2)}) rotate(${aci.toFixed(1)}deg)`;
+                    ddlcGecisPerde.style.opacity = Math.min(1, easeKap * 1.15).toFixed(3);
+
+                    if (kapP < 1) {
+                        requestAnimationFrame(kare);
+                    } else {
+                        window.location.href = 'index.html';
+                    }
+                }
+
+                requestAnimationFrame(kare);
+            }
+
+            modalIcerik?.addEventListener('click', (e) => {
+                const mesajEl = e.target.closest('.ddlc-gizemli-mesaj');
+                if (mesajEl) {
+                    ddlcTemaGecisiniBaslat(mesajEl);
+                }
+            });
+        });
+    </script>
 </body>
 </html>

@@ -99,6 +99,37 @@ function kelebekSvgOlustur(tema, idOnEk = 'ana') {
             <path d="M58.5 29 C55 20, 49 17, 45 19 M61.5 29 C65 20, 71 17, 75 19" stroke="#34d399" stroke-width="1.6" stroke-linecap="round"/>
         </svg>`;
     }
+    if (tema === 'ddlc') {
+        return `
+        <svg class="kelebek-svg kelebek-svg-ddlc" viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="ddlc-sol-${idOnEk}" x1="0" y1="0" x2="60" y2="90" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#fdf2f8"/>
+                    <stop offset="50%" stop-color="#ff7eb6"/>
+                    <stop offset="100%" stop-color="#db2777"/>
+                </linearGradient>
+                <linearGradient id="ddlc-sag-${idOnEk}" x1="120" y1="0" x2="60" y2="90" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#fdf2f8"/>
+                    <stop offset="50%" stop-color="#ff7eb6"/>
+                    <stop offset="100%" stop-color="#db2777"/>
+                </linearGradient>
+            </defs>
+            <g class="kelebek-kanat-sol">
+                <path d="M58 46 C44 13, 11 11, 10 34 C8 51, 27 57, 46 54 C30 59, 18 73, 28 85 C38 95, 54 78, 58 60 Z" fill="url(#ddlc-sol-${idOnEk})" fill-opacity="0.95" stroke="#ffffff" stroke-width="1.5"/>
+                <circle cx="30" cy="34" r="4.5" fill="#ffffff" fill-opacity="0.88"/>
+                <circle cx="36" cy="70" r="3" fill="#fbcfe8" fill-opacity="0.9"/>
+            </g>
+            <g class="kelebek-kanat-sag">
+                <path d="M62 46 C76 13, 109 11, 110 34 C112 51, 93 57, 74 54 C90 59, 102 73, 92 85 C82 95, 66 78, 62 60 Z" fill="url(#ddlc-sag-${idOnEk})" fill-opacity="0.95" stroke="#ffffff" stroke-width="1.5"/>
+                <circle cx="90" cy="34" r="4.5" fill="#ffffff" fill-opacity="0.88"/>
+                <circle cx="84" cy="70" r="3" fill="#fbcfe8" fill-opacity="0.9"/>
+            </g>
+            <!-- Monika Beyaz Kurdele & Kalp Gövde -->
+            <path d="M60 35 C52 27, 46 31, 52 38 L60 39 L68 38 C74 31, 68 27, 60 35 Z" fill="#ffffff" stroke="#ff7eb6" stroke-width="1.1"/>
+            <rect x="57.5" y="37" width="5" height="31" rx="2.5" fill="#fdf2f8"/>
+            <path d="M58.5 34 C55 23, 49 20, 45 22 M61.5 34 C65 23, 71 20, 75 22" stroke="#fbcfe8" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>`;
+    }
     return `
         <svg class="kelebek-svg" viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
@@ -131,7 +162,7 @@ function kelebekSvgOlustur(tema, idOnEk = 'ana') {
 function aktifTemaGetir() {
     try {
         const kayitli = localStorage.getItem('site_tema');
-        if (kayitli === 'ionia' || kayitli === 'ghostface' || kayitli === 'tomb') return kayitli;
+        if (kayitli === 'ionia' || kayitli === 'ghostface' || kayitli === 'tomb' || kayitli === 'ddlc') return kayitli;
         return 'classic';
     } catch {
         return 'classic';
@@ -447,7 +478,37 @@ async function loadReviewsContent() {
                 a.href = item.link || '#';
                 a.textContent = 'Tüm Notları Gör →';
 
-                kart.append(etiket, h3, yildizlar, p, a);
+                kart.append(etiket, h3, yildizlar, p);
+
+                if (Array.isArray(item.tamMetin) || item.gizemliMesaj) {
+                    const tamDiv = document.createElement('div');
+                    tamDiv.className = 'inceleme-tam-metin';
+                    if (Array.isArray(item.tamMetin)) {
+                        item.tamMetin.forEach(satir => {
+                            const tp = document.createElement('p');
+                            tp.textContent = satir;
+                            tamDiv.appendChild(tp);
+                        });
+                    }
+                    if (item.gizemliMesaj) {
+                        const msg = document.createElement('div');
+                        msg.className = 'ddlc-gizemli-mesaj';
+                        msg.setAttribute('role', 'button');
+                        msg.setAttribute('tabindex', '0');
+                        msg.setAttribute('aria-label', 'Gizemli mesajı aç');
+                        if (item.gizemliMesaj.etiket) {
+                            const sp = document.createElement('span');
+                            sp.className = 'ddlc-gizemli-etiket';
+                            sp.textContent = item.gizemliMesaj.etiket;
+                            msg.appendChild(sp);
+                        }
+                        msg.appendChild(document.createTextNode(item.gizemliMesaj.yazi || ''));
+                        tamDiv.appendChild(msg);
+                    }
+                    kart.appendChild(tamDiv);
+                }
+
+                kart.appendChild(a);
                 listeEl.appendChild(kart);
             });
         }

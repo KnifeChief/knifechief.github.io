@@ -68,6 +68,24 @@
     --daire-6: rgba(20, 184, 166, 0.12);
 }
 
+[data-tema="ddlc"] {
+    --bg-ana: #1a0f18;
+    --bg-ikincil: #120911;
+    --bg-kart: rgba(34, 18, 31, 0.92);
+    --vurgu: #ff7eb6;
+    --vurgu-koyu: #db2777;
+    --vurgu-rgb: 255, 126, 182;
+    --ikincil-vurgu: #fbcfe8;
+    --ikincil-vurgu-rgb: 251, 207, 232;
+    --aura: rgba(255, 126, 182, 0.12);
+    --daire-1: rgba(255, 126, 182, 0.16);
+    --daire-2: rgba(251, 207, 232, 0.14);
+    --daire-3: rgba(244, 114, 182, 0.16);
+    --daire-4: rgba(236, 72, 153, 0.14);
+    --daire-5: rgba(255, 182, 217, 0.15);
+    --daire-6: rgba(219, 39, 119, 0.12);
+}
+
 html {
     scroll-behavior: smooth;
 }
@@ -2792,3 +2810,175 @@ body {
     }
 }
 
+/* ==========================================
+   DOKİ DOKİ LITERATURE CLUB TEMASI (DDLC)
+   ========================================== */
+.kelebek-gecis-perde.ddlc-perde {
+    background:
+        radial-gradient(circle at 50% 45%, rgba(255, 126, 182, 0.42), rgba(26, 15, 24, 0.97) 70%),
+        repeating-linear-gradient(
+            0deg,
+            rgba(255, 182, 217, 0.06) 0px,
+            rgba(255, 182, 217, 0.06) 2px,
+            transparent 2px,
+            transparent 6px
+        );
+}
+
+.tema-kelebek-buton[data-hedef="ddlc"] {
+    filter: drop-shadow(0 0 12px rgba(255, 126, 182, 0.72));
+}
+
+.tema-kelebek-buton[data-hedef="ddlc"]:hover {
+    filter: drop-shadow(0 0 18px rgba(251, 207, 232, 0.95));
+}
+
+/* DDLC Arka Plan Uçuşan Chibi Karakterleri (Sayori, Natsuki, Yuri, Monika) */
+[data-tema="ddlc"] .arkaplan-daireleri li {
+    display: block;
+    background: transparent !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    overflow: visible;
+    bottom: -140px;
+    animation-name: ddlcChibiUcus;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+[data-tema="ddlc"] .arkaplan-daireleri li::before {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 100%;
+    background-repeat: no-repeat;
+    background-position: center bottom;
+    background-size: contain;
+    opacity: 0.42;
+    filter: drop-shadow(0 6px 14px rgba(255, 126, 182, 0.35));
+}
+
+[data-tema="ddlc"] .arkaplan-daireleri li:nth-child(4n+1)::before {
+    background-image: url('../img/ddlc/sayori.webp');
+}
+
+[data-tema="ddlc"] .arkaplan-daireleri li:nth-child(4n+2)::before {
+    background-image: url('../img/ddlc/natsuki.webp');
+}
+
+[data-tema="ddlc"] .arkaplan-daireleri li:nth-child(4n+3)::before {
+    background-image: url('../img/ddlc/yuri.webp');
+}
+
+[data-tema="ddlc"] .arkaplan-daireleri li:nth-child(4n+4)::before {
+    background-image: url('../img/ddlc/monika.webp');
+}
+
+[data-tema="ddlc"] .arkaplan-daireleri li:nth-child(1)  { left: 6%;  width: 66px; height: 82px; animation-duration: 20s; animation-delay: 0s; }
+[data-tema="ddlc"] .arkaplan-daireleri li:nth-child(2)  { left: 22%; width: 62px; height: 78px; animation-duration: 24s; animation-delay: 2.5s; }
+[data-tema="ddlc"] .arkaplan-daireleri li:nth-child(3)  { left: 42%; width: 70px; height: 86px; animation-duration: 22s; animation-delay: 5s; }
+[data-tema="ddlc"] .arkaplan-daireleri li:nth-child(4)  { left: 68%; width: 64px; height: 80px; animation-duration: 25s; animation-delay: 1.5s; }
+[data-tema="ddlc"] .arkaplan-daireleri li:nth-child(5)  { left: 84%; width: 62px; height: 78px; animation-duration: 21s; animation-delay: 6.5s; }
+[data-tema="ddlc"] .arkaplan-daireleri li:nth-child(6)  { left: 14%; width: 58px; height: 74px; animation-duration: 26s; animation-delay: 8s; }
+[data-tema="ddlc"] .arkaplan-daireleri li:nth-child(7)  { left: 54%; width: 64px; height: 80px; animation-duration: 23s; animation-delay: 10s; }
+[data-tema="ddlc"] .arkaplan-daireleri li:nth-child(8)  { left: 76%; width: 60px; height: 76px; animation-duration: 19s; animation-delay: 12s; }
+[data-tema="ddlc"] .arkaplan-daireleri li:nth-child(9)  { left: 32%; width: 62px; height: 78px; animation-duration: 27s; animation-delay: 14s; }
+[data-tema="ddlc"] .arkaplan-daireleri li:nth-child(10) { left: 91%; width: 58px; height: 74px; animation-duration: 22s; animation-delay: 4s; }
+[data-tema="ddlc"] .arkaplan-daireleri li:nth-child(11) { left: 10%; width: 64px; height: 80px; animation-duration: 25s; animation-delay: 16s; }
+[data-tema="ddlc"] .arkaplan-daireleri li:nth-child(12) { left: 60%; width: 60px; height: 76px; animation-duration: 24s; animation-delay: 18s; }
+[data-tema="ddlc"] .arkaplan-daireleri li:nth-child(n+13) { display: none; }
+
+@keyframes ddlcChibiUcus {
+    0% {
+        transform: translate3d(0, 0, 0) rotate(-6deg);
+        opacity: 0;
+    }
+    12% {
+        opacity: 0.9;
+    }
+    50% {
+        transform: translate3d(28px, -55vh, 0) rotate(7deg);
+    }
+    88% {
+        opacity: 0.85;
+    }
+    100% {
+        transform: translate3d(-18px, -118vh, 0) rotate(-5deg);
+        opacity: 0;
+    }
+}
+
+[data-tema="ddlc"] .ust-menu {
+    background: rgba(24, 12, 22, 0.88);
+    border-bottom: 1px solid rgba(255, 126, 182, 0.28);
+}
+
+[data-tema="ddlc"] .ust-menu .logo,
+[data-tema="ddlc"] .hakkimda-ana-baslik,
+[data-tema="ddlc"] .bolum-ana-baslik,
+[data-tema="ddlc"] .sayfa-baslik-alani h1,
+[data-tema="ddlc"] .inceleme-baslik,
+[data-tema="ddlc"] .kategori-etiketi,
+[data-tema="ddlc"] .inceleme-yildizlar,
+[data-tema="ddlc"] .devamini-oku {
+    color: var(--vurgu);
+}
+
+[data-tema="ddlc"] .ust-menu .menu-linkleri a:hover,
+[data-tema="ddlc"] .ust-menu .menu-linkleri a.aktif {
+    color: var(--vurgu);
+}
+
+[data-tema="ddlc"] .filtre-btn:hover,
+[data-tema="ddlc"] .filtre-btn.aktif {
+    background: var(--vurgu);
+    border-color: var(--vurgu);
+    color: #1a0f18;
+}
+
+[data-tema="ddlc"] .inceleme-kart {
+    background: rgba(34, 18, 31, 0.86);
+    border-color: rgba(255, 126, 182, 0.24);
+}
+
+[data-tema="ddlc"] .inceleme-kart:hover {
+    border-color: rgba(255, 126, 182, 0.65);
+    box-shadow: 0 12px 32px rgba(255, 126, 182, 0.16);
+}
+
+[data-tema="ddlc"] .inceleme-modal-kutu {
+    background: rgba(26, 14, 24, 0.97);
+    border-color: rgba(255, 126, 182, 0.42);
+    box-shadow: 0 24px 60px rgba(255, 126, 182, 0.22);
+}
+
+[data-tema="ddlc"] .profil-fotografi {
+    border-color: rgba(255, 126, 182, 0.65);
+    box-shadow: 0 0 36px rgba(255, 126, 182, 0.28);
+}
+
+[data-tema="ddlc"] .baloncuk-govde:hover {
+    border-color: var(--vurgu);
+    color: var(--ikincil-vurgu);
+    box-shadow: 0 0 22px rgba(255, 126, 182, 0.4);
+}
+
+[data-tema="ddlc"] .hamburger-btn:hover span,
+[data-tema="ddlc"] .hamburger-btn.aktif span:nth-child(1),
+[data-tema="ddlc"] .hamburger-btn.aktif span:nth-child(3) {
+    background-color: var(--vurgu);
+}
+
+[data-tema="ddlc"] .kisisel-menu {
+    background: rgba(24, 12, 22, 0.96);
+    border-color: rgba(255, 126, 182, 0.32);
+}
+
+[data-tema="ddlc"] .kisisel-menu a:hover {
+    color: var(--vurgu);
+    border-left-color: var(--vurgu);
+}
+
+[data-tema="ddlc"] .yildiz-izi {
+    background-color: #ff7eb6;
+}
