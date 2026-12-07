@@ -68,6 +68,37 @@ function kelebekSvgOlustur(tema, idOnEk = 'ana') {
             <path d="M57.5 22.5 C54 14, 48 12, 44 15 M62.5 22.5 C66 14, 72 12, 76 15" stroke="#dc2626" stroke-width="1.8" stroke-linecap="round"/>
         </svg>`;
     }
+    if (tema === 'tomb') {
+        return `
+        <svg class="kelebek-svg kelebek-svg-tomb" viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="tomb-sol-${idOnEk}" x1="0" y1="0" x2="60" y2="90" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#fbbf24"/>
+                    <stop offset="48%" stop-color="#0f766e"/>
+                    <stop offset="100%" stop-color="#1c1917"/>
+                </linearGradient>
+                <linearGradient id="tomb-sag-${idOnEk}" x1="120" y1="0" x2="60" y2="90" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#fbbf24"/>
+                    <stop offset="48%" stop-color="#0f766e"/>
+                    <stop offset="100%" stop-color="#1c1917"/>
+                </linearGradient>
+            </defs>
+            <g class="kelebek-kanat-sol">
+                <path d="M58 46 C44 13, 11 11, 10 34 C8 51, 27 57, 46 54 C30 59, 18 73, 28 85 C38 95, 54 78, 58 60 Z" fill="url(#tomb-sol-${idOnEk})" fill-opacity="0.94" stroke="#f59e0b" stroke-width="1.5"/>
+                <polygon points="27,27 36,34 29,42 21,35" fill="#14b8a6" fill-opacity="0.88" stroke="#fef3c7" stroke-width="0.9"/>
+                <path d="M32 67 L40 69 L35 77 Z" fill="#fbbf24" fill-opacity="0.85"/>
+            </g>
+            <g class="kelebek-kanat-sag">
+                <path d="M62 46 C76 13, 109 11, 110 34 C112 51, 93 57, 74 54 C90 59, 102 73, 92 85 C82 95, 66 78, 62 60 Z" fill="url(#tomb-sag-${idOnEk})" fill-opacity="0.94" stroke="#f59e0b" stroke-width="1.5"/>
+                <polygon points="93,27 84,34 91,42 99,35" fill="#14b8a6" fill-opacity="0.88" stroke="#fef3c7" stroke-width="0.9"/>
+                <path d="M88 67 L80 69 L85 77 Z" fill="#fbbf24" fill-opacity="0.85"/>
+            </g>
+            <!-- Yeşim Kolye & Antik Pusula Gövdesi -->
+            <path d="M60 28 L66 44 L60 69 L54 44 Z" fill="#14b8a6" stroke="#fbbf24" stroke-width="1.3"/>
+            <circle cx="60" cy="45" r="3.4" fill="#fef3c7" stroke="#0f766e" stroke-width="1"/>
+            <path d="M58.5 29 C55 20, 49 17, 45 19 M61.5 29 C65 20, 71 17, 75 19" stroke="#fbbf24" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>`;
+    }
     return `
         <svg class="kelebek-svg" viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
@@ -100,7 +131,7 @@ function kelebekSvgOlustur(tema, idOnEk = 'ana') {
 function aktifTemaGetir() {
     try {
         const kayitli = localStorage.getItem('site_tema');
-        if (kayitli === 'ionia' || kayitli === 'ghostface') return kayitli;
+        if (kayitli === 'ionia' || kayitli === 'ghostface' || kayitli === 'tomb') return kayitli;
         return 'classic';
     } catch {
         return 'classic';

@@ -298,6 +298,7 @@ document.addEventListener('DOMContentLoaded', () => {
 document.addEventListener('DOMContentLoaded', () => {
     const kelebekSolBtn = document.getElementById('tema-kelebek-btn');
     const kelebekSagBtn = document.getElementById('tema-kelebek-sag-btn');
+    const kelebekSolAltBtn = document.getElementById('tema-kelebek-sol-alt-btn');
     const ilkEkran = document.querySelector('.ilk-ekran');
     const gecisKatmani = document.getElementById('kelebek-gecis-katmani');
     const gecisPerde = document.getElementById('kelebek-gecis-perde');
@@ -315,15 +316,17 @@ document.addEventListener('DOMContentLoaded', () => {
     const TEMA_ETIKETLER = {
         classic: { aria: 'Classic temaya geç', title: 'Classic Teması' },
         ionia: { aria: 'Ionia temasına geç', title: 'Ionia Teması' },
-        ghostface: { aria: 'Ghostface temasına geç', title: 'Ghostface Teması' }
+        ghostface: { aria: 'Ghostface temasına geç', title: 'Ghostface Teması' },
+        tomb: { aria: 'Tomb Raider temasına geç', title: 'Tomb Raider Teması' }
     };
 
-    const TUM_TEMALAR = ['classic', 'ionia', 'ghostface'];
+    const TUM_TEMALAR = ['classic', 'ionia', 'ghostface', 'tomb'];
 
     function varsayilanYanTemalar(tema) {
-        if (tema === 'ionia') return { sol: 'classic', sag: 'ghostface' };
-        if (tema === 'ghostface') return { sol: 'classic', sag: 'ionia' };
-        return { sol: 'ionia', sag: 'ghostface' };
+        if (tema === 'ionia') return { sol: 'classic', sag: 'ghostface', 'sol-alt': 'tomb' };
+        if (tema === 'ghostface') return { sol: 'classic', sag: 'ionia', 'sol-alt': 'tomb' };
+        if (tema === 'tomb') return { sol: 'ionia', sag: 'ghostface', 'sol-alt': 'classic' };
+        return { sol: 'ionia', sag: 'ghostface', 'sol-alt': 'tomb' };
     }
 
     function baslangicKonumlariniYukle(tema) {
@@ -331,13 +334,13 @@ document.addEventListener('DOMContentLoaded', () => {
         try {
             const kayitSol = localStorage.getItem('site_tema_sol');
             const kayitSag = localStorage.getItem('site_tema_sag');
+            const kayitSolAlt = localStorage.getItem('site_tema_sol_alt');
+            const liste = [tema, kayitSol, kayitSag, kayitSolAlt];
+            const benzersiz = new Set(liste);
             const gecerli =
-                TUM_TEMALAR.includes(kayitSol) &&
-                TUM_TEMALAR.includes(kayitSag) &&
-                kayitSol !== kayitSag &&
-                kayitSol !== tema &&
-                kayitSag !== tema;
-            if (gecerli) return { sol: kayitSol, sag: kayitSag };
+                benzersiz.size === 4 &&
+                TUM_TEMALAR.every((t) => benzersiz.has(t));
+            if (gecerli) return { sol: kayitSol, sag: kayitSag, 'sol-alt': kayitSolAlt };
         } catch {}
         return varsayilan;
     }
@@ -348,6 +351,7 @@ document.addEventListener('DOMContentLoaded', () => {
         try {
             localStorage.setItem('site_tema_sol', yanTemalar.sol);
             localStorage.setItem('site_tema_sag', yanTemalar.sag);
+            localStorage.setItem('site_tema_sol_alt', yanTemalar['sol-alt']);
         } catch {}
     }
 
@@ -365,6 +369,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function tumKelebekleriGuncelle() {
         kelebekGorseliniAyarla(kelebekSolBtn, yanTemalar.sol, 'roam-sol');
         kelebekGorseliniAyarla(kelebekSagBtn, yanTemalar.sag, 'roam-sag');
+        kelebekGorseliniAyarla(kelebekSolAltBtn, yanTemalar['sol-alt'], 'roam-sol-alt');
     }
 
     tumKelebekleriGuncelle();
@@ -391,6 +396,19 @@ document.addEventListener('DOMContentLoaded', () => {
             return { minX, maxX, minY, maxY };
         }
 
+        if (taraf === 'sol-alt') {
+            const minX = Math.max(14, alan.width * 0.04);
+            const heroLinkEl = document.querySelector('.hero-linkler');
+            const heroLinkRect = heroLinkEl ? heroLinkEl.getBoundingClientRect() : null;
+            const linkSolSinir = (!mobil && heroLinkRect && heroLinkRect.left > alan.left + 120)
+                ? (heroLinkRect.left - alan.left - 96)
+                : alan.width * (mobil ? 0.24 : 0.31);
+            const maxX = Math.max(minX + 40, Math.min(alan.width * (mobil ? 0.27 : 0.32), linkSolSinir));
+            const altMinY = mobil ? Math.max(alan.height * 0.66, 360) : Math.max(alan.height * 0.60, 320);
+            const altMaxY = Math.max(altMinY + 40, alan.height - (mobil ? 86 : 96));
+            return { minX, maxX, minY: altMinY, maxY: altMaxY };
+        }
+
         const minX = Math.max(14, alan.width * 0.05);
         const profilSinirX = profilRect ? (profilRect.left - alan.left - (mobil ? 64 : 88)) : alan.width * 0.36;
         const maxX = Math.max(minX + 50, Math.min(alan.width * (mobil ? 0.34 : 0.38), profilSinirX));
@@ -399,7 +417,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function temaUygula(yeniTema) {
         aktifTema = yeniTema;
-        if (yeniTema === 'ionia' || yeniTema === 'ghostface') {
+        if (yeniTema === 'ionia' || yeniTema === 'ghostface' || yeniTema === 'tomb') {
             document.documentElement.setAttribute('data-tema', yeniTema);
         } else {
             document.documentElement.removeAttribute('data-tema');
@@ -418,19 +436,25 @@ document.addEventListener('DOMContentLoaded', () => {
         const alanGenislik = ilkEkran.getBoundingClientRect().width || window.innerWidth;
         let p0 = {
             x: taraf === 'sag' ? alanGenislik + 28 : -92,
-            y: sinir.minY + (taraf === 'sag' ? 24 : 14)
+            y: taraf === 'sol-alt'
+                ? sinir.maxY + 18
+                : sinir.minY + (taraf === 'sag' ? 24 : 14)
         };
         let p2 = {
             x: taraf === 'sag' ? sinir.maxX - 18 : sinir.minX + 18,
-            y: sinir.minY + (taraf === 'sag' ? 28 : 18)
+            y: taraf === 'sol-alt'
+                ? (sinir.minY + sinir.maxY) * 0.5
+                : sinir.minY + (taraf === 'sag' ? 28 : 18)
         };
         let p1 = {
             x: (p0.x + p2.x) * 0.5,
-            y: Math.max(24, sinir.minY - 26)
+            y: taraf === 'sol-alt'
+                ? sinir.maxY - 12
+                : Math.max(24, sinir.minY - 26)
         };
         let segmentIlerleme = 0;
-        let segmentSuresi = taraf === 'sag' ? 2600 : 2300;
-        let ucusFaz = taraf === 'sag' ? 2.4 : 0;
+        let segmentSuresi = taraf === 'sag' ? 2600 : (taraf === 'sol-alt' ? 2800 : 2300);
+        let ucusFaz = taraf === 'sag' ? 2.4 : (taraf === 'sol-alt' ? 4.1 : 0);
         let sonKareZamani = performance.now();
         let mevcutX = p0.x;
         let mevcutY = p0.y;
@@ -519,6 +543,7 @@ document.addEventListener('DOMContentLoaded', () => {
             btn.style.opacity = '0';
             kelebekSolBtn.style.pointerEvents = 'none';
             if (kelebekSagBtn) kelebekSagBtn.style.pointerEvents = 'none';
+            if (kelebekSolAltBtn) kelebekSolAltBtn.style.pointerEvents = 'none';
 
             if (temaApi) {
                 gecisSarici.innerHTML = temaApi.kelebekSvgOlustur(hedefTema, 'gecis');
@@ -529,6 +554,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             gecisPerde.classList.toggle('classic-perde', hedefTema === 'classic');
             gecisPerde.classList.toggle('ghostface-perde', hedefTema === 'ghostface');
+            gecisPerde.classList.toggle('tomb-perde', hedefTema === 'tomb');
             if (bicakKesik) {
                 bicakKesik.classList.remove('aktif');
                 if (hedefTema === 'ghostface') {
@@ -645,7 +671,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     gecisSarici.style.opacity = '0';
                     gecisPerde.style.opacity = '0';
 
-                    kelebekGorseliniAyarla(btn, eskiAktifTema, taraf === 'sag' ? 'roam-sag' : 'roam-sol');
+                    const idEk = taraf === 'sag' ? 'roam-sag' : (taraf === 'sol-alt' ? 'roam-sol-alt' : 'roam-sol');
+                    kelebekGorseliniAyarla(btn, eskiAktifTema, idEk);
                     mevcutX = varisX;
                     mevcutY = varisY;
                     mevcutAci = taraf === 'sag' ? 10 : -10;
@@ -657,6 +684,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     btn.style.opacity = '1';
                     kelebekSolBtn.style.pointerEvents = 'auto';
                     if (kelebekSagBtn) kelebekSagBtn.style.pointerEvents = 'auto';
+                    if (kelebekSolAltBtn) kelebekSolAltBtn.style.pointerEvents = 'auto';
                     aktifGecisTarafi = null;
                     gecisDevamEdiyor = false;
                 }
@@ -672,6 +700,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     kelebekDenetleyiciOlustur(kelebekSolBtn, 'sol');
     kelebekDenetleyiciOlustur(kelebekSagBtn, 'sag');
+    kelebekDenetleyiciOlustur(kelebekSolAltBtn, 'sol-alt');
 });
 
 // ==========================================

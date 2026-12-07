@@ -147,6 +147,7 @@ Tüm bölümler için `startValid: True`, `pumpkinsReachable: 3/3`, `finishReach
   - Ghostface 4. madde (sinematik vinyet, VHS tarama greni ve *"What's your favorite scary movie?"* alt metni) doğrulandı (`classic: replik=none, after=none`; `ghostface: replik=flex, afterBg=True, overflow=False, errors=0`).
   - Ghostface alt metni `PROJELER` / `HAKKIMDA` butonlarının hemen üstüne taşındı ve doğrulandı (`nameBottom=556`, `repTop=560`, `repBottom=578`, `linkTop=600`, `overflow=False`, `errors=0`).
   - Ghostface alt metnine `asagidanYukari` giriş animasyonu eklendi ve doğrulandı (`t0: anim=asagidanYukari, opacity=0`, `t3200_opacity=1`, `errors=0`).
+  - Sol alt Tomb Raider kelebeği ve Tomb Raider teması doğrulandı (`t0: solX=-98, sagX=1308, solAltX=-110`; `init: sol=ionia, sag=ghostface, solAlt=tomb, inBottomLeft=True`; `after_tomb: tema=tomb, sol=ionia, sag=ghostface, solAlt=classic, logoTomb=True, compassSvg=True, subpage=tomb, overflow=False, errors=0`).
 
 
 
