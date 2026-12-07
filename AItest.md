@@ -148,6 +148,7 @@ Tüm bölümler için `startValid: True`, `pumpkinsReachable: 3/3`, `finishReach
   - Ghostface alt metni `PROJELER` / `HAKKIMDA` butonlarının hemen üstüne taşındı ve doğrulandı (`nameBottom=556`, `repTop=560`, `repBottom=578`, `linkTop=600`, `overflow=False`, `errors=0`).
   - Ghostface alt metnine `asagidanYukari` giriş animasyonu eklendi ve doğrulandı (`t0: anim=asagidanYukari, opacity=0`, `t3200_opacity=1`, `errors=0`).
   - Sol alt Tomb Raider kelebeği ve Tomb Raider teması doğrulandı (`t0: solX=-98, sagX=1308, solAltX=-110`; `init: sol=ionia, sag=ghostface, solAlt=tomb, inBottomLeft=True`; `after_tomb: tema=tomb, sol=ionia, sag=ghostface, solAlt=classic, logoTomb=True, compassSvg=True, subpage=tomb, overflow=False, errors=0`).
+  - Sağ alt oklara seri tıklamada sayfanın sabit kalması hatası sürekli `dt` tabanlı hedef takibi ile giderildi ve doğrulandı (`6x60ms down: during=2379, after=2418`; `6x60ms up: during=38, after=0`; `errors=0`).
 
 
 

@@ -744,40 +744,34 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function yumusakKaydir(hedefY) {
         const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-        const sonHedef = Math.max(0, Math.min(maxY, Math.round(hedefY)));
+        aktifHedefY = Math.max(0, Math.min(maxY, Math.round(hedefY)));
 
-        if (aktifKaydirmaId !== null) {
-            cancelAnimationFrame(aktifKaydirmaId);
-            aktifKaydirmaId = null;
-        }
+        if (aktifKaydirmaId !== null) return;
 
-        const baslangicY = window.scrollY;
-        const fark = sonHedef - baslangicY;
-        if (Math.abs(fark) < 2) {
-            aktifHedefY = null;
-            return;
-        }
-
-        aktifHedefY = sonHedef;
-        const sure = Math.min(950, Math.max(520, Math.abs(fark) * 0.8));
-        const baslangicZamani = performance.now();
+        let sonAdimZamani = performance.now();
 
         function adim(simdi) {
-            const gecen = simdi - baslangicZamani;
-            const p = Math.min(1, gecen / sure);
-            const ease = p < 0.5
-                ? 4 * p * p * p
-                : 1 - Math.pow(-2 * p + 2, 3) / 2;
+            const dt = Math.min(48, Math.max(1, simdi - sonAdimZamani));
+            sonAdimZamani = simdi;
 
-            window.scrollTo({ top: baslangicY + fark * ease, behavior: 'instant' });
+            if (aktifHedefY === null) {
+                aktifKaydirmaId = null;
+                return;
+            }
 
-            if (p < 1) {
-                aktifKaydirmaId = requestAnimationFrame(adim);
-            } else {
+            const mevcutY = window.scrollY;
+            const fark = aktifHedefY - mevcutY;
+            if (Math.abs(fark) <= 1.5) {
+                window.scrollTo({ top: aktifHedefY, behavior: 'instant' });
                 aktifKaydirmaId = null;
                 aktifHedefY = null;
                 sinirlariGuncelle();
+                return;
             }
+
+            const oran = 1 - Math.exp(-dt * 0.0075);
+            window.scrollTo({ top: mevcutY + fark * oran, behavior: 'instant' });
+            aktifKaydirmaId = requestAnimationFrame(adim);
         }
 
         aktifKaydirmaId = requestAnimationFrame(adim);
