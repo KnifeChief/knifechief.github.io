@@ -151,6 +151,7 @@ Tüm bölümler için `startValid: True`, `pumpkinsReachable: 3/3`, `finishReach
   - Sağ alt oklara seri tıklamada sayfanın sabit kalması hatası sürekli `dt` tabanlı hedef takibi ile giderildi ve doğrulandı (`6x60ms down: during=2379, after=2418`; `6x60ms up: during=38, after=0`; `errors=0`).
   - Tomb Raider sarı tonları yerine Antik Yeşim (`#14b8a6`) ve Eskitilmiş Bakır (`#e07a5f`) paletine geçildi ve doğrulandı (`vurgu=#14b8a6`, `ikincil=#e07a5f`, `btnBorder=rgb(20,184,166)`, `butterflyJadeCopper=True`, `overflow=False`, `errors=0`).
   - Tomb Raider teması önceki koyu orman yeşili (`#0d1311`) ve yeşim/zümrüt (`#14b8a6` / `#10b981`) paletine ayarlandı ve doğrulandı (`bg=#0d1311`, `vurgu=#14b8a6`, `ikincil=#10b981`, `butterflyJadeEmerald=True`, `overflow=False`, `errors=0`).
+  - Tomb Raider pusula filigranına `N / NE / E / SE / S / SW / W / NW` yön işaretleri eklendi ve doğrulandı (`hasCompassLabels=True`, `opacity=0.11`, `overflow=False`, `errors=0`).
 
 
 
