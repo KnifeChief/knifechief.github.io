@@ -142,6 +142,7 @@ Tüm bölümler için `startValid: True`, `pumpkinsReachable: 3/3`, `finishReach
   - Ghostface kimlik güçlendirmeleri (1-2-3) doğrulandı (`watermarkHasSvg=True`, `watermarkOpacity≈0.065`, `maskParticleSvg=True`, `knifeParticleSvg=True`, `emberBeforeContent=none`, `butterflyHasEnlargedMask=True`, `overflow=False`, `errors=0`).
   - Bıçak SVG'leri yerine eski beyaz sis noktaları (`3n+2`) geri getirildi ve doğrulandı (`maskParticleSvg=True`, `whiteDotBeforeContent=none`, `whiteDotRadius=50%`, `emberBeforeContent=none`, `overflow=False`, `errors=0`).
   - Dinamik kelebek yer değişimi ve `Knife Chief` arkasından eşzamanlı çıkış uçuşu doğrulandı (`S1: ionia/classic/ghostface`, `S2: ghostface/classic/ionia`, `midFlight: cikanHasGhost=True`, `S3: classic/ghostface/ionia`, `reloaded: classic/ghostface/ionia`, `errors=0`).
+  - `Knife Chief` arkasından çıkan kelebeğin daha yavaş süzülmesi (`cikanKalkisSure=1480ms`) doğrulandı (`t1650: katmanAktif=True, cikanOpacity=1, logoOpacity>0`, `done: ionia/classic/ghostface`, `errors=0`).
 
 
 

@@ -541,8 +541,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const yaklasmaSure = 560;
             const kalkisSure = 880;
+            const cikanKalkisSure = 1480;
             const baslangicZamani = performance.now();
             let temaDegisti = false;
+            let logoKondu = false;
 
             const yaklasmaKontrol = {
                 x: (basX + merkezX) * 0.5 + (taraf === 'sag' ? 80 : -80),
@@ -582,6 +584,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 const kalkisP = Math.min(1, (gecen - yaklasmaSure) / kalkisSure);
                 const easeKalkis = 1 - Math.pow(1 - kalkisP, 3);
+                const cikanP = Math.min(1, (gecen - yaklasmaSure) / cikanKalkisSure);
+                const easeCikan = 1 - Math.pow(1 - cikanP, 3);
 
                 const logoEl = document.getElementById('knifechief-logo');
                 const logoRect = logoEl ? logoEl.getBoundingClientRect() : { left: 70, top: 24, width: 120, height: 32 };
@@ -589,46 +593,56 @@ document.addEventListener('DOMContentLoaded', () => {
                 const hedefLogoY = logoRect.top + logoRect.height / 2 - 29;
 
                 // 1) Yeni tema kelebeği merkezden Knife Chief arkasına konar
-                const kavis1 = {
-                    x: merkezX + window.innerWidth * 0.14,
-                    y: merkezY - window.innerHeight * 0.18
-                };
-                const baseX = kuadratikBezier(merkezX, kavis1.x, hedefLogoX, easeKalkis);
-                const baseY = kuadratikBezier(merkezY, kavis1.y, hedefLogoY, easeKalkis);
-                const yalpalamaX = Math.sin(kalkisP * Math.PI * 3.5) * (1 - kalkisP) * 34;
-                const yalpalamaY = Math.cos(kalkisP * Math.PI * 2.5) * (1 - kalkisP) * 22;
+                if (kalkisP < 1) {
+                    const kavis1 = {
+                        x: merkezX + window.innerWidth * 0.14,
+                        y: merkezY - window.innerHeight * 0.18
+                    };
+                    const baseX = kuadratikBezier(merkezX, kavis1.x, hedefLogoX, easeKalkis);
+                    const baseY = kuadratikBezier(merkezY, kavis1.y, hedefLogoY, easeKalkis);
+                    const yalpalamaX = Math.sin(kalkisP * Math.PI * 3.5) * (1 - kalkisP) * 34;
+                    const yalpalamaY = Math.cos(kalkisP * Math.PI * 2.5) * (1 - kalkisP) * 22;
 
-                const olcekKalkis = 25 - easeKalkis * 24.08;
-                const aciKalkis = Math.sin(kalkisP * Math.PI * 4) * (1 - kalkisP) * 22 - easeKalkis * 10;
+                    const olcekKalkis = 25 - easeKalkis * 24.08;
+                    const aciKalkis = Math.sin(kalkisP * Math.PI * 4) * (1 - kalkisP) * 22 - easeKalkis * 10;
 
-                gecisPerde.style.opacity = Math.max(0, 1 - kalkisP * 2.4).toFixed(3);
-                gecisSarici.style.opacity = kalkisP > 0.85 ? ((1 - kalkisP) / 0.15 + 0.44).toFixed(2) : '1';
-                gecisSarici.style.transform = `translate3d(${(baseX + yalpalamaX).toFixed(1)}px, ${(baseY + yalpalamaY).toFixed(1)}px, 0) scale(${olcekKalkis.toFixed(2)}) rotate(${aciKalkis.toFixed(1)}deg)`;
+                    gecisPerde.style.opacity = Math.max(0, 1 - kalkisP * 2.4).toFixed(3);
+                    gecisSarici.style.opacity = kalkisP > 0.85 ? ((1 - kalkisP) / 0.15 + 0.44).toFixed(2) : '1';
+                    gecisSarici.style.transform = `translate3d(${(baseX + yalpalamaX).toFixed(1)}px, ${(baseY + yalpalamaY).toFixed(1)}px, 0) scale(${olcekKalkis.toFixed(2)}) rotate(${aciKalkis.toFixed(1)}deg)`;
+                } else if (!logoKondu) {
+                    logoKondu = true;
+                    gecisSarici.style.opacity = '0';
+                    gecisPerde.style.opacity = '0';
+                    if (temaApi) {
+                        temaApi.logoKelebegiGuncelle(hedefTema, true);
+                    }
+                }
 
-                // 2) Önceki aktif tema kelebeği Knife Chief arkasından çıkıp tıklanan bölgeye uçar
+                // 2) Önceki aktif tema kelebeği Knife Chief arkasından daha yavaş süzülerek tıklanan bölgeye uçar
                 if (gecisCikanSarici) {
                     const cikanKontrol = {
                         x: (hedefLogoX + varisX) * 0.5 + (taraf === 'sag' ? 75 : -45),
                         y: Math.max(hedefLogoY, varisY) + 95
                     };
-                    const cikanX = kuadratikBezier(hedefLogoX, cikanKontrol.x, varisX, easeKalkis);
-                    const cikanY = kuadratikBezier(hedefLogoY, cikanKontrol.y, varisY, easeKalkis);
-                    const cikanAci = Math.sin(kalkisP * Math.PI * 2.5) * (1 - kalkisP) * 20 + (taraf === 'sag' ? 10 : -10) * easeKalkis;
-                    const cikanOlcek = 0.92 + 0.08 * easeKalkis;
+                    const cikanX = kuadratikBezier(hedefLogoX, cikanKontrol.x, varisX, easeCikan);
+                    const cikanY = kuadratikBezier(hedefLogoY, cikanKontrol.y, varisY, easeCikan);
+                    const cikanAci = Math.sin(cikanP * Math.PI * 2.5) * (1 - cikanP) * 20 + (taraf === 'sag' ? 10 : -10) * easeCikan;
+                    const cikanOlcek = 0.92 + 0.08 * easeCikan;
 
-                    gecisCikanSarici.style.opacity = Math.min(1, 0.45 + kalkisP * 1.4).toFixed(2);
+                    gecisCikanSarici.style.opacity = Math.min(1, 0.45 + cikanP * 1.4).toFixed(2);
                     gecisCikanSarici.style.transform = `translate3d(${cikanX.toFixed(1)}px, ${cikanY.toFixed(1)}px, 0) scale(${cikanOlcek.toFixed(2)}) rotate(${cikanAci.toFixed(1)}deg)`;
                 }
 
-                if (kalkisP < 1) {
+                if (kalkisP < 1 || cikanP < 1) {
                     requestAnimationFrame(gecisAnimasyonu);
                 } else {
-                    if (temaApi) {
+                    if (!logoKondu && temaApi) {
                         temaApi.logoKelebegiGuncelle(hedefTema, true);
                     }
                     gecisKatmani.classList.remove('aktif');
                     if (bicakKesik) bicakKesik.classList.remove('aktif');
                     if (gecisCikanSarici) gecisCikanSarici.style.opacity = '0';
+                    gecisSarici.style.opacity = '0';
                     gecisPerde.style.opacity = '0';
 
                     kelebekGorseliniAyarla(btn, eskiAktifTema, taraf === 'sag' ? 'roam-sag' : 'roam-sol');
