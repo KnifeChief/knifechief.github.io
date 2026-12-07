@@ -139,6 +139,7 @@ Tüm bölümler için `startValid: True`, `pumpkinsReachable: 3/3`, `finishReach
   - Sağ üst Ghostface kelebeği ve Ghostface teması doğrulandı (`init: sol=ionia, sag=ghostface, solLeftOfProf=True, sagRightOfProf=True`; `ionia: sol=classic, sag=ghostface`; `ghostface: sol=classic, sag=ionia, logoGhost=True, subpage=ghostface, overflow=False, errors=0`).
   - Sağ alt saydam yukarı/aşağı gezinme okları doğrulandı (`upAboveDown=True`, `bottomRight=True`, `y_after_down=800`, `y_after_up=0`, `classic=rgba(255,215,0,0.75)`, `ionia=rgba(244,114,182,0.75)`, `ghostface=rgba(244,244,245,0.75)`, `overflow=False`, `errors=0`).
   - Sayfa yenilendiğinde kelebeklerin ekran dışından süzülerek girmesi ve normal gezinmeye geçmesi doğrulandı (`t0: solX=-96, sagX=1308`, `t2800: solX=88, sagX=1104, solInside=True, sagInside=True, overflow=False, errors=0`).
+  - Ghostface kimlik güçlendirmeleri (1-2-3) doğrulandı (`watermarkHasSvg=True`, `watermarkOpacity≈0.065`, `maskParticleSvg=True`, `knifeParticleSvg=True`, `emberBeforeContent=none`, `butterflyHasEnlargedMask=True`, `overflow=False`, `errors=0`).
 
 
 

@@ -50,5 +50,6 @@
    - Sağ üstte gezinen ikinci tema kelebeği (`#tema-kelebek-sag-btn`) ve **Ghostface** teması (`[data-tema="ghostface"]`) eklendi: Classic (`sol=Ionia`, `sağ=Ghostface`), Ionia (`sol=Classic`, `sağ=Ghostface`), Ghostface (`sol=Classic`, `sağ=Ionia`) eşleşmesi, kemik beyazı/siyah/kan kırmızısı Ghostface kelebeği, bıçak parlaması geçişi, sis/kül parçacıkları ve tüm alt sayfalarda kalıcılık sağlandı (`yazi.css?v=20261206o`, `app.js?v=20261206g`, `indexhelper2.js?v=20261206d`).
    - Sağ alt köşeye temaya göre minimal renk değiştiren saydam yukarı (`#yukari-cik-btn`) ve aşağı (`#asagi-in-btn`) bölüm atlama okları eklendi (`yazi.css?v=20261206p`, `indexhelper2.js?v=20261206e`).
    - Sayfa yenilendiğinde sol ve sağ kelebeklerin ekran dışından (`-92px` / `alanGenislik + 28px`) süzülerek içeri girip ardından normal gezinme döngüsüne devam etmesi sağlandı (`indexhelper2.js?v=20261206f`).
+   - Ghostface temasının kimliği güçlendirildi: ana ekran arkasına nefes alan büyük Ghostface maske filigranı (`.ilk-ekran::before`), süzülen Ghostface maskesi ve Buck 120 gümüş bıçak SVG parçacıkları ile kelebek merkezindeki büyütülmüş belirgin Ghostface maskesi eklendi (`yazi.css?v=20261206q`, `app.js?v=20261206h`).
 
 

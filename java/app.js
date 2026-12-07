@@ -58,12 +58,14 @@ function kelebekSvgOlustur(tema, idOnEk = 'ana') {
                 <circle cx="90" cy="33" r="2.2" fill="#dc2626" fill-opacity="0.9"/>
                 <path d="M87 65 C83 62, 79 67, 82 76 C85 79, 89 73, 87 65 Z" fill="#f4f4f5" fill-opacity="0.82"/>
             </g>
-            <!-- Ghostface Maske Gövde Amblemi -->
-            <path d="M60 31 C65 31, 67 36, 65 44 C64 51, 62 58, 60 66 C58 58, 56 51, 55 44 C53 36, 55 31, 60 31 Z" fill="#f4f4f5" stroke="#09090b" stroke-width="1"/>
-            <ellipse cx="57.6" cy="40" rx="1.6" ry="2.6" transform="rotate(-12 57.6 40)" fill="#09090b"/>
-            <ellipse cx="62.4" cy="40" rx="1.6" ry="2.6" transform="rotate(12 62.4 40)" fill="#09090b"/>
-            <ellipse cx="60" cy="51.5" rx="2" ry="5.5" fill="#09090b"/>
-            <path d="M58.5 31 C55 21, 49 18, 45 20 M61.5 31 C65 21, 71 18, 75 20" stroke="#dc2626" stroke-width="1.6" stroke-linecap="round"/>
+            <!-- Belirgin Ghostface Maske Merkez Amblemi -->
+            <path d="M60 22 C69 22, 74 30, 72 42 C70 52, 66 64, 60 76 C54 64, 50 52, 48 42 C46 30, 51 22, 60 22 Z" fill="#09090b" stroke="#dc2626" stroke-width="1.2"/>
+            <path d="M60 25 C67 25, 70.5 31.5, 69 41.5 C67.5 50.5, 64 60.5, 60 71 C56 60.5, 52.5 50.5, 51 41.5 C49.5 31.5, 53 25, 60 25 Z" fill="#f4f4f5"/>
+            <path d="M53.5 35.5 C55.5 32.5, 58.8 34.5, 58.2 39.5 C57.8 42.5, 54 43, 53.2 39.5 Z" fill="#09090b"/>
+            <path d="M66.5 35.5 C64.5 32.5, 61.2 34.5, 61.8 39.5 C62.2 42.5, 66 43, 66.8 39.5 Z" fill="#09090b"/>
+            <path d="M59 45.5 L60 42.5 L61 45.5 Z" fill="#09090b"/>
+            <path d="M60 48.5 C63 48.5, 63.8 53, 62.6 59.5 C61.8 63.5, 60.8 66, 60 66 C59.2 66, 58.2 63.5, 57.4 59.5 C56.2 53, 57 48.5, 60 48.5 Z" fill="#09090b"/>
+            <path d="M57.5 22.5 C54 14, 48 12, 44 15 M62.5 22.5 C66 14, 72 12, 76 15" stroke="#dc2626" stroke-width="1.8" stroke-linecap="round"/>
         </svg>`;
     }
     return `
