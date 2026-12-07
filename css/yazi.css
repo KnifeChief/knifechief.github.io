@@ -2931,8 +2931,8 @@ html[data-tema="ionia"] body {
     background-repeat: no-repeat;
     background-position: center bottom;
     background-size: contain;
-    opacity: 0.42;
-    filter: drop-shadow(0 6px 14px rgba(255, 126, 182, 0.35));
+    opacity: 0.85;
+    filter: drop-shadow(0 6px 16px rgba(255, 126, 182, 0.55));
 }
 
 [data-tema="ddlc"] .arkaplan-daireleri li:nth-child(4n+1)::before {
@@ -2951,18 +2951,18 @@ html[data-tema="ionia"] body {
     background-image: url('../img/ddlc/monika.webp');
 }
 
-[data-tema="ddlc"] .arkaplan-daireleri li:nth-child(1)  { left: 6%;  width: 66px; height: 82px; animation-duration: 20s; animation-delay: 0s; }
-[data-tema="ddlc"] .arkaplan-daireleri li:nth-child(2)  { left: 22%; width: 62px; height: 78px; animation-duration: 24s; animation-delay: 2.5s; }
-[data-tema="ddlc"] .arkaplan-daireleri li:nth-child(3)  { left: 42%; width: 70px; height: 86px; animation-duration: 22s; animation-delay: 5s; }
-[data-tema="ddlc"] .arkaplan-daireleri li:nth-child(4)  { left: 68%; width: 64px; height: 80px; animation-duration: 25s; animation-delay: 1.5s; }
-[data-tema="ddlc"] .arkaplan-daireleri li:nth-child(5)  { left: 84%; width: 62px; height: 78px; animation-duration: 21s; animation-delay: 6.5s; }
-[data-tema="ddlc"] .arkaplan-daireleri li:nth-child(6)  { left: 14%; width: 58px; height: 74px; animation-duration: 26s; animation-delay: 8s; }
-[data-tema="ddlc"] .arkaplan-daireleri li:nth-child(7)  { left: 54%; width: 64px; height: 80px; animation-duration: 23s; animation-delay: 10s; }
-[data-tema="ddlc"] .arkaplan-daireleri li:nth-child(8)  { left: 76%; width: 60px; height: 76px; animation-duration: 19s; animation-delay: 12s; }
-[data-tema="ddlc"] .arkaplan-daireleri li:nth-child(9)  { left: 32%; width: 62px; height: 78px; animation-duration: 27s; animation-delay: 14s; }
-[data-tema="ddlc"] .arkaplan-daireleri li:nth-child(10) { left: 91%; width: 58px; height: 74px; animation-duration: 22s; animation-delay: 4s; }
-[data-tema="ddlc"] .arkaplan-daireleri li:nth-child(11) { left: 10%; width: 64px; height: 80px; animation-duration: 25s; animation-delay: 16s; }
-[data-tema="ddlc"] .arkaplan-daireleri li:nth-child(12) { left: 60%; width: 60px; height: 76px; animation-duration: 24s; animation-delay: 18s; }
+[data-tema="ddlc"] .arkaplan-daireleri li:nth-child(1)  { left: 6%;  width: 80px; height: 100px; animation-duration: 20s; animation-delay: 0s; }
+[data-tema="ddlc"] .arkaplan-daireleri li:nth-child(2)  { left: 22%; width: 76px; height: 95px;  animation-duration: 24s; animation-delay: 2.5s; }
+[data-tema="ddlc"] .arkaplan-daireleri li:nth-child(3)  { left: 42%; width: 84px; height: 104px; animation-duration: 22s; animation-delay: 5s; }
+[data-tema="ddlc"] .arkaplan-daireleri li:nth-child(4)  { left: 68%; width: 78px; height: 98px;  animation-duration: 25s; animation-delay: 1.5s; }
+[data-tema="ddlc"] .arkaplan-daireleri li:nth-child(5)  { left: 84%; width: 76px; height: 95px;  animation-duration: 21s; animation-delay: 6.5s; }
+[data-tema="ddlc"] .arkaplan-daireleri li:nth-child(6)  { left: 14%; width: 72px; height: 90px;  animation-duration: 26s; animation-delay: 8s; }
+[data-tema="ddlc"] .arkaplan-daireleri li:nth-child(7)  { left: 54%; width: 78px; height: 98px;  animation-duration: 23s; animation-delay: 10s; }
+[data-tema="ddlc"] .arkaplan-daireleri li:nth-child(8)  { left: 76%; width: 74px; height: 92px;  animation-duration: 19s; animation-delay: 12s; }
+[data-tema="ddlc"] .arkaplan-daireleri li:nth-child(9)  { left: 32%; width: 76px; height: 95px;  animation-duration: 27s; animation-delay: 14s; }
+[data-tema="ddlc"] .arkaplan-daireleri li:nth-child(10) { left: 91%; width: 72px; height: 90px;  animation-duration: 22s; animation-delay: 4s; }
+[data-tema="ddlc"] .arkaplan-daireleri li:nth-child(11) { left: 10%; width: 78px; height: 98px;  animation-duration: 25s; animation-delay: 16s; }
+[data-tema="ddlc"] .arkaplan-daireleri li:nth-child(12) { left: 60%; width: 74px; height: 92px;  animation-duration: 24s; animation-delay: 18s; }
 [data-tema="ddlc"] .arkaplan-daireleri li:nth-child(n+13) { display: none; }
 
 @keyframes ddlcChibiUcus {
@@ -2971,13 +2971,13 @@ html[data-tema="ionia"] body {
         opacity: 0;
     }
     12% {
-        opacity: 0.9;
+        opacity: 1;
     }
     50% {
         transform: translate3d(28px, -55vh, 0) rotate(7deg);
     }
     88% {
-        opacity: 0.85;
+        opacity: 0.96;
     }
     100% {
         transform: translate3d(-18px, -118vh, 0) rotate(-5deg);
