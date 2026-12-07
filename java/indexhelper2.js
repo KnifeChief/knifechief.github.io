@@ -682,6 +682,17 @@ document.addEventListener('DOMContentLoaded', () => {
     const asagiBtn = document.getElementById('asagi-in-btn');
     if (!yukariBtn || !asagiBtn) return;
 
+    let aktifKaydirmaId = null;
+    let aktifHedefY = null;
+
+    function kaydirmayiDurdur() {
+        if (aktifKaydirmaId !== null) {
+            cancelAnimationFrame(aktifKaydirmaId);
+            aktifKaydirmaId = null;
+        }
+        aktifHedefY = null;
+    }
+
     function bolumKonumlari() {
         const seciciler = ['.ilk-ekran', '#hakkimda', '#projeler', '#iletisim'];
         const noktalar = [];
@@ -702,36 +713,79 @@ document.addEventListener('DOMContentLoaded', () => {
         asagiBtn.classList.toggle('sinirda', y >= maxY - 24);
     }
 
+    function yumusakKaydir(hedefY) {
+        const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        const sonHedef = Math.max(0, Math.min(maxY, Math.round(hedefY)));
+
+        if (aktifKaydirmaId !== null) {
+            cancelAnimationFrame(aktifKaydirmaId);
+            aktifKaydirmaId = null;
+        }
+
+        const baslangicY = window.scrollY;
+        const fark = sonHedef - baslangicY;
+        if (Math.abs(fark) < 2) {
+            aktifHedefY = null;
+            return;
+        }
+
+        aktifHedefY = sonHedef;
+        const sure = Math.min(950, Math.max(520, Math.abs(fark) * 0.8));
+        const baslangicZamani = performance.now();
+
+        function adim(simdi) {
+            const gecen = simdi - baslangicZamani;
+            const p = Math.min(1, gecen / sure);
+            const ease = p < 0.5
+                ? 4 * p * p * p
+                : 1 - Math.pow(-2 * p + 2, 3) / 2;
+
+            window.scrollTo({ top: baslangicY + fark * ease, behavior: 'instant' });
+
+            if (p < 1) {
+                aktifKaydirmaId = requestAnimationFrame(adim);
+            } else {
+                aktifKaydirmaId = null;
+                aktifHedefY = null;
+                sinirlariGuncelle();
+            }
+        }
+
+        aktifKaydirmaId = requestAnimationFrame(adim);
+    }
+
     yukariBtn.addEventListener('click', () => {
-        const y = window.scrollY;
+        const referansY = aktifHedefY !== null ? aktifHedefY : window.scrollY;
         const noktalar = bolumKonumlari();
         let hedef = 0;
         for (let i = noktalar.length - 1; i >= 0; i--) {
-            if (noktalar[i] < y - 40) {
+            if (noktalar[i] < referansY - 40) {
                 hedef = noktalar[i];
                 break;
             }
         }
-        window.scrollTo({ top: hedef, behavior: 'smooth' });
+        yumusakKaydir(hedef);
     });
 
     asagiBtn.addEventListener('click', () => {
-        const y = window.scrollY;
+        const referansY = aktifHedefY !== null ? aktifHedefY : window.scrollY;
         const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
         const noktalar = bolumKonumlari();
         let hedef = null;
         for (let i = 0; i < noktalar.length; i++) {
-            if (noktalar[i] > y + 40) {
+            if (noktalar[i] > referansY + 40) {
                 hedef = noktalar[i];
                 break;
             }
         }
         if (hedef === null) {
-            hedef = Math.min(maxY, y + Math.round(window.innerHeight * 0.8));
+            hedef = Math.min(maxY, referansY + Math.round(window.innerHeight * 0.8));
         }
-        window.scrollTo({ top: hedef, behavior: 'smooth' });
+        yumusakKaydir(hedef);
     });
 
+    window.addEventListener('wheel', kaydirmayiDurdur, { passive: true });
+    window.addEventListener('touchstart', kaydirmayiDurdur, { passive: true });
     window.addEventListener('scroll', sinirlariGuncelle, { passive: true });
     window.addEventListener('resize', sinirlariGuncelle);
     sinirlariGuncelle();
