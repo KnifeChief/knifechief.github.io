@@ -2916,6 +2916,7 @@ html[data-tema="ionia"] body {
     background: transparent !important;
     border-radius: 0 !important;
     box-shadow: none !important;
+    filter: none;
     overflow: visible;
     bottom: -140px;
     animation-name: ddlcChibiUcus;
