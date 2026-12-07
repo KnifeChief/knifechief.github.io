@@ -385,22 +385,27 @@ document.addEventListener('DOMContentLoaded', () => {
 
         let fareUzerinde = false;
         let sinir = guvenliAlanHesapla(taraf);
+        const alanGenislik = ilkEkran.getBoundingClientRect().width || window.innerWidth;
         let p0 = {
-            x: taraf === 'sag' ? sinir.maxX - 18 : sinir.minX + 18,
-            y: sinir.minY + (taraf === 'sag' ? 22 : 12)
+            x: taraf === 'sag' ? alanGenislik + 28 : -92,
+            y: sinir.minY + (taraf === 'sag' ? 24 : 14)
         };
-        let p1 = { x: (sinir.minX + sinir.maxX) * 0.55, y: sinir.minY + 4 };
         let p2 = {
-            x: taraf === 'sag' ? sinir.minX + 16 : sinir.maxX * 0.85,
-            y: sinir.maxY * 0.78
+            x: taraf === 'sag' ? sinir.maxX - 18 : sinir.minX + 18,
+            y: sinir.minY + (taraf === 'sag' ? 28 : 18)
+        };
+        let p1 = {
+            x: (p0.x + p2.x) * 0.5,
+            y: Math.max(24, sinir.minY - 26)
         };
         let segmentIlerleme = 0;
-        let segmentSuresi = taraf === 'sag' ? 7900 : 7400;
+        let segmentSuresi = taraf === 'sag' ? 2600 : 2300;
         let ucusFaz = taraf === 'sag' ? 2.4 : 0;
         let sonKareZamani = performance.now();
         let mevcutX = p0.x;
         let mevcutY = p0.y;
-        let mevcutAci = taraf === 'sag' ? -12 : 12;
+        let mevcutAci = taraf === 'sag' ? -18 : 18;
+        btn.style.transform = `translate3d(${mevcutX.toFixed(1)}px, ${mevcutY.toFixed(1)}px, 0) rotate(${mevcutAci.toFixed(1)}deg)`;
 
         function yeniHedefSec(mevcutNokta) {
             sinir = guvenliAlanHesapla(taraf);
