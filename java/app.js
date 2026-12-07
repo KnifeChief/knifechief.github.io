@@ -511,46 +511,29 @@ async function loadReviewsContent() {
 
                 kart.append(etiket, h3, yildizlar, p);
 
-                if (Array.isArray(item.tamMetin) || item.gizemliMesaj) {
+                if (Array.isArray(item.tamMetin)) {
                     const tamDiv = document.createElement('div');
                     tamDiv.className = 'inceleme-tam-metin';
-                    if (Array.isArray(item.tamMetin)) {
-                        item.tamMetin.forEach(satir => {
-                            const tp = document.createElement('p');
-                            if (item.yuriTetik && satir.includes('Yuri')) {
-                                const parcalar = satir.split('Yuri');
-                                parcalar.forEach((parca, idx) => {
-                                    if (parca) tp.appendChild(document.createTextNode(parca));
-                                    if (idx < parcalar.length - 1) {
-                                        const yuriSpan = document.createElement('span');
-                                        yuriSpan.className = 'ddlc-yuri-tetik';
-                                        yuriSpan.setAttribute('role', 'button');
-                                        yuriSpan.setAttribute('tabindex', '0');
-                                        yuriSpan.textContent = 'Yuri';
-                                        tp.appendChild(yuriSpan);
-                                    }
-                                });
-                            } else {
-                                tp.textContent = satir;
-                            }
-                            tamDiv.appendChild(tp);
-                        });
-                    }
-                    if (item.gizemliMesaj) {
-                        const msg = document.createElement('div');
-                        msg.className = 'ddlc-gizemli-mesaj';
-                        msg.setAttribute('role', 'button');
-                        msg.setAttribute('tabindex', '0');
-                        msg.setAttribute('aria-label', 'Gizemli mesajı aç');
-                        if (item.gizemliMesaj.etiket) {
-                            const sp = document.createElement('span');
-                            sp.className = 'ddlc-gizemli-etiket';
-                            sp.textContent = item.gizemliMesaj.etiket;
-                            msg.appendChild(sp);
+                    item.tamMetin.forEach(satir => {
+                        const tp = document.createElement('p');
+                        if (item.yuriTetik && satir.includes('Yuri')) {
+                            const parcalar = satir.split('Yuri');
+                            parcalar.forEach((parca, idx) => {
+                                if (parca) tp.appendChild(document.createTextNode(parca));
+                                if (idx < parcalar.length - 1) {
+                                    const yuriSpan = document.createElement('span');
+                                    yuriSpan.className = 'ddlc-yuri-tetik';
+                                    yuriSpan.setAttribute('role', 'button');
+                                    yuriSpan.setAttribute('tabindex', '0');
+                                    yuriSpan.textContent = 'Yuri';
+                                    tp.appendChild(yuriSpan);
+                                }
+                            });
+                        } else {
+                            tp.textContent = satir;
                         }
-                        msg.appendChild(document.createTextNode(item.gizemliMesaj.yazi || ''));
-                        tamDiv.appendChild(msg);
-                    }
+                        tamDiv.appendChild(tp);
+                    });
                     kart.appendChild(tamDiv);
                 }
 
