@@ -2932,8 +2932,8 @@ html[data-tema="ionia"] body {
     background-repeat: no-repeat;
     background-position: center bottom;
     background-size: contain;
-    opacity: 0.85;
-    filter: drop-shadow(0 6px 16px rgba(255, 126, 182, 0.55));
+    opacity: 0.48;
+    filter: drop-shadow(0 6px 14px rgba(255, 126, 182, 0.42));
 }
 
 [data-tema="ddlc"] .arkaplan-daireleri li:nth-child(4n+1)::before {
