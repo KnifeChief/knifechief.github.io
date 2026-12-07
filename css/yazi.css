@@ -2149,6 +2149,8 @@ body {
     text-transform: uppercase;
     color: rgba(244, 244, 245, 0.65);
     text-shadow: 0 0 12px rgba(220, 38, 38, 0.55);
+    opacity: 0;
+    animation: asagidanYukari 2.2s ease-out 0.8s forwards;
 }
 
 [data-tema="ghostface"] .ghostface-replik::before {
