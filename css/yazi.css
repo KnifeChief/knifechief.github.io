@@ -52,19 +52,19 @@
 }
 
 [data-tema="tomb"] {
-    --bg-ana: #0b1412;
-    --bg-ikincil: #080f0d;
+    --bg-ana: #0d1311;
+    --bg-ikincil: #090e0c;
     --vurgu: #14b8a6;
     --vurgu-koyu: #0d9488;
     --vurgu-rgb: 20, 184, 166;
-    --ikincil-vurgu: #e07a5f;
-    --ikincil-vurgu-rgb: 224, 122, 95;
+    --ikincil-vurgu: #10b981;
+    --ikincil-vurgu-rgb: 16, 185, 129;
     --aura: rgba(20, 184, 166, 0.09);
     --daire-1: rgba(20, 184, 166, 0.16);
-    --daire-2: rgba(224, 122, 95, 0.15);
+    --daire-2: rgba(16, 185, 129, 0.15);
     --daire-3: rgba(15, 118, 110, 0.16);
-    --daire-4: rgba(45, 212, 191, 0.14);
-    --daire-5: rgba(194, 106, 74, 0.15);
+    --daire-4: rgba(52, 211, 153, 0.14);
+    --daire-5: rgba(5, 150, 105, 0.15);
     --daire-6: rgba(20, 184, 166, 0.12);
 }
 
@@ -2429,11 +2429,11 @@ body {
 }
 
 .tema-kelebek-buton[data-hedef="tomb"]:hover .kelebek-svg {
-    filter: drop-shadow(0 0 18px rgba(20, 184, 166, 0.92)) drop-shadow(0 0 10px rgba(224, 122, 95, 0.55));
+    filter: drop-shadow(0 0 18px rgba(20, 184, 166, 0.92)) drop-shadow(0 0 10px rgba(16, 185, 129, 0.65));
 }
 
 .kelebek-gecis-perde.tomb-perde {
-    background: radial-gradient(circle at center, rgba(20, 184, 166, 0.88) 0%, rgba(194, 106, 74, 0.82) 48%, rgba(11, 20, 18, 0.98) 100%);
+    background: radial-gradient(circle at center, rgba(20, 184, 166, 0.88) 0%, rgba(16, 185, 129, 0.82) 48%, rgba(13, 19, 17, 0.98) 100%);
 }
 
 [data-tema="tomb"] body {
@@ -2454,7 +2454,7 @@ body {
     background-repeat: no-repeat;
     background-position: center;
     background-size: contain;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'%3E%3Ccircle cx='120' cy='120' r='102' fill='none' stroke='%2314b8a6' stroke-width='2.2' stroke-dasharray='10 6'/%3E%3Ccircle cx='120' cy='120' r='78' fill='none' stroke='%23e07a5f' stroke-width='1.8'/%3E%3Ccircle cx='120' cy='120' r='36' fill='none' stroke='%2314b8a6' stroke-width='1.6'/%3E%3Cpolygon points='120,16 132,102 224,120 132,138 120,224 108,138 16,120 108,102' fill='%2314b8a6' fill-opacity='0.28' stroke='%23ccfbf1' stroke-width='1.2'/%3E%3Cpolygon points='120,46 132,108 194,120 132,132 120,194 108,132 46,120 108,108' fill='%23e07a5f' fill-opacity='0.34'/%3E%3Ccircle cx='120' cy='120' r='10' fill='%2314b8a6' stroke='%23e07a5f' stroke-width='2'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 240'%3E%3Ccircle cx='120' cy='120' r='102' fill='none' stroke='%2314b8a6' stroke-width='2.2' stroke-dasharray='10 6'/%3E%3Ccircle cx='120' cy='120' r='78' fill='none' stroke='%2310b981' stroke-width='1.8'/%3E%3Ccircle cx='120' cy='120' r='36' fill='none' stroke='%2314b8a6' stroke-width='1.6'/%3E%3Cpolygon points='120,16 132,102 224,120 132,138 120,224 108,138 16,120 108,102' fill='%2314b8a6' fill-opacity='0.28' stroke='%23ccfbf1' stroke-width='1.2'/%3E%3Cpolygon points='120,46 132,108 194,120 132,132 120,194 108,132 46,120 108,108' fill='%2310b981' fill-opacity='0.34'/%3E%3Ccircle cx='120' cy='120' r='10' fill='%2314b8a6' stroke='%2334d399' stroke-width='2'/%3E%3C/svg%3E");
     opacity: 0.085;
     filter: drop-shadow(0 0 28px rgba(20, 184, 166, 0.25));
     animation: tombPusulaDonus 48s linear infinite;
@@ -2472,10 +2472,10 @@ body {
     inset: 0;
     z-index: 2;
     pointer-events: none;
-    background: radial-gradient(circle at center, rgba(20, 184, 166, 0.04) 0%, rgba(11, 20, 18, 0) 48%, rgba(4, 8, 7, 0.74) 100%);
+    background: radial-gradient(circle at center, rgba(20, 184, 166, 0.04) 0%, rgba(13, 19, 17, 0) 48%, rgba(5, 8, 7, 0.74) 100%);
 }
 
-/* Yeşim tozu ve bakır kıvılcım parçacıkları */
+/* Yeşim ve zümrüt parçacıkları */
 [data-tema="tomb"] .arkaplan-daireleri li,
 [data-tema="tomb"] .arkaplan-daireleri li.ionia-ekstra-yaprak {
     display: block;
@@ -2489,8 +2489,8 @@ body {
 }
 
 [data-tema="tomb"] .arkaplan-daireleri li:nth-child(2n) {
-    background: radial-gradient(circle, rgba(224, 122, 95, 0.88) 0%, rgba(194, 106, 74, 0.32) 65%, transparent 100%) !important;
-    box-shadow: 0 0 12px rgba(224, 122, 95, 0.45);
+    background: radial-gradient(circle, rgba(16, 185, 129, 0.88) 0%, rgba(5, 150, 105, 0.32) 65%, transparent 100%) !important;
+    box-shadow: 0 0 12px rgba(16, 185, 129, 0.48);
 }
 
 [data-tema="tomb"] .arkaplan-daireleri li:nth-child(1)  { width: 9px;  height: 9px;  top: 18%; animation-duration: 19s; animation-delay: 0s; }
