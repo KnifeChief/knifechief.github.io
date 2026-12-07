@@ -2918,10 +2918,14 @@ html[data-tema="ionia"] body {
     box-shadow: none !important;
     filter: none;
     overflow: visible;
+    top: auto;
+    right: auto;
     bottom: -140px;
+    opacity: 0;
     animation-name: ddlcChibiUcus;
     animation-timing-function: linear;
     animation-iteration-count: infinite;
+    animation-fill-mode: both;
 }
 
 [data-tema="ddlc"] .arkaplan-daireleri li::before {
@@ -2952,10 +2956,10 @@ html[data-tema="ionia"] body {
     background-image: url('../img/ddlc/monika.webp');
 }
 
-[data-tema="ddlc"] .arkaplan-daireleri li:nth-child(1)  { left: 6%;  width: 80px; height: 100px; animation-duration: 20s; animation-delay: 0s; }
+[data-tema="ddlc"] .arkaplan-daireleri li:nth-child(1)  { left: 6%;  width: 80px; height: 100px; animation-duration: 20s; animation-delay: 0.8s; }
 [data-tema="ddlc"] .arkaplan-daireleri li:nth-child(2)  { left: 22%; width: 76px; height: 95px;  animation-duration: 24s; animation-delay: 2.5s; }
 [data-tema="ddlc"] .arkaplan-daireleri li:nth-child(3)  { left: 42%; width: 84px; height: 104px; animation-duration: 22s; animation-delay: 5s; }
-[data-tema="ddlc"] .arkaplan-daireleri li:nth-child(4)  { left: 68%; width: 78px; height: 98px;  animation-duration: 25s; animation-delay: 1.5s; }
+[data-tema="ddlc"] .arkaplan-daireleri li:nth-child(4)  { left: 68%; width: 78px; height: 98px;  animation-duration: 25s; animation-delay: 1.6s; }
 [data-tema="ddlc"] .arkaplan-daireleri li:nth-child(5)  { left: 84%; width: 76px; height: 95px;  animation-duration: 21s; animation-delay: 6.5s; }
 [data-tema="ddlc"] .arkaplan-daireleri li:nth-child(6)  { left: 14%; width: 72px; height: 90px;  animation-duration: 26s; animation-delay: 8s; }
 [data-tema="ddlc"] .arkaplan-daireleri li:nth-child(7)  { left: 54%; width: 78px; height: 98px;  animation-duration: 23s; animation-delay: 10s; }
@@ -2975,13 +2979,13 @@ html[data-tema="ionia"] body {
         opacity: 1;
     }
     50% {
-        transform: translate3d(28px, -55vh, 0) rotate(7deg);
+        transform: translate3d(28px, -60vh, 0) rotate(7deg);
     }
     88% {
         opacity: 0.96;
     }
     100% {
-        transform: translate3d(-18px, -118vh, 0) rotate(-5deg);
+        transform: translate3d(-18px, -128vh, 0) rotate(-5deg);
         opacity: 0;
     }
 }
