@@ -247,6 +247,12 @@
             color: #fff;
         }
 
+        .inceleme-modal-kutu .kategori-etiketi {
+            position: static;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
         .inceleme-modal-icerik {
             margin-top: 18px;
             color: #d4d4d8;
@@ -258,36 +264,9 @@
             margin-bottom: 14px;
         }
 
-        .ddlc-gizemli-mesaj {
-            margin-top: 22px;
-            padding: 16px 20px;
-            border-radius: 10px;
-            background: rgba(255, 126, 182, 0.08);
-            border: 1px dashed rgba(255, 126, 182, 0.55);
-            color: #fbcfe8;
-            font-family: 'Courier New', Courier, monospace;
-            font-size: 0.95rem;
-            line-height: 1.65;
+        .ddlc-yuri-tetik {
             cursor: pointer;
-            position: relative;
-            transition: transform 0.2s ease, background 0.25s ease, box-shadow 0.25s ease;
-            user-select: none;
-        }
-
-        .ddlc-gizemli-mesaj:hover {
-            background: rgba(255, 126, 182, 0.16);
-            box-shadow: 0 0 24px rgba(255, 126, 182, 0.28);
-            transform: translateY(-2px);
-        }
-
-        .ddlc-gizemli-etiket {
-            display: block;
-            font-size: 0.78rem;
-            letter-spacing: 1.4px;
-            text-transform: uppercase;
-            color: #ff7eb6;
-            margin-bottom: 6px;
-            font-weight: 700;
+            color: inherit;
         }
 
         /* DDLC Kelebek Geçiş Katmanı */
@@ -320,6 +299,35 @@
             transition: opacity 0.45s ease;
         }
 
+        .ddlc-just-yuri-yazi {
+            position: fixed;
+            top: 50%;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: clamp(1.7rem, 3.6vw, 3.1rem);
+            font-weight: 800;
+            letter-spacing: 5px;
+            color: #fbcfe8;
+            text-shadow:
+                0 0 18px rgba(255, 126, 182, 0.9),
+                3px 0 rgba(219, 39, 119, 0.8),
+                -3px 0 rgba(168, 85, 247, 0.75);
+            opacity: 0;
+            pointer-events: none;
+            user-select: none;
+            z-index: 12002;
+            white-space: nowrap;
+            transform: translateY(-50%) scale(0.85);
+            will-change: opacity, transform;
+        }
+
+        .ddlc-just-yuri-sol {
+            left: clamp(18px, 6vw, 90px);
+        }
+
+        .ddlc-just-yuri-sag {
+            right: clamp(18px, 6vw, 90px);
+        }
+
         .ddlc-gecis-kelebek-sarici {
             position: fixed;
             top: 0;
@@ -329,6 +337,7 @@
             transform-origin: center center;
             will-change: transform, opacity;
             filter: drop-shadow(0 0 18px rgba(255, 126, 182, 0.9));
+            z-index: 12003;
         }
 
         @media (max-width: 640px) {
@@ -408,11 +417,7 @@
             </p>
             <div class="inceleme-tam-metin">
                 <p>Doki Doki Literature Club!, oyun dünyasında karşılaştığım en zekice kurgulanmış ve duygusal olarak en çok iz bırakan deneyimlerden biri. Başlangıçta sıradan bir şiir yazma ve arkadaşlık hikayesi gibi ilerlerken, karakterlerin iç dünyalarına indikçe her şey bambaşka bir boyuta taşınıyor.</p>
-                <p>Sayori, Natsuki, Yuri ve Monika ile kurulan bağın ardından gelen o ani atmosfer değişimi, müziklerin bozulması ve oyunun doğrudan dosya sisteminle oynaması beni gerçekten büyüledi. Bu oyunu neden bu kadar çok sevdiğimi tek kelimeyle özetlemek zor; hem kalbe dokunan hem de tüyleri diken diken eden eşsiz bir sanat eseri.</p>
-                <div class="ddlc-gizemli-mesaj" role="button" tabindex="0" aria-label="Gizemli mesajı aç">
-                    <span class="ddlc-gizemli-etiket">[traceback.txt // 4. Duvar İhlali]</span>
-                    "Beni duyabiliyorsan... şiirler hâlâ burada. Ana sayfaya dönmeden önce kelebeği takip et. Just Monika."
-                </div>
+                <p>Sayori, Natsuki, <span class="ddlc-yuri-tetik" role="button" tabindex="0">Yuri</span> ve Monika ile kurulan bağın ardından gelen o ani atmosfer değişimi, müziklerin bozulması ve oyunun doğrudan dosya sisteminle oynaması beni gerçekten büyüledi. Bu oyunu neden bu kadar çok sevdiğimi tek kelimeyle özetlemek zor; hem kalbe dokunan hem de tüyleri diken diken eden eşsiz bir sanat eseri.</p>
             </div>
             <a href="#" class="devamini-oku">Tüm Notları Gör →</a>
         </div>
@@ -435,10 +440,12 @@
     <!-- DDLC KELEBEK GEÇİŞ KATMANI -->
     <div class="ddlc-gecis-katmani" id="ddlc-gecis-katmani" aria-hidden="true">
         <div class="ddlc-gecis-perde" id="ddlc-gecis-perde"></div>
+        <div class="ddlc-just-yuri-yazi ddlc-just-yuri-sol" id="ddlc-just-yuri-sol">JUST YURI</div>
+        <div class="ddlc-just-yuri-yazi ddlc-just-yuri-sag" id="ddlc-just-yuri-sag">JUST YURI</div>
         <div class="ddlc-gecis-kelebek-sarici" id="ddlc-gecis-kelebek-sarici"></div>
     </div>
 
-    <script src="java/app.js?v=20261207d"></script>
+    <script src="java/app.js?v=20261207e"></script>
     <script src="java/indexhelper2.js?v=20261207d"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
@@ -451,6 +458,8 @@
             const ddlcGecisKatmani = document.getElementById('ddlc-gecis-katmani');
             const ddlcGecisPerde = document.getElementById('ddlc-gecis-perde');
             const ddlcGecisSarici = document.getElementById('ddlc-gecis-kelebek-sarici');
+            const justYuriSol = document.getElementById('ddlc-just-yuri-sol');
+            const justYuriSag = document.getElementById('ddlc-just-yuri-sag');
 
             let gecisCalisiyor = false;
 
@@ -539,10 +548,12 @@
                     ddlcGecisSarici.innerHTML = temaApi.kelebekSvgOlustur('ddlc', 'gecis');
                 }
                 ddlcGecisPerde.style.opacity = '0';
+                if (justYuriSol) justYuriSol.style.opacity = '0';
+                if (justYuriSag) justYuriSag.style.opacity = '0';
                 ddlcGecisKatmani.classList.add('aktif');
 
                 const ucusSure = 760;
-                const kaplamaSure = 520;
+                const kaplamaSure = 680;
                 const basZaman = performance.now();
 
                 const kontrol1 = {
@@ -574,6 +585,18 @@
                     ddlcGecisSarici.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${olcek.toFixed(2)}) rotate(${aci.toFixed(1)}deg)`;
                     ddlcGecisPerde.style.opacity = Math.min(1, easeKap * 1.15).toFixed(3);
 
+                    const yuriOp = Math.min(1, kapP * 1.65).toFixed(3);
+                    const yuriScale = (0.86 + easeKap * 0.22).toFixed(3);
+                    const glitchX = (Math.sin(kapP * 38) * 3 * (1 - kapP * 0.5)).toFixed(1);
+                    if (justYuriSol) {
+                        justYuriSol.style.opacity = yuriOp;
+                        justYuriSol.style.transform = `translate3d(${glitchX}px, -50%, 0) scale(${yuriScale})`;
+                    }
+                    if (justYuriSag) {
+                        justYuriSag.style.opacity = yuriOp;
+                        justYuriSag.style.transform = `translate3d(${-glitchX}px, -50%, 0) scale(${yuriScale})`;
+                    }
+
                     if (kapP < 1) {
                         requestAnimationFrame(kare);
                     } else {
@@ -585,9 +608,18 @@
             }
 
             modalIcerik?.addEventListener('click', (e) => {
-                const mesajEl = e.target.closest('.ddlc-gizemli-mesaj');
-                if (mesajEl) {
-                    ddlcTemaGecisiniBaslat(mesajEl);
+                const yuriEl = e.target.closest('.ddlc-yuri-tetik');
+                if (yuriEl) {
+                    ddlcTemaGecisiniBaslat(yuriEl);
+                }
+            });
+
+            modalIcerik?.addEventListener('keydown', (e) => {
+                if (e.key !== 'Enter' && e.key !== ' ') return;
+                const yuriEl = e.target.closest('.ddlc-yuri-tetik');
+                if (yuriEl) {
+                    e.preventDefault();
+                    ddlcTemaGecisiniBaslat(yuriEl);
                 }
             });
         });

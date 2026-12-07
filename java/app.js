@@ -486,7 +486,22 @@ async function loadReviewsContent() {
                     if (Array.isArray(item.tamMetin)) {
                         item.tamMetin.forEach(satir => {
                             const tp = document.createElement('p');
-                            tp.textContent = satir;
+                            if (item.yuriTetik && satir.includes('Yuri')) {
+                                const parcalar = satir.split('Yuri');
+                                parcalar.forEach((parca, idx) => {
+                                    if (parca) tp.appendChild(document.createTextNode(parca));
+                                    if (idx < parcalar.length - 1) {
+                                        const yuriSpan = document.createElement('span');
+                                        yuriSpan.className = 'ddlc-yuri-tetik';
+                                        yuriSpan.setAttribute('role', 'button');
+                                        yuriSpan.setAttribute('tabindex', '0');
+                                        yuriSpan.textContent = 'Yuri';
+                                        tp.appendChild(yuriSpan);
+                                    }
+                                });
+                            } else {
+                                tp.textContent = satir;
+                            }
                             tamDiv.appendChild(tp);
                         });
                     }

@@ -44,10 +44,7 @@
         "Doki Doki Literature Club!, oyun dünyasında karşılaştığım en zekice kurgulanmış ve duygusal olarak en çok iz bırakan deneyimlerden biri. Başlangıçta sıradan bir şiir yazma ve arkadaşlık hikayesi gibi ilerlerken, karakterlerin iç dünyalarına indikçe her şey bambaşka bir boyuta taşınıyor.",
         "Sayori, Natsuki, Yuri ve Monika ile kurulan bağın ardından gelen o ani atmosfer değişimi, müziklerin bozulması ve oyunun doğrudan dosya sisteminle oynaması beni gerçekten büyüledi. Bu oyunu neden bu kadar çok sevdiğimi tek kelimeyle özetlemek zor; hem kalbe dokunan hem de tüyleri diken diken eden eşsiz bir sanat eseri."
       ],
-      "gizemliMesaj": {
-        "etiket": "[traceback.txt // 4. Duvar İhlali]",
-        "yazi": "\"Beni duyabiliyorsan... şiirler hâlâ burada. Ana sayfaya dönmeden önce kelebeği takip et. Just Monika.\""
-      },
+      "yuriTetik": true,
       "link": "#"
     }
   ]
