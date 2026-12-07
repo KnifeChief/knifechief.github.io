@@ -86,6 +86,24 @@
     --daire-6: rgba(219, 39, 119, 0.12);
 }
 
+[data-tema="shadow"] {
+    --bg-ana: #080510;
+    --bg-ikincil: #05030b;
+    --bg-kart: rgba(16, 10, 28, 0.9);
+    --vurgu: #a855f7;
+    --vurgu-koyu: #7e22ce;
+    --vurgu-rgb: 168, 85, 247;
+    --ikincil-vurgu: #ef4444;
+    --ikincil-vurgu-rgb: 239, 68, 68;
+    --aura: rgba(168, 85, 247, 0.11);
+    --daire-1: rgba(168, 85, 247, 0.18);
+    --daire-2: rgba(239, 68, 68, 0.14);
+    --daire-3: rgba(126, 34, 206, 0.18);
+    --daire-4: rgba(192, 132, 252, 0.14);
+    --daire-5: rgba(220, 38, 38, 0.12);
+    --daire-6: rgba(168, 85, 247, 0.14);
+}
+
 html {
     scroll-behavior: smooth;
 }
@@ -3158,4 +3176,264 @@ html[data-tema="ionia"] body {
 
 [data-tema="ddlc"] .yildiz-izi {
     background-color: #ff7eb6;
+}
+
+/* ==========================================
+   THE EMINENCE IN SHADOW TEMASI (SHADOW)
+   ========================================== */
+.kelebek-gecis-perde.shadow-perde {
+    background:
+        radial-gradient(circle at 50% 48%, rgba(168, 85, 247, 0.45) 0%, rgba(126, 34, 206, 0.25) 35%, rgba(8, 5, 16, 0.98) 72%),
+        radial-gradient(circle at 50% 48%, rgba(239, 68, 68, 0.18) 0%, transparent 55%);
+}
+
+.tema-kelebek-buton[data-hedef="shadow"] {
+    filter: drop-shadow(0 0 12px rgba(168, 85, 247, 0.78));
+}
+
+.tema-kelebek-buton[data-hedef="shadow"]:hover {
+    filter: drop-shadow(0 0 18px rgba(192, 132, 252, 0.95)) drop-shadow(0 0 28px rgba(239, 68, 68, 0.55));
+}
+
+.shadow-replik {
+    display: none;
+    position: relative;
+    z-index: 2;
+    margin: 4px 0 12px;
+    font-size: 0.95rem;
+    font-style: italic;
+    letter-spacing: 0.7px;
+    color: rgba(216, 180, 254, 0.85);
+    text-shadow: 0 0 14px rgba(168, 85, 247, 0.65);
+    text-align: center;
+    padding: 0 16px;
+}
+
+[data-tema="shadow"] .shadow-replik {
+    display: block;
+    animation: asagidanYukari 0.9s ease both;
+}
+
+/* Kızıl Ay & Shadow Garden Atmosferi */
+[data-tema="shadow"] .ilk-ekran::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background:
+        radial-gradient(circle at 50% 34%, rgba(239, 68, 68, 0.14) 0%, rgba(168, 85, 247, 0.08) 26%, transparent 56%);
+}
+
+[data-tema="shadow"] .ilk-ekran::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background: radial-gradient(circle at 50% 45%, transparent 35%, rgba(3, 2, 7, 0.72) 100%);
+}
+
+/* Mor Mana & Kızıl Kıvılcım Parçacıkları */
+[data-tema="shadow"] .arkaplan-daireleri li,
+[data-tema="shadow"] .arkaplan-daireleri li.ionia-ekstra-yaprak {
+    display: block;
+    filter: blur(1px);
+    border-radius: 50%;
+    top: auto;
+    right: auto;
+    bottom: -40px;
+    background: radial-gradient(circle, rgba(168, 85, 247, 0.9) 0%, rgba(126, 34, 206, 0.35) 60%, transparent 100%) !important;
+    box-shadow: 0 0 14px rgba(168, 85, 247, 0.6);
+    animation-name: shadowManaYukselis;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+[data-tema="shadow"] .arkaplan-daireleri li:nth-child(3n) {
+    background: radial-gradient(circle, rgba(239, 68, 68, 0.88) 0%, rgba(153, 27, 27, 0.3) 65%, transparent 100%) !important;
+    box-shadow: 0 0 12px rgba(239, 68, 68, 0.52);
+}
+
+[data-tema="shadow"] .arkaplan-daireleri li:nth-child(1)  { left: 8%;  width: 10px; height: 10px; animation-duration: 18s; animation-delay: 0s; }
+[data-tema="shadow"] .arkaplan-daireleri li:nth-child(2)  { left: 24%; width: 14px; height: 14px; animation-duration: 23s; animation-delay: 1.5s; }
+[data-tema="shadow"] .arkaplan-daireleri li:nth-child(3)  { left: 41%; width: 9px;  height: 9px;  animation-duration: 16s; animation-delay: 2.8s; }
+[data-tema="shadow"] .arkaplan-daireleri li:nth-child(4)  { left: 59%; width: 13px; height: 13px; animation-duration: 25s; animation-delay: 0.9s; }
+[data-tema="shadow"] .arkaplan-daireleri li:nth-child(5)  { left: 76%; width: 11px; height: 11px; animation-duration: 20s; animation-delay: 3.7s; }
+[data-tema="shadow"] .arkaplan-daireleri li:nth-child(6)  { left: 90%; width: 8px;  height: 8px;  animation-duration: 17s; animation-delay: 5.1s; }
+[data-tema="shadow"] .arkaplan-daireleri li:nth-child(7)  { left: 15%; width: 12px; height: 12px; animation-duration: 24s; animation-delay: 6.2s; }
+[data-tema="shadow"] .arkaplan-daireleri li:nth-child(8)  { left: 33%; width: 10px; height: 10px; animation-duration: 19s; animation-delay: 7.4s; }
+[data-tema="shadow"] .arkaplan-daireleri li:nth-child(9)  { left: 50%; width: 13px; height: 13px; animation-duration: 22s; animation-delay: 8.6s; }
+[data-tema="shadow"] .arkaplan-daireleri li:nth-child(10) { left: 68%; width: 9px;  height: 9px;  animation-duration: 26s; animation-delay: 9.8s; }
+[data-tema="shadow"] .arkaplan-daireleri li:nth-child(11) { left: 83%; width: 12px; height: 12px; animation-duration: 21s; animation-delay: 11s; }
+[data-tema="shadow"] .arkaplan-daireleri li:nth-child(12) { left: 95%; width: 10px; height: 10px; animation-duration: 24s; animation-delay: 12.4s; }
+[data-tema="shadow"] .arkaplan-daireleri li:nth-child(n+13) { display: none; }
+
+@keyframes shadowManaYukselis {
+    0%   { transform: translate3d(0, 0, 0) scale(0.75); opacity: 0; }
+    15%  { opacity: 0.92; }
+    50%  { transform: translate3d(-18px, -55vh, 0) scale(1.2); }
+    85%  { opacity: 0.78; }
+    100% { transform: translate3d(14px, -115vh, 0) scale(0.85); opacity: 0; }
+}
+
+[data-tema="shadow"] .ust-menu {
+    background: rgba(8, 5, 16, 0.9);
+    border-bottom: 1px solid rgba(168, 85, 247, 0.28);
+}
+
+[data-tema="shadow"] .ust-menu .logo,
+[data-tema="shadow"] .hakkimda-ana-baslik,
+[data-tema="shadow"] .bolum-ana-baslik,
+[data-tema="shadow"] .sayfa-baslik-alani h1,
+[data-tema="shadow"] .modal-kutu h3,
+[data-tema="shadow"] .oyun-baslik,
+[data-tema="shadow"] .panel-ust h1,
+[data-tema="shadow"] .bolum-karti h3,
+[data-tema="shadow"] .inceleme-baslik,
+[data-tema="shadow"] .kategori-etiketi,
+[data-tema="shadow"] .inceleme-yildizlar,
+[data-tema="shadow"] .devamini-oku {
+    color: var(--vurgu);
+}
+
+[data-tema="shadow"] .ust-menu .menu-linkleri a:hover,
+[data-tema="shadow"] .ust-menu .menu-linkleri a.aktif {
+    color: var(--vurgu);
+    text-shadow: 0 0 12px rgba(168, 85, 247, 0.65);
+}
+
+[data-tema="shadow"] .profil-fotografi {
+    border-color: rgba(168, 85, 247, 0.75);
+    box-shadow: 0 0 36px rgba(168, 85, 247, 0.35), 0 0 54px rgba(239, 68, 68, 0.2);
+}
+
+[data-tema="shadow"] .isim-animasyonu {
+    text-shadow: 0 0 22px rgba(168, 85, 247, 0.55), 0 0 42px rgba(239, 68, 68, 0.22);
+}
+
+[data-tema="shadow"] .hakkimda-link,
+[data-tema="shadow"] .projeler-link {
+    border-color: var(--vurgu);
+}
+
+[data-tema="shadow"] .hakkimda-link:hover,
+[data-tema="shadow"] .projeler-link:hover {
+    background-color: var(--vurgu);
+    color: #fff;
+    box-shadow: 0 0 22px rgba(168, 85, 247, 0.55);
+}
+
+[data-tema="shadow"] .iletisim-bilgileri a:hover {
+    color: #c084fc;
+    text-shadow: 0 0 10px rgba(168, 85, 247, 0.55);
+}
+
+[data-tema="shadow"] .hakkimda-bolumu,
+[data-tema="shadow"] .projeler-bolumu,
+[data-tema="shadow"] .iletisim-bolumu {
+    background-color: var(--bg-ikincil);
+}
+
+[data-tema="shadow"] .hakkimda-bolumu::before,
+[data-tema="shadow"] .projeler-bolumu::before {
+    background: radial-gradient(circle, rgba(168, 85, 247, 0.12) 0%, rgba(239, 68, 68, 0.05) 35%, rgba(5, 3, 11, 0) 65%);
+}
+
+[data-tema="shadow"] .uretim-kutusu,
+[data-tema="shadow"] .proje-karti,
+[data-tema="shadow"] .inceleme-kart {
+    background: rgba(16, 10, 28, 0.86);
+    border-color: rgba(168, 85, 247, 0.24);
+}
+
+[data-tema="shadow"] .uretim-kutusu:hover,
+[data-tema="shadow"] .proje-karti:hover,
+[data-tema="shadow"] .inceleme-kart:hover {
+    border-color: rgba(168, 85, 247, 0.62);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.55), 0 0 22px rgba(168, 85, 247, 0.24);
+}
+
+[data-tema="shadow"] .ikon-alani {
+    background: rgba(168, 85, 247, 0.12);
+}
+
+[data-tema="shadow"] .ikon-alani svg,
+[data-tema="shadow"] .proje-ikon svg {
+    stroke: var(--vurgu);
+}
+
+[data-tema="shadow"] .proje-ikon:hover {
+    background-color: var(--vurgu);
+    box-shadow: 0 0 15px rgba(168, 85, 247, 0.5);
+}
+
+[data-tema="shadow"] .proje-ikon:hover svg {
+    stroke: #fff;
+}
+
+[data-tema="shadow"] .proje-durum.durum-tamam,
+[data-tema="shadow"] .gonder-btn,
+[data-tema="shadow"] #giris-yap-btn,
+[data-tema="shadow"] .filtre-btn:hover,
+[data-tema="shadow"] .filtre-btn.aktif,
+[data-tema="shadow"] .sekme-btn.aktif,
+[data-tema="shadow"] .btn-ana {
+    background: var(--vurgu);
+    border-color: var(--vurgu);
+    color: #fff;
+}
+
+[data-tema="shadow"] .proje-durum.durum-tamam {
+    box-shadow: 0 0 12px rgba(168, 85, 247, 0.4);
+}
+
+[data-tema="shadow"] .proje-durum.durum-suruyor {
+    background: rgba(239, 68, 68, 0.12);
+    color: var(--ikincil-vurgu);
+    border-color: rgba(239, 68, 68, 0.45);
+}
+
+[data-tema="shadow"] .proje-etiketler span::before {
+    color: var(--vurgu);
+}
+
+[data-tema="shadow"] .baloncuk-govde:hover {
+    border-color: var(--vurgu);
+    color: #c084fc;
+    box-shadow: 0 0 22px rgba(168, 85, 247, 0.45);
+}
+
+[data-tema="shadow"] .hamburger-btn:hover span,
+[data-tema="shadow"] .hamburger-btn.aktif span:nth-child(1),
+[data-tema="shadow"] .hamburger-btn.aktif span:nth-child(3) {
+    background-color: var(--vurgu);
+}
+
+[data-tema="shadow"] .kisisel-menu {
+    background: rgba(8, 5, 16, 0.97);
+    border-color: rgba(168, 85, 247, 0.34);
+}
+
+[data-tema="shadow"] .kisisel-menu a:hover {
+    color: var(--vurgu);
+    border-left-color: var(--vurgu);
+}
+
+[data-tema="shadow"] .iletisim-formu .form-grup input:focus,
+[data-tema="shadow"] .iletisim-formu .form-grup textarea:focus,
+[data-tema="shadow"] .modal-kutu input:focus {
+    border-color: var(--vurgu);
+    box-shadow: 0 0 12px rgba(168, 85, 247, 0.35);
+}
+
+[data-tema="shadow"] .modal-kutu,
+[data-tema="shadow"] .inceleme-modal-kutu {
+    background: rgba(10, 6, 18, 0.97);
+    border-color: var(--vurgu);
+    box-shadow: 0 0 28px rgba(168, 85, 247, 0.38);
+}
+
+[data-tema="shadow"] .yildiz-izi {
+    background-color: #a855f7;
 }

@@ -156,6 +156,10 @@ Tüm bölümler için `startValid: True`, `pumpkinsReachable: 3/3`, `finishReach
 - İncelemeler detay modalı ve gizli Doki Doki Literature Club (`ddlc`) teması Playwright E2E ile doğrulandı:
   - `incelemeler.html`: `5` kart yüklendi (`Doki Doki Literature Club!` dahil), `overflow_incelemeler=False`, `.devamini-oku` tıklanınca `#inceleme-modal-arkaplan.acik` açıldı.
   - `.ddlc-gizemli-mesaj` tıklanınca `ddlc` kelebeğinin `Ana Sayfa` linkine uçup ekranı kaplayarak `index.html` açılışında `Knife Chief` logosuna konması (`data-tema="ddlc"`, `site_ddlc_acik="1"`, `logo_svg_class="kelebek-svg kelebek-svg-ddlc"`), önceki aktif temanın (`classic`) profil fotoğrafının üst-orta bölgesinde çakışmadan gezinmesi (`ust_orta_visible=True`, `ustOrta.bottom <= profil.top`) ve arka planda `sayori.webp`, `natsuki.webp`, `yuri.webp`, `monika.webp` chibi sprite'larının yüklü olduğu doğrulandı (`overflow=False`, `errors=0`).
+- Sağ alt **The Eminence in Shadow (`shadow`)** kelebeği ve teması Playwright E2E ile doğrulandı:
+  - İlk açılışta `#tema-kelebek-sag-alt-btn` (`data-hedef="shadow"`) `.hero-linkler` ve `.sayfa-yon-oklari` ile çakışmadan güvenli sağ alt alanda görüntülendi.
+  - Tıklandığında `data-tema="shadow"`, `localStorage.site_tema="shadow"`, `logoCls="kelebek-svg kelebek-svg-shadow"`, `sagAltNext="classic"`, `.shadow-replik` (`display: block`), `bg=rgb(8, 5, 16)` ve `incelemeler.html` kalıcılığı doğrulandı.
+  - `site_ddlc_acik="1"` iken 6 temanın (`['shadow', 'ionia', 'ghostface', 'tomb', 'classic', 'ddlc']`) çakışmasız yer değiştirdiği doğrulandı (`overflow=False`, `errors=0`).
 
 
 

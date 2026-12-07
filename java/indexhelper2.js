@@ -299,6 +299,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const kelebekSolBtn = document.getElementById('tema-kelebek-btn');
     const kelebekSagBtn = document.getElementById('tema-kelebek-sag-btn');
     const kelebekSolAltBtn = document.getElementById('tema-kelebek-sol-alt-btn');
+    const kelebekSagAltBtn = document.getElementById('tema-kelebek-sag-alt-btn');
     const kelebekUstOrtaBtn = document.getElementById('tema-kelebek-ust-orta-btn');
     const ilkEkran = document.querySelector('.ilk-ekran');
     const gecisKatmani = document.getElementById('kelebek-gecis-katmani');
@@ -320,6 +321,7 @@ document.addEventListener('DOMContentLoaded', () => {
         ionia: { aria: 'Ionia temasına geç', title: 'Ionia Teması' },
         ghostface: { aria: 'Ghostface temasına geç', title: 'Ghostface Teması' },
         tomb: { aria: 'Tomb Raider temasına geç', title: 'Tomb Raider Teması' },
+        shadow: { aria: 'Eminence in Shadow temasına geç', title: 'Eminence in Shadow Teması' },
         ddlc: { aria: 'Doki Doki temasına geç', title: 'Doki Doki Literature Club Teması' }
     };
 
@@ -332,21 +334,23 @@ document.addEventListener('DOMContentLoaded', () => {
     })();
 
     const TUM_TEMALAR = ddlcAcik
-        ? ['classic', 'ionia', 'ghostface', 'tomb', 'ddlc']
-        : ['classic', 'ionia', 'ghostface', 'tomb'];
+        ? ['classic', 'ionia', 'ghostface', 'tomb', 'shadow', 'ddlc']
+        : ['classic', 'ionia', 'ghostface', 'tomb', 'shadow'];
 
     function varsayilanYanTemalar(tema) {
         if (!ddlcAcik) {
-            if (tema === 'ionia') return { sol: 'classic', sag: 'ghostface', 'sol-alt': 'tomb' };
-            if (tema === 'ghostface') return { sol: 'classic', sag: 'ionia', 'sol-alt': 'tomb' };
-            if (tema === 'tomb') return { sol: 'ionia', sag: 'ghostface', 'sol-alt': 'classic' };
-            return { sol: 'ionia', sag: 'ghostface', 'sol-alt': 'tomb' };
+            if (tema === 'ionia') return { sol: 'classic', sag: 'ghostface', 'sol-alt': 'tomb', 'sag-alt': 'shadow' };
+            if (tema === 'ghostface') return { sol: 'classic', sag: 'ionia', 'sol-alt': 'tomb', 'sag-alt': 'shadow' };
+            if (tema === 'tomb') return { sol: 'ionia', sag: 'ghostface', 'sol-alt': 'classic', 'sag-alt': 'shadow' };
+            if (tema === 'shadow') return { sol: 'ionia', sag: 'ghostface', 'sol-alt': 'tomb', 'sag-alt': 'classic' };
+            return { sol: 'ionia', sag: 'ghostface', 'sol-alt': 'tomb', 'sag-alt': 'shadow' };
         }
-        if (tema === 'ddlc') return { sol: 'ionia', sag: 'ghostface', 'sol-alt': 'tomb', 'ust-orta': 'classic' };
-        if (tema === 'ionia') return { sol: 'classic', sag: 'ghostface', 'sol-alt': 'tomb', 'ust-orta': 'ddlc' };
-        if (tema === 'ghostface') return { sol: 'classic', sag: 'ionia', 'sol-alt': 'tomb', 'ust-orta': 'ddlc' };
-        if (tema === 'tomb') return { sol: 'ionia', sag: 'ghostface', 'sol-alt': 'classic', 'ust-orta': 'ddlc' };
-        return { sol: 'ionia', sag: 'ghostface', 'sol-alt': 'tomb', 'ust-orta': 'ddlc' };
+        if (tema === 'ddlc') return { sol: 'ionia', sag: 'ghostface', 'sol-alt': 'tomb', 'sag-alt': 'shadow', 'ust-orta': 'classic' };
+        if (tema === 'ionia') return { sol: 'classic', sag: 'ghostface', 'sol-alt': 'tomb', 'sag-alt': 'shadow', 'ust-orta': 'ddlc' };
+        if (tema === 'ghostface') return { sol: 'classic', sag: 'ionia', 'sol-alt': 'tomb', 'sag-alt': 'shadow', 'ust-orta': 'ddlc' };
+        if (tema === 'tomb') return { sol: 'ionia', sag: 'ghostface', 'sol-alt': 'classic', 'sag-alt': 'shadow', 'ust-orta': 'ddlc' };
+        if (tema === 'shadow') return { sol: 'ionia', sag: 'ghostface', 'sol-alt': 'tomb', 'sag-alt': 'classic', 'ust-orta': 'ddlc' };
+        return { sol: 'ionia', sag: 'ghostface', 'sol-alt': 'tomb', 'sag-alt': 'shadow', 'ust-orta': 'ddlc' };
     }
 
     function baslangicKonumlariniYukle(tema) {
@@ -355,24 +359,24 @@ document.addEventListener('DOMContentLoaded', () => {
             const kayitSol = localStorage.getItem('site_tema_sol');
             const kayitSag = localStorage.getItem('site_tema_sag');
             const kayitSolAlt = localStorage.getItem('site_tema_sol_alt');
+            const kayitSagAlt = localStorage.getItem('site_tema_sag_alt');
             const kayitUstOrta = localStorage.getItem('site_tema_ust_orta');
             if (ddlcAcik) {
-                const liste5 = [tema, kayitSol, kayitSag, kayitSolAlt, kayitUstOrta];
-                const benzersiz5 = new Set(liste5);
-                if (benzersiz5.size === 5 && TUM_TEMALAR.every((t) => benzersiz5.has(t))) {
-                    return { sol: kayitSol, sag: kayitSag, 'sol-alt': kayitSolAlt, 'ust-orta': kayitUstOrta };
+                const liste6 = [tema, kayitSol, kayitSag, kayitSolAlt, kayitSagAlt, kayitUstOrta];
+                const benzersiz6 = new Set(liste6);
+                if (benzersiz6.size === 6 && TUM_TEMALAR.every((t) => benzersiz6.has(t))) {
+                    return { sol: kayitSol, sag: kayitSag, 'sol-alt': kayitSolAlt, 'sag-alt': kayitSagAlt, 'ust-orta': kayitUstOrta };
                 }
                 if (kayitUstOrta && TUM_TEMALAR.includes(kayitUstOrta) && kayitUstOrta !== tema) {
                     const kalan = TUM_TEMALAR.filter((t) => t !== tema && t !== kayitUstOrta);
-                    return { sol: kalan[0], sag: kalan[1], 'sol-alt': kalan[2], 'ust-orta': kayitUstOrta };
+                    return { sol: kalan[0], sag: kalan[1], 'sol-alt': kalan[2], 'sag-alt': kalan[3], 'ust-orta': kayitUstOrta };
                 }
             } else {
-                const liste = [tema, kayitSol, kayitSag, kayitSolAlt];
-                const benzersiz = new Set(liste);
-                const gecerli =
-                    benzersiz.size === 4 &&
-                    TUM_TEMALAR.every((t) => benzersiz.has(t));
-                if (gecerli) return { sol: kayitSol, sag: kayitSag, 'sol-alt': kayitSolAlt };
+                const liste5 = [tema, kayitSol, kayitSag, kayitSolAlt, kayitSagAlt];
+                const benzersiz5 = new Set(liste5);
+                if (benzersiz5.size === 5 && TUM_TEMALAR.every((t) => benzersiz5.has(t))) {
+                    return { sol: kayitSol, sag: kayitSag, 'sol-alt': kayitSolAlt, 'sag-alt': kayitSagAlt };
+                }
             }
         } catch {}
         return varsayilan;
@@ -385,6 +389,7 @@ document.addEventListener('DOMContentLoaded', () => {
             localStorage.setItem('site_tema_sol', yanTemalar.sol);
             localStorage.setItem('site_tema_sag', yanTemalar.sag);
             localStorage.setItem('site_tema_sol_alt', yanTemalar['sol-alt']);
+            localStorage.setItem('site_tema_sag_alt', yanTemalar['sag-alt']);
             if (ddlcAcik && yanTemalar['ust-orta']) {
                 localStorage.setItem('site_tema_ust_orta', yanTemalar['ust-orta']);
             }
@@ -406,6 +411,7 @@ document.addEventListener('DOMContentLoaded', () => {
         kelebekGorseliniAyarla(kelebekSolBtn, yanTemalar.sol, 'roam-sol');
         kelebekGorseliniAyarla(kelebekSagBtn, yanTemalar.sag, 'roam-sag');
         kelebekGorseliniAyarla(kelebekSolAltBtn, yanTemalar['sol-alt'], 'roam-sol-alt');
+        kelebekGorseliniAyarla(kelebekSagAltBtn, yanTemalar['sag-alt'], 'roam-sag-alt');
         if (kelebekUstOrtaBtn) {
             if (ddlcAcik && yanTemalar['ust-orta']) {
                 kelebekUstOrtaBtn.style.display = '';
@@ -453,6 +459,20 @@ document.addEventListener('DOMContentLoaded', () => {
             return { minX, maxX, minY: altMinY, maxY: altMaxY };
         }
 
+        if (taraf === 'sag-alt') {
+            const kelebekGenislik = mobil ? 64 : 84;
+            const heroLinkEl = document.querySelector('.hero-linkler');
+            const heroLinkRect = heroLinkEl ? heroLinkEl.getBoundingClientRect() : null;
+            const linkSagSinir = (!mobil && heroLinkRect && heroLinkRect.right < alan.right - 120)
+                ? (heroLinkRect.right - alan.left + 24)
+                : alan.width * (mobil ? 0.64 : 0.62);
+            const maxX = Math.max(alan.width * 0.68, alan.width - kelebekGenislik - (mobil ? 74 : 112));
+            const minX = Math.min(maxX - 36, Math.max(alan.width * (mobil ? 0.62 : 0.60), linkSagSinir));
+            const altMinY = mobil ? Math.max(alan.height * 0.64, 360) : Math.max(alan.height * 0.56, 320);
+            const altMaxY = Math.max(altMinY + 36, alan.height - (mobil ? 108 : 132));
+            return { minX, maxX, minY: altMinY, maxY: altMaxY };
+        }
+
         if (taraf === 'ust-orta') {
             const kelebekGenislik = mobil ? 64 : 84;
             const solMax = profilRect ? (profilRect.left - alan.left - 8) : alan.width * 0.36;
@@ -474,7 +494,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function temaUygula(yeniTema) {
         aktifTema = yeniTema;
-        if (yeniTema === 'ionia' || yeniTema === 'ghostface' || yeniTema === 'tomb' || yeniTema === 'ddlc') {
+        if (yeniTema === 'ionia' || yeniTema === 'ghostface' || yeniTema === 'tomb' || yeniTema === 'ddlc' || yeniTema === 'shadow') {
             document.documentElement.setAttribute('data-tema', yeniTema);
         } else {
             document.documentElement.removeAttribute('data-tema');
@@ -491,31 +511,32 @@ document.addEventListener('DOMContentLoaded', () => {
         let fareUzerinde = false;
         let sinir = guvenliAlanHesapla(taraf);
         const alanGenislik = ilkEkran.getBoundingClientRect().width || window.innerWidth;
+        const sagTaraf = taraf === 'sag' || taraf === 'sag-alt';
         let p0 = {
-            x: taraf === 'sag' ? alanGenislik + 28 : (taraf === 'ust-orta' ? (sinir.minX + sinir.maxX) * 0.5 : -92),
-            y: taraf === 'sol-alt'
+            x: sagTaraf ? alanGenislik + 28 : (taraf === 'ust-orta' ? (sinir.minX + sinir.maxX) * 0.5 : -92),
+            y: (taraf === 'sol-alt' || taraf === 'sag-alt')
                 ? sinir.maxY + 18
                 : (taraf === 'ust-orta' ? -70 : sinir.minY + (taraf === 'sag' ? 24 : 14))
         };
         let p2 = {
-            x: taraf === 'sag' ? sinir.maxX - 18 : (taraf === 'ust-orta' ? (sinir.minX + sinir.maxX) * 0.5 : sinir.minX + 18),
-            y: taraf === 'sol-alt'
+            x: sagTaraf ? sinir.maxX - 18 : (taraf === 'ust-orta' ? (sinir.minX + sinir.maxX) * 0.5 : sinir.minX + 18),
+            y: (taraf === 'sol-alt' || taraf === 'sag-alt')
                 ? (sinir.minY + sinir.maxY) * 0.5
                 : (taraf === 'ust-orta' ? (sinir.minY + sinir.maxY) * 0.5 : sinir.minY + (taraf === 'sag' ? 28 : 18))
         };
         let p1 = {
             x: (p0.x + p2.x) * 0.5,
-            y: taraf === 'sol-alt'
+            y: (taraf === 'sol-alt' || taraf === 'sag-alt')
                 ? sinir.maxY - 12
                 : (taraf === 'ust-orta' ? sinir.minY : Math.max(24, sinir.minY - 26))
         };
         let segmentIlerleme = 0;
-        let segmentSuresi = taraf === 'sag' ? 2600 : (taraf === 'sol-alt' ? 2800 : (taraf === 'ust-orta' ? 2400 : 2300));
-        let ucusFaz = taraf === 'sag' ? 2.4 : (taraf === 'sol-alt' ? 4.1 : (taraf === 'ust-orta' ? 1.3 : 0));
+        let segmentSuresi = taraf === 'sag' ? 2600 : (taraf === 'sol-alt' ? 2800 : (taraf === 'sag-alt' ? 2700 : (taraf === 'ust-orta' ? 2400 : 2300)));
+        let ucusFaz = taraf === 'sag' ? 2.4 : (taraf === 'sol-alt' ? 4.1 : (taraf === 'sag-alt' ? 5.2 : (taraf === 'ust-orta' ? 1.3 : 0)));
         let sonKareZamani = performance.now();
         let mevcutX = p0.x;
         let mevcutY = p0.y;
-        let mevcutAci = taraf === 'sag' ? -18 : (taraf === 'ust-orta' ? 6 : 18);
+        let mevcutAci = sagTaraf ? -18 : (taraf === 'ust-orta' ? 6 : 18);
         btn.style.transform = `translate3d(${mevcutX.toFixed(1)}px, ${mevcutY.toFixed(1)}px, 0) rotate(${mevcutAci.toFixed(1)}deg)`;
 
         function yeniHedefSec(mevcutNokta) {
@@ -601,6 +622,7 @@ document.addEventListener('DOMContentLoaded', () => {
             kelebekSolBtn.style.pointerEvents = 'none';
             if (kelebekSagBtn) kelebekSagBtn.style.pointerEvents = 'none';
             if (kelebekSolAltBtn) kelebekSolAltBtn.style.pointerEvents = 'none';
+            if (kelebekSagAltBtn) kelebekSagAltBtn.style.pointerEvents = 'none';
             if (kelebekUstOrtaBtn) kelebekUstOrtaBtn.style.pointerEvents = 'none';
 
             if (temaApi) {
@@ -613,6 +635,7 @@ document.addEventListener('DOMContentLoaded', () => {
             gecisPerde.classList.toggle('classic-perde', hedefTema === 'classic');
             gecisPerde.classList.toggle('ghostface-perde', hedefTema === 'ghostface');
             gecisPerde.classList.toggle('tomb-perde', hedefTema === 'tomb');
+            gecisPerde.classList.toggle('shadow-perde', hedefTema === 'shadow');
             gecisPerde.classList.toggle('ddlc-perde', hedefTema === 'ddlc');
             if (bicakKesik) {
                 bicakKesik.classList.remove('aktif');
@@ -757,11 +780,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
                     const idEk = taraf === 'sag'
                         ? 'roam-sag'
-                        : (taraf === 'sol-alt' ? 'roam-sol-alt' : (taraf === 'ust-orta' ? 'roam-ust-orta' : 'roam-sol'));
+                        : (taraf === 'sol-alt' ? 'roam-sol-alt' : (taraf === 'sag-alt' ? 'roam-sag-alt' : (taraf === 'ust-orta' ? 'roam-ust-orta' : 'roam-sol')));
                     kelebekGorseliniAyarla(btn, eskiAktifTema, idEk);
                     mevcutX = varisX;
                     mevcutY = varisY;
-                    mevcutAci = taraf === 'sag' ? 10 : -10;
+                    mevcutAci = sagTaraf ? 10 : -10;
                     p0 = { x: mevcutX, y: mevcutY };
                     sonKareZamani = performance.now();
                     yeniHedefSec(p0);
@@ -771,6 +794,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     kelebekSolBtn.style.pointerEvents = 'auto';
                     if (kelebekSagBtn) kelebekSagBtn.style.pointerEvents = 'auto';
                     if (kelebekSolAltBtn) kelebekSolAltBtn.style.pointerEvents = 'auto';
+                    if (kelebekSagAltBtn) kelebekSagAltBtn.style.pointerEvents = 'auto';
                     if (kelebekUstOrtaBtn) kelebekUstOrtaBtn.style.pointerEvents = 'auto';
                     aktifGecisTarafi = null;
                     gecisDevamEdiyor = false;
@@ -788,6 +812,7 @@ document.addEventListener('DOMContentLoaded', () => {
     kelebekDenetleyiciOlustur(kelebekSolBtn, 'sol');
     kelebekDenetleyiciOlustur(kelebekSagBtn, 'sag');
     kelebekDenetleyiciOlustur(kelebekSolAltBtn, 'sol-alt');
+    kelebekDenetleyiciOlustur(kelebekSagAltBtn, 'sag-alt');
     if (ddlcAcik && kelebekUstOrtaBtn) {
         kelebekDenetleyiciOlustur(kelebekUstOrtaBtn, 'ust-orta');
     }
@@ -814,6 +839,7 @@ document.addEventListener('DOMContentLoaded', () => {
         kelebekSolBtn.style.pointerEvents = 'none';
         if (kelebekSagBtn) kelebekSagBtn.style.pointerEvents = 'none';
         if (kelebekSolAltBtn) kelebekSolAltBtn.style.pointerEvents = 'none';
+        if (kelebekSagAltBtn) kelebekSagAltBtn.style.pointerEvents = 'none';
 
         temaApi.logoKelebegiGuncelle('ddlc', false);
         gecisSarici.innerHTML = temaApi.kelebekSvgOlustur('ddlc', 'gecis');
@@ -821,7 +847,7 @@ document.addEventListener('DOMContentLoaded', () => {
             gecisCikanSarici.innerHTML = temaApi.kelebekSvgOlustur(ustOrtaTema, 'cikan');
             gecisCikanSarici.style.opacity = '0';
         }
-        gecisPerde.classList.remove('classic-perde', 'ghostface-perde', 'tomb-perde');
+        gecisPerde.classList.remove('classic-perde', 'ghostface-perde', 'tomb-perde', 'shadow-perde');
         gecisPerde.classList.add('ddlc-perde');
         gecisPerde.style.opacity = '1';
         gecisKatmani.classList.add('aktif');
@@ -895,6 +921,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 kelebekSolBtn.style.pointerEvents = 'auto';
                 if (kelebekSagBtn) kelebekSagBtn.style.pointerEvents = 'auto';
                 if (kelebekSolAltBtn) kelebekSolAltBtn.style.pointerEvents = 'auto';
+                if (kelebekSagAltBtn) kelebekSagAltBtn.style.pointerEvents = 'auto';
                 aktifGecisTarafi = null;
                 gecisDevamEdiyor = false;
             }

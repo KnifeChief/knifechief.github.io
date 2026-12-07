@@ -130,6 +130,37 @@ function kelebekSvgOlustur(tema, idOnEk = 'ana') {
             <path d="M58.5 34 C55 23, 49 20, 45 22 M61.5 34 C65 23, 71 20, 75 22" stroke="#fbcfe8" stroke-width="1.6" stroke-linecap="round"/>
         </svg>`;
     }
+    if (tema === 'shadow') {
+        return `
+        <svg class="kelebek-svg kelebek-svg-shadow" viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="shadow-sol-${idOnEk}" x1="0" y1="0" x2="60" y2="90" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#c084fc"/>
+                    <stop offset="50%" stop-color="#6b21a8"/>
+                    <stop offset="100%" stop-color="#090612"/>
+                </linearGradient>
+                <linearGradient id="shadow-sag-${idOnEk}" x1="120" y1="0" x2="60" y2="90" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#c084fc"/>
+                    <stop offset="50%" stop-color="#6b21a8"/>
+                    <stop offset="100%" stop-color="#090612"/>
+                </linearGradient>
+            </defs>
+            <g class="kelebek-kanat-sol">
+                <path d="M58 46 C44 13, 11 11, 10 34 C8 51, 27 57, 46 54 C30 59, 18 73, 28 85 C38 95, 54 78, 58 60 Z" fill="url(#shadow-sol-${idOnEk})" fill-opacity="0.96" stroke="#a855f7" stroke-width="1.5"/>
+                <circle cx="30" cy="34" r="4.2" fill="#ef4444" fill-opacity="0.92"/>
+                <path d="M33 66 C38 64, 41 69, 37 76 C34 78, 30 72, 33 66 Z" fill="#c084fc" fill-opacity="0.88"/>
+            </g>
+            <g class="kelebek-kanat-sag">
+                <path d="M62 46 C76 13, 109 11, 110 34 C112 51, 93 57, 74 54 C90 59, 102 73, 92 85 C82 95, 66 78, 62 60 Z" fill="url(#shadow-sag-${idOnEk})" fill-opacity="0.96" stroke="#a855f7" stroke-width="1.5"/>
+                <circle cx="90" cy="34" r="4.2" fill="#ef4444" fill-opacity="0.92"/>
+                <path d="M87 66 C82 64, 79 69, 83 76 C86 78, 90 72, 87 66 Z" fill="#c084fc" fill-opacity="0.88"/>
+            </g>
+            <!-- Shadow Garden Kılıç & Hilal Gövde -->
+            <path d="M60 27 L64.5 43 L60 72 L55.5 43 Z" fill="#090612" stroke="#c084fc" stroke-width="1.3"/>
+            <circle cx="60" cy="43" r="2.8" fill="#ef4444"/>
+            <path d="M58.5 29 C55 20, 49 17, 45 19 M61.5 29 C65 20, 71 17, 75 19" stroke="#a855f7" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>`;
+    }
     return `
         <svg class="kelebek-svg" viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
@@ -162,7 +193,7 @@ function kelebekSvgOlustur(tema, idOnEk = 'ana') {
 function aktifTemaGetir() {
     try {
         const kayitli = localStorage.getItem('site_tema');
-        if (kayitli === 'ionia' || kayitli === 'ghostface' || kayitli === 'tomb' || kayitli === 'ddlc') return kayitli;
+        if (kayitli === 'ionia' || kayitli === 'ghostface' || kayitli === 'tomb' || kayitli === 'ddlc' || kayitli === 'shadow') return kayitli;
         return 'classic';
     } catch {
         return 'classic';
