@@ -145,6 +145,7 @@ Tüm bölümler için `startValid: True`, `pumpkinsReachable: 3/3`, `finishReach
   - `Knife Chief` arkasından çıkan kelebeğin daha yavaş süzülmesi (`cikanKalkisSure=1480ms`) doğrulandı (`t1650: katmanAktif=True, cikanOpacity=1, logoOpacity>0`, `done: ionia/classic/ghostface`, `errors=0`).
   - Sağ alt oklar için orta hızlı `rAF` yumuşak kaydırma ve seri tıklama koruması doğrulandı (`mid_down=206`, `end_down=800`, `after_spam_down=2418`, `after_spam_up=0`, `errors=0`).
   - Ghostface 4. madde (sinematik vinyet, VHS tarama greni ve *"What's your favorite scary movie?"* alt metni) doğrulandı (`classic: replik=none, after=none`; `ghostface: replik=flex, afterBg=True, overflow=False, errors=0`).
+  - Ghostface alt metni `PROJELER` / `HAKKIMDA` butonlarının hemen üstüne taşındı ve doğrulandı (`nameBottom=556`, `repTop=560`, `repBottom=578`, `linkTop=600`, `overflow=False`, `errors=0`).
 
 
 
