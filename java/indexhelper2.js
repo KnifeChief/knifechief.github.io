@@ -293,139 +293,85 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // ==========================================
-// KELEBEK TEMA GEÇİŞİ & ASİMETRİK UÇUŞ
+// KELEBEK TEMA GEÇİŞİ & ASİMETRİK UÇUŞ (SOL ÜST + SAĞ ÜST)
 // ==========================================
 document.addEventListener('DOMContentLoaded', () => {
-    const kelebekBtn = document.getElementById('tema-kelebek-btn');
+    const kelebekSolBtn = document.getElementById('tema-kelebek-btn');
+    const kelebekSagBtn = document.getElementById('tema-kelebek-sag-btn');
     const ilkEkran = document.querySelector('.ilk-ekran');
     const gecisKatmani = document.getElementById('kelebek-gecis-katmani');
     const gecisPerde = document.getElementById('kelebek-gecis-perde');
+    const bicakKesik = document.getElementById('kelebek-bicak-kesik');
     const gecisSarici = document.getElementById('gecis-kelebek-sarici');
 
-    if (!kelebekBtn || !ilkEkran || !gecisKatmani || !gecisPerde || !gecisSarici) return;
+    if (!kelebekSolBtn || !ilkEkran || !gecisKatmani || !gecisPerde || !gecisSarici) return;
 
     const temaApi = window.knifeChiefTema;
     let aktifTema = temaApi ? temaApi.aktifTemaGetir() : 'classic';
     let gecisDevamEdiyor = false;
-    let fareUzerinde = false;
 
-    function karsiTema(tema) {
-        return tema === 'ionia' ? 'classic' : 'ionia';
+    const TEMA_ETIKETLER = {
+        classic: { aria: 'Classic temaya geç', title: 'Classic Teması' },
+        ionia: { aria: 'Ionia temasına geç', title: 'Ionia Teması' },
+        ghostface: { aria: 'Ghostface temasına geç', title: 'Ghostface Teması' }
+    };
+
+    function hedefTemalariGetir(tema) {
+        if (tema === 'ionia') return { sol: 'classic', sag: 'ghostface' };
+        if (tema === 'ghostface') return { sol: 'classic', sag: 'ionia' };
+        return { sol: 'ionia', sag: 'ghostface' };
     }
 
-    function kelebekGorseliniAyarla(hedefTema) {
-        kelebekBtn.setAttribute('data-hedef', hedefTema);
-        kelebekBtn.setAttribute('aria-label', hedefTema === 'ionia' ? 'Ionia temasına geç' : 'Classic temaya geç');
-        kelebekBtn.title = hedefTema === 'ionia' ? 'Ionia Teması' : 'Classic Teması';
+    function kelebekGorseliniAyarla(btn, hedefTema, idOnEk) {
+        if (!btn) return;
+        const etiket = TEMA_ETIKETLER[hedefTema] || TEMA_ETIKETLER.classic;
+        btn.setAttribute('data-hedef', hedefTema);
+        btn.setAttribute('aria-label', etiket.aria);
+        btn.title = etiket.title;
         if (temaApi) {
-            kelebekBtn.innerHTML = temaApi.kelebekSvgOlustur(hedefTema, 'roam');
+            btn.innerHTML = temaApi.kelebekSvgOlustur(hedefTema, idOnEk);
         }
     }
 
-    kelebekGorseliniAyarla(karsiTema(aktifTema));
-
-    // Sol üst ile profil fotoğrafı çevresi arasında asimetrik uçuş sınırları
-    function guvenliAlanHesapla() {
-        const alan = ilkEkran.getBoundingClientRect();
-        const profilEl = document.querySelector('.profil-fotografi');
-        const profilRect = profilEl ? profilEl.getBoundingClientRect() : null;
-        const mobil = alan.width <= 768;
-        const minX = Math.max(14, alan.width * 0.05);
-        const profilSinirX = profilRect ? (profilRect.left - alan.left - (mobil ? 64 : 88)) : alan.width * 0.36;
-        const maxX = Math.max(minX + 50, Math.min(alan.width * (mobil ? 0.34 : 0.38), profilSinirX));
-        const minY = mobil ? Math.max(106, alan.height * 0.14) : Math.max(82, alan.height * 0.14);
-        const maxY = mobil ? Math.max(minY + 45, alan.height * 0.31) : Math.max(minY + 90, alan.height * 0.42);
-        return { minX, maxX, minY, maxY };
+    function tumKelebekleriGuncelle(tema) {
+        const hedefler = hedefTemalariGetir(tema);
+        kelebekGorseliniAyarla(kelebekSolBtn, hedefler.sol, 'roam-sol');
+        kelebekGorseliniAyarla(kelebekSagBtn, hedefler.sag, 'roam-sag');
     }
 
-    let sinir = guvenliAlanHesapla();
-    let p0 = { x: sinir.minX + 18, y: sinir.minY + 12 };
-    let p1 = { x: (sinir.minX + sinir.maxX) * 0.55, y: sinir.minY + 4 };
-    let p2 = { x: sinir.maxX * 0.85, y: sinir.maxY * 0.78 };
-    let segmentIlerleme = 0;
-    let segmentSuresi = 7400;
-    let ucusFaz = 0;
-    let sonKareZamani = performance.now();
-    let mevcutX = p0.x;
-    let mevcutY = p0.y;
-    let mevcutAci = 12;
-
-    function yeniHedefSec(mevcutNokta) {
-        sinir = guvenliAlanHesapla();
-        // Kimi zaman sol üste, kimi zaman profil fotoğrafına yakın köşeye asimetrik nokta seç
-        const hedefX = sinir.minX + Math.random() * (sinir.maxX - sinir.minX);
-        const hedefY = sinir.minY + Math.random() * (sinir.maxY - sinir.minY);
-        const sapmaX = (Math.random() - 0.35) * 90;
-        const sapmaY = (Math.random() - 0.65) * 75;
-
-        p0 = { x: mevcutNokta.x, y: mevcutNokta.y };
-        p2 = { x: hedefX, y: hedefY };
-        p1 = {
-            x: Math.max(sinir.minX - 10, Math.min(sinir.maxX + 10, (p0.x + p2.x) * 0.5 + sapmaX)),
-            y: Math.max(sinir.minY - 10, Math.min(sinir.maxY + 10, (p0.y + p2.y) * 0.5 + sapmaY))
-        };
-        segmentIlerleme = 0;
-        // Önceki hızın yarısı için süre 2 katına çıkarıldı
-        segmentSuresi = 5600 + Math.random() * 4534;
-    }
+    tumKelebekleriGuncelle(aktifTema);
 
     function kuadratikBezier(a, b, c, t) {
         const u = 1 - t;
         return u * u * a + 2 * u * t * b + t * t * c;
     }
 
-    function ucusDongusu(simdi) {
-        const dt = Math.min(50, Math.max(0, simdi - sonKareZamani));
-        sonKareZamani = simdi;
+    function guvenliAlanHesapla(taraf) {
+        const alan = ilkEkran.getBoundingClientRect();
+        const profilEl = document.querySelector('.profil-fotografi');
+        const profilRect = profilEl ? profilEl.getBoundingClientRect() : null;
+        const mobil = alan.width <= 768;
+        const minY = mobil ? Math.max(106, alan.height * 0.14) : Math.max(82, alan.height * 0.14);
+        const maxY = mobil ? Math.max(minY + 45, alan.height * 0.31) : Math.max(minY + 90, alan.height * 0.42);
 
-        if (!gecisDevamEdiyor) {
-            const hizCarpani = fareUzerinde ? 0.35 : 1;
-            segmentIlerleme += dt * hizCarpani;
-            ucusFaz += dt * hizCarpani * 0.0009; // 0.0018'in yarısı
-
-            const t = Math.min(1, segmentIlerleme / segmentSuresi);
-
-            // Doğal asimetrik hızlanma/yavaşlama
-            const ease = t < 0.5
-                ? 2 * t * t
-                : 1 - Math.pow(-2 * t + 2, 2) / 2;
-
-            const bazX = kuadratikBezier(p0.x, p1.x, p2.x, ease);
-            const bazY = kuadratikBezier(p0.y, p1.y, p2.y, ease);
-
-            // Çoklu frekansta asimetrik kelebek süzülme salınımı
-            const s = ucusFaz;
-            const salinimX = Math.sin(s) * 9 + Math.sin(s * 2.3 + 1.1) * 4;
-            const salinimY = Math.cos(s * 1.4 + 0.6) * 11 + Math.sin(s * 3.1) * 4;
-
-            const yeniX = bazX + salinimX;
-            const yeniY = bazY + salinimY;
-
-            const dx = yeniX - mevcutX;
-            const hedefAci = Math.max(-28, Math.min(28, dx * 4.5 + Math.sin(s * 1.9) * 8));
-            mevcutAci += (hedefAci - mevcutAci) * 0.12;
-
-            mevcutX = yeniX;
-            mevcutY = yeniY;
-
-            kelebekBtn.style.transform = `translate3d(${mevcutX.toFixed(1)}px, ${mevcutY.toFixed(1)}px, 0) rotate(${mevcutAci.toFixed(1)}deg)`;
-
-            if (t >= 1) {
-                yeniHedefSec({ x: bazX, y: bazY });
-            }
+        if (taraf === 'sag') {
+            const kelebekGenislik = mobil ? 64 : 84;
+            const maxX = Math.max(alan.width * 0.65, alan.width - kelebekGenislik - Math.max(14, alan.width * 0.05));
+            const profilSagSinir = profilRect ? (profilRect.right - alan.left + (mobil ? 14 : 26)) : alan.width * 0.64;
+            const minX = Math.min(maxX - 45, Math.max(alan.width * (mobil ? 0.62 : 0.60), profilSagSinir));
+            return { minX, maxX, minY, maxY };
         }
-        requestAnimationFrame(ucusDongusu);
-    }
 
-    kelebekBtn.addEventListener('mouseenter', () => { fareUzerinde = true; });
-    kelebekBtn.addEventListener('mouseleave', () => { fareUzerinde = false; });
-    window.addEventListener('resize', () => { sinir = guvenliAlanHesapla(); });
-    requestAnimationFrame(ucusDongusu);
+        const minX = Math.max(14, alan.width * 0.05);
+        const profilSinirX = profilRect ? (profilRect.left - alan.left - (mobil ? 64 : 88)) : alan.width * 0.36;
+        const maxX = Math.max(minX + 50, Math.min(alan.width * (mobil ? 0.34 : 0.38), profilSinirX));
+        return { minX, maxX, minY, maxY };
+    }
 
     function temaUygula(yeniTema) {
         aktifTema = yeniTema;
-        if (yeniTema === 'ionia') {
-            document.documentElement.setAttribute('data-tema', 'ionia');
+        if (yeniTema === 'ionia' || yeniTema === 'ghostface') {
+            document.documentElement.setAttribute('data-tema', yeniTema);
         } else {
             document.documentElement.removeAttribute('data-tema');
         }
@@ -434,116 +380,279 @@ document.addEventListener('DOMContentLoaded', () => {
         } catch {}
     }
 
-    kelebekBtn.addEventListener('click', () => {
-        if (gecisDevamEdiyor) return;
-        gecisDevamEdiyor = true;
+    function kelebekDenetleyiciOlustur(btn, taraf) {
+        if (!btn) return null;
 
-        const hedefTema = karsiTema(aktifTema);
-        const baslangicRect = kelebekBtn.getBoundingClientRect();
-        const basX = baslangicRect.left + baslangicRect.width / 2 - 34;
-        const basY = baslangicRect.top + baslangicRect.height / 2 - 29;
-        const merkezX = window.innerWidth / 2 - 34;
-        const merkezY = window.innerHeight / 2 - 29;
-
-        kelebekBtn.style.opacity = '0';
-        kelebekBtn.style.pointerEvents = 'none';
-
-        if (temaApi) {
-            gecisSarici.innerHTML = temaApi.kelebekSvgOlustur(hedefTema, 'gecis');
-        }
-        gecisPerde.classList.toggle('classic-perde', hedefTema === 'classic');
-        gecisPerde.style.opacity = '0';
-        gecisKatmani.classList.add('aktif');
-
-        const yaklasmaSure = 560;
-        const kalkisSure = 880;
-        const baslangicZamani = performance.now();
-        let temaDegisti = false;
-
-        // Merkezden logoya asimetrik kavis için kontrol noktaları
-        const yaklasmaKontrol = {
-            x: (basX + merkezX) * 0.5 - 80,
-            y: (basY + merkezY) * 0.5 + 45
+        let fareUzerinde = false;
+        let sinir = guvenliAlanHesapla(taraf);
+        let p0 = {
+            x: taraf === 'sag' ? sinir.maxX - 18 : sinir.minX + 18,
+            y: sinir.minY + (taraf === 'sag' ? 22 : 12)
         };
+        let p1 = { x: (sinir.minX + sinir.maxX) * 0.55, y: sinir.minY + 4 };
+        let p2 = {
+            x: taraf === 'sag' ? sinir.minX + 16 : sinir.maxX * 0.85,
+            y: sinir.maxY * 0.78
+        };
+        let segmentIlerleme = 0;
+        let segmentSuresi = taraf === 'sag' ? 7900 : 7400;
+        let ucusFaz = taraf === 'sag' ? 2.4 : 0;
+        let sonKareZamani = performance.now();
+        let mevcutX = p0.x;
+        let mevcutY = p0.y;
+        let mevcutAci = taraf === 'sag' ? -12 : 12;
 
-        function gecisAnimasyonu(simdi) {
-            const gecen = simdi - baslangicZamani;
+        function yeniHedefSec(mevcutNokta) {
+            sinir = guvenliAlanHesapla(taraf);
+            const hedefX = sinir.minX + Math.random() * (sinir.maxX - sinir.minX);
+            const hedefY = sinir.minY + Math.random() * (sinir.maxY - sinir.minY);
+            const sapmaX = (Math.random() - (taraf === 'sag' ? 0.65 : 0.35)) * 90;
+            const sapmaY = (Math.random() - 0.65) * 75;
 
-            if (gecen < yaklasmaSure) {
-                const p = gecen / yaklasmaSure;
-                const ease = p * p * (3 - 2 * p);
-                const x = kuadratikBezier(basX, yaklasmaKontrol.x, merkezX, ease);
-                const y = kuadratikBezier(basY, yaklasmaKontrol.y, merkezY, ease);
-                const olcek = 1 + Math.pow(ease, 1.7) * 24;
-                const aci = (1 - ease) * mevcutAci + Math.sin(p * Math.PI * 2) * 10;
-
-                gecisSarici.style.opacity = '1';
-                gecisSarici.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${olcek.toFixed(2)}) rotate(${aci.toFixed(1)}deg)`;
-                gecisPerde.style.opacity = Math.min(1, Math.max(0, (p - 0.35) / 0.55)).toFixed(3);
-
-                requestAnimationFrame(gecisAnimasyonu);
-                return;
-            }
-
-            if (!temaDegisti) {
-                temaDegisti = true;
-                temaUygula(hedefTema);
-                if (temaApi) {
-                    temaApi.logoKelebegiGuncelle(hedefTema, false);
-                }
-            }
-
-            const kalkisP = Math.min(1, (gecen - yaklasmaSure) / kalkisSure);
-            const easeKalkis = 1 - Math.pow(1 - kalkisP, 3);
-
-            const logoEl = document.getElementById('knifechief-logo');
-            const logoRect = logoEl ? logoEl.getBoundingClientRect() : { left: 70, top: 24, width: 120, height: 32 };
-            const hedefLogoX = logoRect.left + logoRect.width / 2 - 34;
-            const hedefLogoY = logoRect.top + logoRect.height / 2 - 29;
-
-            // Doğal asimetrik kelebek kalkış & konma yayı
-            const kavis1 = {
-                x: merkezX + window.innerWidth * 0.14,
-                y: merkezY - window.innerHeight * 0.18
+            p0 = { x: mevcutNokta.x, y: mevcutNokta.y };
+            p2 = { x: hedefX, y: hedefY };
+            p1 = {
+                x: Math.max(sinir.minX - 10, Math.min(sinir.maxX + 10, (p0.x + p2.x) * 0.5 + sapmaX)),
+                y: Math.max(sinir.minY - 10, Math.min(sinir.maxY + 10, (p0.y + p2.y) * 0.5 + sapmaY))
             };
-            const baseX = kuadratikBezier(merkezX, kavis1.x, hedefLogoX, easeKalkis);
-            const baseY = kuadratikBezier(merkezY, kavis1.y, hedefLogoY, easeKalkis);
-            const yalpalamaX = Math.sin(kalkisP * Math.PI * 3.5) * (1 - kalkisP) * 34;
-            const yalpalamaY = Math.cos(kalkisP * Math.PI * 2.5) * (1 - kalkisP) * 22;
-
-            const olcekKalkis = 25 - easeKalkis * 24.08;
-            const aciKalkis = Math.sin(kalkisP * Math.PI * 4) * (1 - kalkisP) * 22 - easeKalkis * 10;
-
-            gecisPerde.style.opacity = Math.max(0, 1 - kalkisP * 2.4).toFixed(3);
-            gecisSarici.style.opacity = kalkisP > 0.85 ? ((1 - kalkisP) / 0.15 + 0.44).toFixed(2) : '1';
-            gecisSarici.style.transform = `translate3d(${(baseX + yalpalamaX).toFixed(1)}px, ${(baseY + yalpalamaY).toFixed(1)}px, 0) scale(${olcekKalkis.toFixed(2)}) rotate(${aciKalkis.toFixed(1)}deg)`;
-
-            if (kalkisP < 1) {
-                requestAnimationFrame(gecisAnimasyonu);
-            } else {
-                // Kelebek Knife Chief arkasına kondu, karşı tema kelebeği sol üstte uçmaya başlar
-                if (temaApi) {
-                    temaApi.logoKelebegiGuncelle(hedefTema, true);
-                }
-                gecisKatmani.classList.remove('aktif');
-                gecisPerde.style.opacity = '0';
-
-                kelebekGorseliniAyarla(karsiTema(hedefTema));
-                sinir = guvenliAlanHesapla();
-                mevcutX = sinir.minX;
-                mevcutY = sinir.minY;
-                p0 = { x: mevcutX, y: mevcutY };
-                sonKareZamani = performance.now();
-                yeniHedefSec(p0);
-
-                kelebekBtn.style.opacity = '1';
-                kelebekBtn.style.pointerEvents = 'auto';
-                gecisDevamEdiyor = false;
-            }
+            segmentIlerleme = 0;
+            segmentSuresi = 5600 + Math.random() * 4534;
         }
 
-        requestAnimationFrame(gecisAnimasyonu);
+        function ucusDongusu(simdi) {
+            const dt = Math.min(50, Math.max(0, simdi - sonKareZamani));
+            sonKareZamani = simdi;
+
+            if (!gecisDevamEdiyor) {
+                const hizCarpani = fareUzerinde ? 0.35 : 1;
+                segmentIlerleme += dt * hizCarpani;
+                ucusFaz += dt * hizCarpani * 0.0009;
+
+                const t = Math.min(1, segmentIlerleme / segmentSuresi);
+                const ease = t < 0.5
+                    ? 2 * t * t
+                    : 1 - Math.pow(-2 * t + 2, 2) / 2;
+
+                const bazX = kuadratikBezier(p0.x, p1.x, p2.x, ease);
+                const bazY = kuadratikBezier(p0.y, p1.y, p2.y, ease);
+
+                const s = ucusFaz;
+                const salinimX = Math.sin(s) * 9 + Math.sin(s * 2.3 + 1.1) * 4;
+                const salinimY = Math.cos(s * 1.4 + 0.6) * 11 + Math.sin(s * 3.1) * 4;
+
+                const yeniX = bazX + salinimX;
+                const yeniY = bazY + salinimY;
+
+                const dx = yeniX - mevcutX;
+                const hedefAci = Math.max(-28, Math.min(28, dx * 4.5 + Math.sin(s * 1.9) * 8));
+                mevcutAci += (hedefAci - mevcutAci) * 0.12;
+
+                mevcutX = yeniX;
+                mevcutY = yeniY;
+
+                btn.style.transform = `translate3d(${mevcutX.toFixed(1)}px, ${mevcutY.toFixed(1)}px, 0) rotate(${mevcutAci.toFixed(1)}deg)`;
+
+                if (t >= 1) {
+                    yeniHedefSec({ x: bazX, y: bazY });
+                }
+            }
+            requestAnimationFrame(ucusDongusu);
+        }
+
+        btn.addEventListener('mouseenter', () => { fareUzerinde = true; });
+        btn.addEventListener('mouseleave', () => { fareUzerinde = false; });
+        window.addEventListener('resize', () => { sinir = guvenliAlanHesapla(taraf); });
+        requestAnimationFrame(ucusDongusu);
+
+        btn.addEventListener('click', () => {
+            if (gecisDevamEdiyor) return;
+            gecisDevamEdiyor = true;
+
+            const hedefTema = btn.getAttribute('data-hedef') || 'classic';
+            const baslangicRect = btn.getBoundingClientRect();
+            const basX = baslangicRect.left + baslangicRect.width / 2 - 34;
+            const basY = baslangicRect.top + baslangicRect.height / 2 - 29;
+            const merkezX = window.innerWidth / 2 - 34;
+            const merkezY = window.innerHeight / 2 - 29;
+
+            btn.style.opacity = '0';
+            kelebekSolBtn.style.pointerEvents = 'none';
+            if (kelebekSagBtn) kelebekSagBtn.style.pointerEvents = 'none';
+
+            if (temaApi) {
+                gecisSarici.innerHTML = temaApi.kelebekSvgOlustur(hedefTema, 'gecis');
+            }
+            gecisPerde.classList.toggle('classic-perde', hedefTema === 'classic');
+            gecisPerde.classList.toggle('ghostface-perde', hedefTema === 'ghostface');
+            if (bicakKesik) {
+                bicakKesik.classList.remove('aktif');
+                if (hedefTema === 'ghostface') {
+                    void bicakKesik.offsetWidth;
+                    bicakKesik.classList.add('aktif');
+                }
+            }
+            gecisPerde.style.opacity = '0';
+            gecisKatmani.classList.add('aktif');
+
+            const yaklasmaSure = 560;
+            const kalkisSure = 880;
+            const baslangicZamani = performance.now();
+            let temaDegisti = false;
+
+            const yaklasmaKontrol = {
+                x: (basX + merkezX) * 0.5 + (taraf === 'sag' ? 80 : -80),
+                y: (basY + merkezY) * 0.5 + 45
+            };
+
+            function gecisAnimasyonu(simdi) {
+                const gecen = simdi - baslangicZamani;
+
+                if (gecen < yaklasmaSure) {
+                    const p = gecen / yaklasmaSure;
+                    const ease = p * p * (3 - 2 * p);
+                    const x = kuadratikBezier(basX, yaklasmaKontrol.x, merkezX, ease);
+                    const y = kuadratikBezier(basY, yaklasmaKontrol.y, merkezY, ease);
+                    const olcek = 1 + Math.pow(ease, 1.7) * 24;
+                    const aci = (1 - ease) * mevcutAci + Math.sin(p * Math.PI * 2) * 10;
+
+                    gecisSarici.style.opacity = '1';
+                    gecisSarici.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${olcek.toFixed(2)}) rotate(${aci.toFixed(1)}deg)`;
+                    gecisPerde.style.opacity = Math.min(1, Math.max(0, (p - 0.35) / 0.55)).toFixed(3);
+
+                    requestAnimationFrame(gecisAnimasyonu);
+                    return;
+                }
+
+                if (!temaDegisti) {
+                    temaDegisti = true;
+                    temaUygula(hedefTema);
+                    if (temaApi) {
+                        temaApi.logoKelebegiGuncelle(hedefTema, false);
+                    }
+                }
+
+                const kalkisP = Math.min(1, (gecen - yaklasmaSure) / kalkisSure);
+                const easeKalkis = 1 - Math.pow(1 - kalkisP, 3);
+
+                const logoEl = document.getElementById('knifechief-logo');
+                const logoRect = logoEl ? logoEl.getBoundingClientRect() : { left: 70, top: 24, width: 120, height: 32 };
+                const hedefLogoX = logoRect.left + logoRect.width / 2 - 34;
+                const hedefLogoY = logoRect.top + logoRect.height / 2 - 29;
+
+                const kavis1 = {
+                    x: merkezX + window.innerWidth * 0.14,
+                    y: merkezY - window.innerHeight * 0.18
+                };
+                const baseX = kuadratikBezier(merkezX, kavis1.x, hedefLogoX, easeKalkis);
+                const baseY = kuadratikBezier(merkezY, kavis1.y, hedefLogoY, easeKalkis);
+                const yalpalamaX = Math.sin(kalkisP * Math.PI * 3.5) * (1 - kalkisP) * 34;
+                const yalpalamaY = Math.cos(kalkisP * Math.PI * 2.5) * (1 - kalkisP) * 22;
+
+                const olcekKalkis = 25 - easeKalkis * 24.08;
+                const aciKalkis = Math.sin(kalkisP * Math.PI * 4) * (1 - kalkisP) * 22 - easeKalkis * 10;
+
+                gecisPerde.style.opacity = Math.max(0, 1 - kalkisP * 2.4).toFixed(3);
+                gecisSarici.style.opacity = kalkisP > 0.85 ? ((1 - kalkisP) / 0.15 + 0.44).toFixed(2) : '1';
+                gecisSarici.style.transform = `translate3d(${(baseX + yalpalamaX).toFixed(1)}px, ${(baseY + yalpalamaY).toFixed(1)}px, 0) scale(${olcekKalkis.toFixed(2)}) rotate(${aciKalkis.toFixed(1)}deg)`;
+
+                if (kalkisP < 1) {
+                    requestAnimationFrame(gecisAnimasyonu);
+                } else {
+                    if (temaApi) {
+                        temaApi.logoKelebegiGuncelle(hedefTema, true);
+                    }
+                    gecisKatmani.classList.remove('aktif');
+                    if (bicakKesik) bicakKesik.classList.remove('aktif');
+                    gecisPerde.style.opacity = '0';
+
+                    tumKelebekleriGuncelle(hedefTema);
+                    sinir = guvenliAlanHesapla(taraf);
+                    mevcutX = taraf === 'sag' ? sinir.maxX : sinir.minX;
+                    mevcutY = sinir.minY;
+                    p0 = { x: mevcutX, y: mevcutY };
+                    sonKareZamani = performance.now();
+                    yeniHedefSec(p0);
+
+                    btn.style.opacity = '1';
+                    kelebekSolBtn.style.pointerEvents = 'auto';
+                    if (kelebekSagBtn) kelebekSagBtn.style.pointerEvents = 'auto';
+                    gecisDevamEdiyor = false;
+                }
+            }
+
+            requestAnimationFrame(gecisAnimasyonu);
+        });
+
+        return {
+            konumYenile: () => { sinir = guvenliAlanHesapla(taraf); }
+        };
+    }
+
+    kelebekDenetleyiciOlustur(kelebekSolBtn, 'sol');
+    kelebekDenetleyiciOlustur(kelebekSagBtn, 'sag');
+});
+
+// ==========================================
+// SAĞ ALT SAYDAM YUKARI / AŞAĞI GEZİNME OKLARI
+// ==========================================
+document.addEventListener('DOMContentLoaded', () => {
+    const yukariBtn = document.getElementById('yukari-cik-btn');
+    const asagiBtn = document.getElementById('asagi-in-btn');
+    if (!yukariBtn || !asagiBtn) return;
+
+    function bolumKonumlari() {
+        const seciciler = ['.ilk-ekran', '#hakkimda', '#projeler', '#iletisim'];
+        const noktalar = [];
+        seciciler.forEach((sec) => {
+            const el = document.querySelector(sec);
+            if (el) {
+                const top = Math.max(0, Math.round(el.getBoundingClientRect().top + window.scrollY));
+                if (!noktalar.includes(top)) noktalar.push(top);
+            }
+        });
+        return noktalar.sort((a, b) => a - b);
+    }
+
+    function sinirlariGuncelle() {
+        const y = window.scrollY;
+        const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        yukariBtn.classList.toggle('sinirda', y <= 24);
+        asagiBtn.classList.toggle('sinirda', y >= maxY - 24);
+    }
+
+    yukariBtn.addEventListener('click', () => {
+        const y = window.scrollY;
+        const noktalar = bolumKonumlari();
+        let hedef = 0;
+        for (let i = noktalar.length - 1; i >= 0; i--) {
+            if (noktalar[i] < y - 40) {
+                hedef = noktalar[i];
+                break;
+            }
+        }
+        window.scrollTo({ top: hedef, behavior: 'smooth' });
     });
+
+    asagiBtn.addEventListener('click', () => {
+        const y = window.scrollY;
+        const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        const noktalar = bolumKonumlari();
+        let hedef = null;
+        for (let i = 0; i < noktalar.length; i++) {
+            if (noktalar[i] > y + 40) {
+                hedef = noktalar[i];
+                break;
+            }
+        }
+        if (hedef === null) {
+            hedef = Math.min(maxY, y + Math.round(window.innerHeight * 0.8));
+        }
+        window.scrollTo({ top: hedef, behavior: 'smooth' });
+    });
+
+    window.addEventListener('scroll', sinirlariGuncelle, { passive: true });
+    window.addEventListener('resize', sinirlariGuncelle);
+    sinirlariGuncelle();
 });
 
 

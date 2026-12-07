@@ -136,6 +136,8 @@ Tüm bölümler için `startValid: True`, `pumpkinsReachable: 3/3`, `finishReach
   - Sonbahar rüzgarı asimetrik uçuş düzeni doğrulandı (`classic_visible=6`, `ionia_visible=36`, `liAnims=[ioniaRuzgar1..4]`, `beforeAnims=[ioniaYaprakDonus, ioniaYaprakSalinim, ioniaYaprakTitresim]`, `uniqueDurations=36`, `uniqueDelays=36`, `hasSvg=True`, `overflow=False`, `errors=0`).
   - Her yaprağa özgü bireysel çizelge (`ioniaRuzgarOzel` + CSS değişkenleri) ve yarı hız / normal hız dağılımı doğrulandı (`classic_visible=6`, `ionia_visible=36`, `normalSpeed=18`, `halfSpeed=18`, `minDur=14.9s`, `maxDur=46.8s`, `uniquePaths=36`, `overflow=False`, `errors=0`).
   - `5n::before` üzerindeki ışınlanma hatası `alternate-reverse` (`15n` için `reverse`) ile giderildi ve doğrulandı (`leaf5/10/20=alternate-reverse`, `leaf15/30=reverse`, `overflow=False`, `errors=0`).
+  - Sağ üst Ghostface kelebeği ve Ghostface teması doğrulandı (`init: sol=ionia, sag=ghostface, solLeftOfProf=True, sagRightOfProf=True`; `ionia: sol=classic, sag=ghostface`; `ghostface: sol=classic, sag=ionia, logoGhost=True, subpage=ghostface, overflow=False, errors=0`).
+  - Sağ alt saydam yukarı/aşağı gezinme okları doğrulandı (`upAboveDown=True`, `bottomRight=True`, `y_after_down=800`, `y_after_up=0`, `classic=rgba(255,215,0,0.75)`, `ionia=rgba(244,114,182,0.75)`, `ghostface=rgba(244,244,245,0.75)`, `overflow=False`, `errors=0`).
 
 
 

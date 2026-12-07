@@ -4,12 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Samed Çoban - Portfolyo</title>
-    <link rel="stylesheet" href="css/yazi.css?v=20261206n">
+    <link rel="stylesheet" href="css/yazi.css?v=20261206p">
     <script>
         (function () {
             try {
-                if (localStorage.getItem('site_tema') === 'ionia') {
-                    document.documentElement.setAttribute('data-tema', 'ionia');
+                var t = localStorage.getItem('site_tema');
+                if (t === 'ionia' || t === 'ghostface') {
+                    document.documentElement.setAttribute('data-tema', t);
                 }
             } catch (e) {}
         })();
@@ -41,12 +42,14 @@
 
     <div class="kelebek-gecis-katmani" id="kelebek-gecis-katmani" aria-hidden="true">
         <div class="kelebek-gecis-perde" id="kelebek-gecis-perde"></div>
+        <div class="kelebek-bicak-kesik" id="kelebek-bicak-kesik"></div>
         <div class="gecis-kelebek-sarici" id="gecis-kelebek-sarici"></div>
     </div>
 
     <div class="ilk-ekran">
        <div id="navbar-placeholder"></div>
        <button type="button" id="tema-kelebek-btn" class="tema-kelebek-buton" aria-label="Temayı değiştir" title="Tema Kelebeği"></button>
+       <button type="button" id="tema-kelebek-sag-btn" class="tema-kelebek-buton" aria-label="Temayı değiştir" title="Tema Kelebeği"></button>
        
 
     <div class="ana-icerik">
@@ -227,7 +230,16 @@
     </section>
 
 
-    <script src="java/app.js?v=20261206f"></script>
-    <script src="java/indexhelper2.js?v=20261206c"></script>
+    <div class="sayfa-yon-oklari" aria-label="Sayfa gezinme okları">
+        <button type="button" id="yukari-cik-btn" class="sayfa-ok-btn" aria-label="Yukarı çık" title="Yukarı">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+        </button>
+        <button type="button" id="asagi-in-btn" class="sayfa-ok-btn" aria-label="Aşağı in" title="Aşağı">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+    </div>
+
+    <script src="java/app.js?v=20261206g"></script>
+    <script src="java/indexhelper2.js?v=20261206e"></script>
 </body>
 </html>

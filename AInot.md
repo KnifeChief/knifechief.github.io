@@ -47,5 +47,7 @@
    - Karşı tema kelebeğinin sol üste geçmesi ve tüm alt sayfalarda tema kalıcılığı (`localStorage`) sağlandı.
    - Kanat çırpma animasyonu gövde eksenine (`view-box`) sabitlenerek belirginleştirildi, uçuş hızı `3/4` sonrası tekrar yarıya (`0.5x`) düşürüldü ve fare üzerine gelince oluşan ışınlanma hatası `dt` tabanlı kesintisiz integrasyon ile giderildi.
    - Ionia teması aktifken arka plan dairelerinin `::before` üzerinde gerçek Spirit Blossom SVG yaprak/taç yaprak grafiklerine dönüşmesi ve 36 yaprağın yarısının normal hızda (`14.9s`–`24.9s`), yarısının yarı hızda (`30.6s`–`46.8s`) olmak üzere her birinin kendine özgü CSS değişkenli uçuş çizelgesi (`ioniaRuzgarOzel`, `--x1..--x3`, `--y0..--y4`) ve kesintisiz `alternate`/`alternate-reverse` salınım animasyonlarıyla sonbahar rüzgarında sıçramasız savrulması sağlandı (`yazi.css?v=20261206n`).
+   - Sağ üstte gezinen ikinci tema kelebeği (`#tema-kelebek-sag-btn`) ve **Ghostface** teması (`[data-tema="ghostface"]`) eklendi: Classic (`sol=Ionia`, `sağ=Ghostface`), Ionia (`sol=Classic`, `sağ=Ghostface`), Ghostface (`sol=Classic`, `sağ=Ionia`) eşleşmesi, kemik beyazı/siyah/kan kırmızısı Ghostface kelebeği, bıçak parlaması geçişi, sis/kül parçacıkları ve tüm alt sayfalarda kalıcılık sağlandı (`yazi.css?v=20261206o`, `app.js?v=20261206g`, `indexhelper2.js?v=20261206d`).
+   - Sağ alt köşeye temaya göre minimal renk değiştiren saydam yukarı (`#yukari-cik-btn`) ve aşağı (`#asagi-in-btn`) bölüm atlama okları eklendi (`yazi.css?v=20261206p`, `indexhelper2.js?v=20261206e`).
 
 

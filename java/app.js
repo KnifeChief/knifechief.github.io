@@ -31,6 +31,41 @@ function kelebekSvgOlustur(tema, idOnEk = 'ana') {
             <path d="M59 35 C55 24, 49 20, 46 22 M61 35 C65 24, 71 20, 74 22" stroke="#2dd4bf" stroke-width="1.6" stroke-linecap="round"/>
         </svg>`;
     }
+    if (tema === 'ghostface') {
+        return `
+        <svg class="kelebek-svg kelebek-svg-ghostface" viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="ghost-sol-${idOnEk}" x1="0" y1="0" x2="60" y2="90" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#f4f4f5"/>
+                    <stop offset="52%" stop-color="#27272a"/>
+                    <stop offset="100%" stop-color="#09090b"/>
+                </linearGradient>
+                <linearGradient id="ghost-sag-${idOnEk}" x1="120" y1="0" x2="60" y2="90" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#f4f4f5"/>
+                    <stop offset="52%" stop-color="#27272a"/>
+                    <stop offset="100%" stop-color="#09090b"/>
+                </linearGradient>
+            </defs>
+            <g class="kelebek-kanat-sol">
+                <path d="M58 46 C44 12, 10 10, 9 34 C7 51, 27 57, 46 54 C29 59, 17 73, 27 85 C38 95, 54 78, 58 60 Z" fill="url(#ghost-sol-${idOnEk})" fill-opacity="0.95" stroke="#f4f4f5" stroke-width="1.5"/>
+                <path d="M24 27 C30 22, 39 27, 36 37 C34 43, 25 41, 24 27 Z" fill="#09090b" stroke="#dc2626" stroke-width="1"/>
+                <circle cx="30" cy="33" r="2.2" fill="#dc2626" fill-opacity="0.9"/>
+                <path d="M33 65 C37 62, 41 67, 38 76 C35 79, 31 73, 33 65 Z" fill="#f4f4f5" fill-opacity="0.82"/>
+            </g>
+            <g class="kelebek-kanat-sag">
+                <path d="M62 46 C76 12, 110 10, 111 34 C113 51, 93 57, 74 54 C91 59, 103 73, 93 85 C82 95, 66 78, 62 60 Z" fill="url(#ghost-sag-${idOnEk})" fill-opacity="0.95" stroke="#f4f4f5" stroke-width="1.5"/>
+                <path d="M96 27 C90 22, 81 27, 84 37 C86 43, 95 41, 96 27 Z" fill="#09090b" stroke="#dc2626" stroke-width="1"/>
+                <circle cx="90" cy="33" r="2.2" fill="#dc2626" fill-opacity="0.9"/>
+                <path d="M87 65 C83 62, 79 67, 82 76 C85 79, 89 73, 87 65 Z" fill="#f4f4f5" fill-opacity="0.82"/>
+            </g>
+            <!-- Ghostface Maske Gövde Amblemi -->
+            <path d="M60 31 C65 31, 67 36, 65 44 C64 51, 62 58, 60 66 C58 58, 56 51, 55 44 C53 36, 55 31, 60 31 Z" fill="#f4f4f5" stroke="#09090b" stroke-width="1"/>
+            <ellipse cx="57.6" cy="40" rx="1.6" ry="2.6" transform="rotate(-12 57.6 40)" fill="#09090b"/>
+            <ellipse cx="62.4" cy="40" rx="1.6" ry="2.6" transform="rotate(12 62.4 40)" fill="#09090b"/>
+            <ellipse cx="60" cy="51.5" rx="2" ry="5.5" fill="#09090b"/>
+            <path d="M58.5 31 C55 21, 49 18, 45 20 M61.5 31 C65 21, 71 18, 75 20" stroke="#dc2626" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>`;
+    }
     return `
         <svg class="kelebek-svg" viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
@@ -62,7 +97,9 @@ function kelebekSvgOlustur(tema, idOnEk = 'ana') {
 
 function aktifTemaGetir() {
     try {
-        return localStorage.getItem('site_tema') === 'ionia' ? 'ionia' : 'classic';
+        const kayitli = localStorage.getItem('site_tema');
+        if (kayitli === 'ionia' || kayitli === 'ghostface') return kayitli;
+        return 'classic';
     } catch {
         return 'classic';
     }

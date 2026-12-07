@@ -7,12 +7,13 @@
     
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
     <!-- Ana tasarım dosyan -->
-    <link rel="stylesheet" href="css/yazi.css?v=20261206d">
+    <link rel="stylesheet" href="css/yazi.css?v=20261206o">
     <script>
         (function () {
             try {
-                if (localStorage.getItem('site_tema') === 'ionia') {
-                    document.documentElement.setAttribute('data-tema', 'ionia');
+                var t = localStorage.getItem('site_tema');
+                if (t === 'ionia' || t === 'ghostface') {
+                    document.documentElement.setAttribute('data-tema', t);
                 }
             } catch (e) {}
         })();
