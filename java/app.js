@@ -530,8 +530,14 @@ document.addEventListener("DOMContentLoaded", async () => {
         }
     }
 
-    loadNavbar();
-    await loadSiteContent();
-    await loadReviewsContent();
-    initFilters();
+    try {
+        await Promise.all([
+            loadNavbar(),
+            loadSiteContent(),
+            loadReviewsContent()
+        ]);
+    } finally {
+        initFilters();
+        document.documentElement.classList.remove('icerik-yukleniyor');
+    }
 });

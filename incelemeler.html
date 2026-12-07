@@ -7,9 +7,13 @@
     
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
     <!-- Ana tasarım dosyan -->
-    <link rel="stylesheet" href="css/yazi.css?v=20261207g">
+    <link rel="stylesheet" href="css/yazi.css?v=20261207h">
     <script>
         (function () {
+            document.documentElement.classList.add('icerik-yukleniyor');
+            setTimeout(function () {
+                document.documentElement.classList.remove('icerik-yukleniyor');
+            }, 1500);
             try {
                 var t = localStorage.getItem('site_tema');
                 if (t === 'ionia' || t === 'ghostface' || t === 'tomb' || t === 'ddlc') {
